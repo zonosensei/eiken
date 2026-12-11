@@ -185,6 +185,7 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .vo-ja{font-size:26px;font-weight:800;color:#222;line-height:1.4}
 .vo-en{font-size:32px;font-weight:800;margin-top:10px}
 .vo-sub{font-size:13px;color:#888;margin-top:8px}
+.vo-praise{font-size:22px;font-weight:900;color:#F08C00;margin-top:6px;animation:lbpop .4s cubic-bezier(.2,1.4,.4,1)}
 /* プリポ */
 .pp-ic{display:inline-block;vertical-align:-0.22em}
 /* 今日のミッション */
@@ -211,6 +212,29 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .coin-toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:#fff;border:2px solid #FFD43B;color:#7A5200;font-weight:800;font-size:15px;padding:10px 18px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:300;animation:toastin .3s ease-out;white-space:nowrap}
 @keyframes toastin{0%{transform:translate(-50%,-20px);opacity:0}100%{transform:translate(-50%,0);opacity:1}}
 /* 街 */
+.town-head{border-radius:18px;overflow:hidden;background:#fff;border:2px solid #E3FAFC;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.town-sky2{background:linear-gradient(160deg,#4DABF7,#748FFC 60%,#9775FA);color:#fff;padding:14px 14px 10px}
+.town-rank{background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6);border-radius:14px;padding:6px 10px;text-align:center}
+.town-skyline{display:flex;align-items:flex-end;gap:4px;min-height:52px;margin-top:10px;padding-top:6px;border-bottom:4px solid rgba(255,255,255,.5);flex-wrap:nowrap;overflow:hidden}
+.town-skyline span{animation:rise .5s ease-out both;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.town-stats{background:#fff;border:1px solid #eef1f5;border-radius:14px;padding:10px 12px}
+.ts-row{display:flex;align-items:center;gap:8px;margin:4px 0}
+.ts-name{font-size:12px;width:72px;flex-shrink:0}
+.ts-bar{flex:1;height:10px;background:#f1f3f5;border-radius:10px;overflow:hidden}
+.ts-bar>div{height:10px;border-radius:10px;transition:width .6s}
+.ts-val{font-size:12px;font-weight:800;width:58px;text-align:right;flex-shrink:0}
+.town-news{margin-top:10px;background:#F8F9FA;border-radius:12px;padding:8px 12px;font-size:12px;color:#495057;line-height:1.8}
+.town-map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:linear-gradient(#D3F9D8,#B2F2BB);border-radius:16px;padding:8px}
+.tm-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px;border-radius:12px;border:none;background:rgba(255,255,255,.55);cursor:pointer;padding:6px 2px;animation:rise .4s ease-out both;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.tm-tile.built{box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.tm-tile.empty{border:2px dashed rgba(0,0,0,.15);background:rgba(255,255,255,.35)}
+.tm-tile.locked{background:rgba(0,0,0,.06);color:#999}
+.tm-tile:active{transform:scale(.95)}
+.tm-name{font-size:10px;font-weight:800;color:#333;line-height:1.2;text-align:center}
+.tm-sub{font-size:9px;color:#888}
+.tm-lv{font-size:9px;color:#F59F00;letter-spacing:-1px}
+.eff{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:1px 6px;margin:1px 0}
+.eff.up{background:#EBFBEE;color:#2B8A3E}.eff.down{background:#FFF5F5;color:#C92A2A}
 .town-scene{position:relative;border-radius:16px;overflow:hidden;height:240px;margin-bottom:12px;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .town-sky{position:absolute;inset:0}
 .town-sun{position:absolute;top:10px;right:16px;font-size:34px}
@@ -884,30 +908,43 @@ function playBeep(isGo){
 }
 
 function playCorrect(){
+  // キラリン♪（和音＋きらめき）
   try{
     var ctx=getAudioCtx(); if(!ctx) return;
-    var times=[[523,0],[659,0.1],[784,0.2]];
-    times.forEach(function(t){
+    var now=ctx.currentTime, master=ctx.createGain();
+    master.gain.value=0.9; master.connect(ctx.destination);
+    function note(f,t,d,type,vol){
       var o=ctx.createOscillator(),g=ctx.createGain();
-      o.connect(g);g.connect(ctx.destination);
-      o.frequency.value=t[0];o.type='sine';
-      g.gain.setValueAtTime(0,ctx.currentTime+t[1]);
-      g.gain.linearRampToValueAtTime(0.25,ctx.currentTime+t[1]+0.02);
-      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t[1]+0.2);
-      o.start(ctx.currentTime+t[1]);o.stop(ctx.currentTime+t[1]+0.2);
-    });
+      o.type=type||'triangle'; o.frequency.value=f;
+      o.connect(g); g.connect(master);
+      g.gain.setValueAtTime(0,now+t);
+      g.gain.linearRampToValueAtTime(vol||0.22,now+t+0.015);
+      g.gain.exponentialRampToValueAtTime(0.001,now+t+d);
+      o.start(now+t); o.stop(now+t+d+0.02);
+    }
+    [[1047,0],[1319,0.07],[1568,0.14],[2093,0.21]].forEach(function(n){ note(n[0],n[1],0.35,'triangle',0.22); note(n[0]*2,n[1],0.18,'sine',0.06); });
+    [1047,1319,1568,2093].forEach(function(f){ note(f,0.3,0.7,'sine',0.09); });
+    [3136,3951,4699].forEach(function(f,i){ note(f,0.34+i*0.06,0.25,'sine',0.05); });
   }catch(e){}
 }
 
 function playWrong(){
+  // ブブー（クイズ番組風）
   try{
     var ctx=getAudioCtx(); if(!ctx) return;
-    var o=ctx.createOscillator(),g=ctx.createGain();
-    o.connect(g);g.connect(ctx.destination);
-    o.frequency.value=180;o.type='sawtooth';
-    g.gain.setValueAtTime(0.3,ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.3);
-    o.start();o.stop(ctx.currentTime+0.3);
+    var now=ctx.currentTime;
+    [[0,0.16],[0.22,0.5]].forEach(function(b){
+      [150,153].forEach(function(f){
+        var o=ctx.createOscillator(),g=ctx.createGain();
+        o.type='square'; o.frequency.value=f;
+        o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(0,now+b[0]);
+        g.gain.linearRampToValueAtTime(0.13,now+b[0]+0.01);
+        g.gain.setValueAtTime(0.13,now+b[0]+b[1]-0.04);
+        g.gain.linearRampToValueAtTime(0,now+b[0]+b[1]);
+        o.start(now+b[0]); o.stop(now+b[0]+b[1]+0.02);
+      });
+    });
   }catch(e){}
 }
 function updateTimerDisplay(){
@@ -2167,6 +2204,8 @@ function doLogout(){
 
 // ---- お知らせ（新しいものを上に追加する） ----
 var NEWS=[
+  {date:'2026-12-12', title:'🏙️ マイ街が「多摩境」になった！', body:'多摩境駅・プリンス進学院・コストコ・スシローなど、おなじみの建物を建ててアップグレードできるようになりました。建物によって街の「学力（偏差値）」「幸福度」「豊かさ」「健康」「安全」「自然」「便利さ」が変わります。どんな街にするかはあなた次第！'},
+  {date:'2026-12-12', title:'🎤 音声モードを改良', body:'正解すると「Great!」などのほめ言葉、まちがえると「ブブー」と正しい英語が流れます。同じ意味の別の単語で答えても正解になるようにしました。日本語の声が出ない時は「声のテスト」ボタンで確認してください。'},
   {date:'2026-12-11', title:'🎤 音声モードが登場！', body:'単語・熟語の「🎤 音声モード」タブから。日本語が読み上げられたら英語で言って答えよう。画面を触らずに20問・100問・∞（飽きるまで）続けられます。iPhoneはSafari、AndroidはChromeで使えます。'},
   {date:'2026-12-10', title:'🎯 今日のミッション＆プリポが登場！', body:'単語・熟語を1セット／100問テスト／まちがいノート5問復習のどれか1つをやると、毎日プリポ（プリンスポイント）がもらえます。続けるほど連続ボーナスもアップ！単語に1問正解でも+1プリポ。プリポをためてマイ街を発展させよう🏙️'},
   {date:'2026-12-08', title:'👤 ゲストモードを追加', body:'ログイン画面の「ゲストとして使う」で、IDなしで体験できます（記録は保存されません）。'},
@@ -2205,18 +2244,12 @@ function renderNews(){
 
 // ---- 街・建物の定義 ----
 var TOWN_STAGES=[
-  {min:0,    name:'荒れ地',   icon:'🌱'},
-  {min:50,   name:'小さな村', icon:'🏠'},
-  {min:200,  name:'村',       icon:'🏘️'},
-  {min:500,  name:'町',       icon:'🏢'},
-  {min:1000, name:'都市',     icon:'🏙️'},
-  {min:3000, name:'英語の都', icon:'🌍'}
-];
-var BUILDINGS=[
-  {id:'bookstore', name:'本屋',         icon:'📚', cost:50,  eff:'単語リストを「品詞」「まちがいノートの単語だけ」で絞り込める'},
-  {id:'school',    name:'学校',         icon:'🏫', cost:100, eff:'100問テストの結果に品詞別の詳しい分析が出る'},
-  {id:'library',   name:'図書館',       icon:'🏛️', cost:200, eff:'単語・熟語クイズの1セットを30問・50問に増やせる'},
-  {id:'intl',      name:'国際センター', icon:'🌐', cost:500, eff:'ランキングとヘッダーに称号「🌍 国際人」が付く'}
+  {min:0,    name:'原っぱ',           icon:'🌱'},
+  {min:50,   name:'小さな集落',       icon:'🏠'},
+  {min:200,  name:'住宅街',           icon:'🏘️'},
+  {min:500,  name:'にぎやかな町',     icon:'🏢'},
+  {min:1000, name:'多摩境シティ',     icon:'🏙️'},
+  {min:3000, name:'英語の都・多摩境', icon:'🌍'}
 ];
 var INTL_TITLE='🌍 国際人';
 
@@ -2257,11 +2290,14 @@ var GRADE_NAMES={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1'
 var econ=null, econSyncTimer=null;
 function pad2(n){return (n<10?'0':'')+n;}
 function dayStr(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
-function emptyEcon(owner){return {coins:0,total:0,lastTask:'',streak:0,town:{buildings:[],eikenRewards:[]},ts:0,owner:owner};}
+function emptyEcon(owner){return {coins:0,total:0,lastTask:'',streak:0,town:{levels:{},eikenRewards:[]},ts:0,owner:owner};}
 function normTown(t){
   if(typeof t==='string'){ try{t=JSON.parse(t);}catch(e){t={};} }
   t=t||{};
-  return {buildings:Array.isArray(t.buildings)?t.buildings:[], eikenRewards:Array.isArray(t.eikenRewards)?t.eikenRewards:[]};
+  var levels=(t.levels&&typeof t.levels==='object')?t.levels:{};
+  // 旧バージョン（建物リスト形式）からの引き継ぎ：学校 → プリンス進学院
+  if(Array.isArray(t.buildings)) t.buildings.forEach(function(id){ var nid=id==='school'?'prince':id; if(!levels[nid]) levels[nid]=1; });
+  return {levels:levels, eikenRewards:Array.isArray(t.eikenRewards)?t.eikenRewards:[]};
 }
 function econLoadLocal(){
   var st=store();
@@ -2401,7 +2437,7 @@ function stageIndex(total){
   for(var k=0;k<TOWN_STAGES.length;k++) if(total>=TOWN_STAGES[k].min) i=k;
   return i;
 }
-function hasBuilding(id){ return !!(econ&&econ.town.buildings.indexOf(id)>=0); }
+function hasBuilding(id){ return bLevel(id)>=1; }
 
 function addCoins(n,label){
   if(!econ||!n) return;
@@ -2484,19 +2520,91 @@ function showBonus(items,sum,isMission,what){
   };
 }
 
-// ---- マイ街 ----
-var STAGE_OBJS=[
-  ['🌱','🪨','🌿','🌾','🌱','🌿'],
-  ['🏠','🌳','🏡','🌲'],
-  ['🏪','🏘️','⛲','🌳'],
-  ['🏢','🏤','🌳'],
-  ['🏙️','🏬','🏨'],
-  ['🗼','🎡','✈️']
+// ---- マイ街（多摩境） ----
+// 街の指標。数値は建物とそのレベルで決まる（0〜100）
+var TOWN_STATS=[
+  {k:'ac', name:'学力',   icon:'🎓', color:'#1971C2'},
+  {k:'hp', name:'幸福度', icon:'😊', color:'#F08C00'},
+  {k:'ri', name:'豊かさ', icon:'💰', color:'#E6A700'},
+  {k:'he', name:'健康',   icon:'❤️', color:'#E03131'},
+  {k:'sa', name:'安全',   icon:'🛡️', color:'#5F3DC4'},
+  {k:'na', name:'自然',   icon:'🌳', color:'#2F9E44'},
+  {k:'cv', name:'便利さ', icon:'🚃', color:'#0C8599'}
 ];
-var STAGE_SKY=[
-  'linear-gradient(#CFE8FF,#EEF7FF)','linear-gradient(#A9D8FF,#E3F3FF)','linear-gradient(#8EC9FF,#DDF0FF)',
-  'linear-gradient(#7AB8FF,#D6ECFF)','linear-gradient(#5E9BFF,#CFE6FF)','linear-gradient(#FFB36B,#FFD9A0 45%,#A9D8FF)'
+var TOWN_BASE=30, TOWN_MAX_LV=5;
+// 建物の画像を用意したら、ここに「建物ID: '画像のURL'」を書くと絵文字の代わりに表示されます
+//   例）station:'town/station.png'
+var TOWN_IMAGES={};
+// stage：解放される街のステージ / eff：1レベルあたりの指標の変化
+var BUILDINGS=[
+  {id:'station',  name:'多摩境駅',       icon:'🚉', cat:'交通',     cost:50,  stage:0, eff:{cv:5,ri:2}},
+  {id:'trees',    name:'街路樹',         icon:'🌳', cat:'自然',     cost:20,  stage:0, eff:{na:4,hp:1}},
+  {id:'seven',    name:'セブンイレブン', icon:'🏪', cat:'買い物',   cost:30,  stage:0, eff:{cv:4,he:-1}},
+  {id:'bookstore',name:'本屋',           icon:'📚', cat:'学び',     cost:50,  stage:0, eff:{ac:3,hp:1},
+     perk:'単語リストを「品詞」「まちがいノートの単語だけ」で絞り込める'},
+  {id:'cafe',     name:'カフェ',         icon:'☕', cat:'食べる',   cost:40,  stage:0, eff:{hp:3,ri:-1}},
+  {id:'ramen',    name:'ラーメン屋',     icon:'🍜', cat:'食べる',   cost:40,  stage:0, eff:{hp:4,he:-2}},
+  {id:'ministop', name:'ミニストップ',   icon:'🍦', cat:'買い物',   cost:30,  stage:0, eff:{cv:3,hp:1}},
+  {id:'prince',   name:'プリンス進学院', icon:'👑', cat:'学び',     cost:100, stage:1, eff:{ac:7},
+     perk:'100問テストの結果に品詞別の詳しい分析が出る'},
+  {id:'kosho',    name:'小山中央小',     icon:'🏫', cat:'学び',     cost:80,  stage:1, eff:{ac:3,hp:1,sa:1}},
+  {id:'temple',   name:'お寺',           icon:'🛕', cat:'自然',     cost:60,  stage:1, eff:{na:2,hp:2,sa:1}},
+  {id:'park',     name:'公園',           icon:'⛲', cat:'自然',     cost:60,  stage:1, eff:{na:3,he:2,hp:1}},
+  {id:'sushiro',  name:'スシロー',       icon:'🍣', cat:'食べる',   cost:70,  stage:1, eff:{hp:4,ri:-1}},
+  {id:'bamiyan',  name:'バーミヤン',     icon:'🥟', cat:'食べる',   cost:70,  stage:1, eff:{hp:3,ri:-1,cv:1}},
+  {id:'koban',    name:'交番',           icon:'🚓', cat:'安心',     cost:80,  stage:1, eff:{sa:6}},
+  {id:'kochu',    name:'小山中学校',     icon:'🏫', cat:'学び',     cost:120, stage:2, eff:{ac:4,he:1}},
+  {id:'library',  name:'図書館',         icon:'🏛️', cat:'学び',     cost:150, stage:2, eff:{ac:4,hp:1},
+     perk:'単語・熟語クイズの1セットを30問・50問に増やせる'},
+  {id:'xebio',    name:'ゼビオ',         icon:'🏀', cat:'買い物',   cost:120, stage:2, eff:{he:4,ri:1,hp:1}},
+  {id:'aoyama',   name:'洋服の青山',     icon:'👔', cat:'買い物',   cost:100, stage:2, eff:{ri:2,hp:1}},
+  {id:'gatton',   name:'ガットン',       icon:'🍽️', cat:'食べる',   cost:90,  stage:2, eff:{hp:4,ri:-1,he:-1}},
+  {id:'hospital', name:'病院',           icon:'🏥', cat:'安心',     cost:180, stage:2, eff:{he:7,sa:1}},
+  {id:'fire',     name:'消防署',         icon:'🚒', cat:'安心',     cost:150, stage:2, eff:{sa:5,he:1}},
+  {id:'cainz',    name:'カインズ',       icon:'🔨', cat:'買い物',   cost:160, stage:3, eff:{ri:3,cv:3}},
+  {id:'oshibori', name:'おしぼり工場',   icon:'🏭', cat:'産業',     cost:180, stage:3, eff:{ri:7,na:-3,he:-1}},
+  {id:'pachinko', name:'パチンコ',       icon:'🎰', cat:'遊ぶ',     cost:150, stage:3, eff:{hp:6,ri:-4,sa:-2,ac:-1}},
+  {id:'costco',   name:'コストコ',       icon:'🛒', cat:'買い物',   cost:300, stage:4, eff:{ri:6,cv:3,hp:2,na:-2}},
+  {id:'intl',     name:'国際センター',   icon:'🌐', cat:'学び',     cost:500, stage:4, eff:{ac:4,cv:2,hp:1},
+     perk:'ランキングとヘッダーに称号「🌍 国際人」が付く'}
 ];
+var CAT_COLORS={'交通':'#E7F5FF','自然':'#EBFBEE','買い物':'#FFF4E6','学び':'#EDF2FF','食べる':'#FFF0F6','安心':'#F3F0FF','産業':'#F1F3F5','遊ぶ':'#FFF9DB'};
+function bDef(id){ return BUILDINGS.filter(function(b){return b.id===id;})[0]; }
+function bLevel(id){ return (econ&&econ.town.levels&&econ.town.levels[id])||0; }
+function upgradeCost(b,lv){ return b.cost*(lv+1); }   // 建設 = cost、Lv2 = cost×2 …
+function townStats(){
+  var raw={}; TOWN_STATS.forEach(function(s){raw[s.k]=0;});
+  BUILDINGS.forEach(function(b){ var lv=bLevel(b.id); if(!lv) return; Object.keys(b.eff).forEach(function(k){ raw[k]+=b.eff[k]*lv; }); });
+  var out={}; TOWN_STATS.forEach(function(s){ out[s.k]=Math.max(0,Math.min(100,TOWN_BASE+raw[s.k]*2)); });
+  return out;
+}
+function townHensachi(ac){ return Math.round(35+ac*0.45); }
+function townPopulation(){
+  var lvSum=0; BUILDINGS.forEach(function(b){ lvSum+=bLevel(b.id); });
+  return 120+Math.round((econ?econ.total:0)*2)+lvSum*80;
+}
+function townRank(st){
+  var avg=TOWN_STATS.reduce(function(a,s){return a+st[s.k];},0)/TOWN_STATS.length;
+  return avg>=75?'S':avg>=60?'A':avg>=45?'B':avg>=35?'C':'D';
+}
+function townNews(st){
+  var n=[];
+  if(st.he<35) n.push('🤒 体調をくずす人が増えています…。病院やゼビオで健康な街に！');
+  if(st.sa<35) n.push('🚨 事件や火事が心配です。交番や消防署を建てよう');
+  if(st.na<30) n.push('🌫️ 空気がよごれてきました。街路樹・公園・お寺で自然を取り戻そう');
+  if(st.ri<30) n.push('💸 街のお金が足りません。お店や工場で豊かに');
+  if(st.hp<30) n.push('😞 みんな元気がありません。カフェやごはん屋さんで楽しい街に');
+  if(bLevel('pachinko')>=3) n.push('🎰 パチンコに通いすぎる人が…。お金と安全に注意！');
+  if(st.ac>=70) n.push('🎓 「勉強の街・多摩境」として有名になってきた！');
+  if(st.hp>=70&&st.ri>=60) n.push('🎉 みんな幸せでお金もある、理想の街です！');
+  if(!n.length) n.push('🌤️ 今日も多摩境は平和です');
+  return n.slice(0,3);
+}
+function townImgOrIcon(b,size){
+  var src=TOWN_IMAGES[b.id];
+  return src?'<img src="'+src+'" alt="" style="width:'+size+'px;height:'+size+'px;object-fit:contain">':'<span style="font-size:'+size+'px;line-height:1">'+b.icon+'</span>';
+}
+
 function openTown(){
   mode='town';
   document.querySelectorAll('.mode-card').forEach(function(c){ c.classList.toggle('active', c.dataset.mode==='town'); });
@@ -2509,70 +2617,111 @@ function renderTown(el){
     el.innerHTML='<div style="text-align:center;color:#aaa;padding:40px 0;font-size:13px">ログインすると街づくりができます</div>';
     return;
   }
-  var si=stageIndex(econ.total), st=TOWN_STAGES[si], nx=TOWN_STAGES[si+1];
-  // 背景（大きな建物）と手前（小物・購入した建物）
-  var back=[], front=[];
-  for(var k=2;k<=si;k++) back=back.concat(STAGE_OBJS[k]);
-  if(si>=1) front=front.concat(STAGE_OBJS[1]);
-  BUILDINGS.forEach(function(b){ if(hasBuilding(b.id)) front.push({icon:b.icon,label:b.name}); });
-  var fill=STAGE_OBJS[0].slice();
-  while(front.length<5&&fill.length) front.push(fill.shift());
-  if(!back.length) back=si===0?['⛰️','🌲','⛰️']:['🌲','⛰️','🌳','⛰️'];
-  if(back.length>7) back=back.slice(back.length-7);
-  if(front.length>7) front=front.slice(front.length-7);
-  function obj(o,size,i){
-    var ic=typeof o==='string'?o:o.icon, lb=typeof o==='string'?'':'<small>'+o.label+'</small>';
-    return '<div class="town-obj" style="font-size:'+size+'px;animation-delay:'+(i*0.06)+'s">'+ic+lb+'</div>';
-  }
-  var h='<div style="font-size:14px;font-weight:600;margin-bottom:10px">🏙️ マイ街</div>';
-  h+='<div class="town-scene"><div class="town-sky" style="background:'+STAGE_SKY[si]+'"></div>';
-  h+='<div class="town-sun">'+(si>=5?'🌈':'☀️')+'</div>';
-  h+='<div class="town-cloud" style="top:18px;left:0">☁️</div><div class="town-cloud" style="top:52px;left:0;animation-delay:-9s;font-size:20px">☁️</div>';
-  h+='<div class="town-ground"></div><div class="town-road"></div>';
-  h+='<div class="town-row back">'+back.map(function(o,i){return obj(o,si>=4?44:38,i);}).join('')+'</div>';
-  h+='<div class="town-row front">'+front.map(function(o,i){return obj(o,30,i+back.length);}).join('')+'</div>';
+  var si=stageIndex(econ.total), st=TOWN_STAGES[si], nx=TOWN_STAGES[si+1], stats=townStats();
+  var built=BUILDINGS.filter(function(b){return bLevel(b.id)>0;});
+  var h='<div class="town-head">';
+  h+='<div class="town-sky2">';
+  h+='<div style="display:flex;justify-content:space-between;align-items:flex-start">';
+  h+='<div><div style="font-size:11px;opacity:.85">マイ街</div><div style="font-size:19px;font-weight:900">'+st.icon+' '+st.name+'</div>';
+  h+='<div style="font-size:11px;opacity:.9;margin-top:2px">👥 人口 '+townPopulation().toLocaleString()+'人</div></div>';
+  h+='<div class="town-rank"><div style="font-size:10px">総合</div><div style="font-size:26px;font-weight:900;line-height:1">'+townRank(stats)+'</div></div>';
   h+='</div>';
-  h+='<div class="town-stage">Stage '+si+'：'+st.icon+' '+st.name+'</div>';
+  h+='<div class="town-skyline">'+(built.length?built.slice().sort(function(a,b){return bLevel(b.id)-bLevel(a.id);}).slice(0,9)
+      .map(function(b,i){return '<span style="animation-delay:'+(i*0.05)+'s;font-size:'+(22+bLevel(b.id)*3)+'px">'+b.icon+'</span>';}).join('')
+      :'<span style="font-size:22px">🌱</span><span style="font-size:13px;opacity:.9">まだ何もない原っぱ…最初の建物を建てよう！</span>')+'</div>';
+  h+='</div>';
   if(nx){
     var pct=Math.round((econ.total-st.min)/(nx.min-st.min)*100);
-    h+='<div class="progress-bar-wrap" style="margin:8px 0 4px;height:10px"><div class="progress-bar" style="height:10px;width:'+pct+'%;background:linear-gradient(90deg,#20C997,#0CA678)"></div></div>';
-    h+='<div style="font-size:12px;color:#666;text-align:center;margin-bottom:12px">あと <b>'+(nx.min-econ.total)+'</b> プリポ獲得で「'+nx.icon+' '+nx.name+'」に発展！</div>';
-  } else {
-    h+='<div style="font-size:12px;color:#0B6B63;text-align:center;margin:6px 0 12px">最高ステージに到達！あなたは英語の都の市長です👑</div>';
+    h+='<div style="padding:8px 12px 10px"><div class="progress-bar-wrap" style="height:8px;margin-bottom:4px"><div class="progress-bar" style="height:8px;width:'+pct+'%;background:linear-gradient(90deg,#20C997,#0CA678)"></div></div>';
+    h+='<div style="font-size:11px;color:#666">あと <b>'+(nx.min-econ.total)+'</b> プリポ獲得で「'+nx.icon+' '+nx.name+'」へ（新しい建物が解放）</div></div>';
   }
-  h+='<div class="stats-row">';
-  h+='<div class="stat-card"><div class="stat-num" style="color:#E67700">'+econ.coins+'</div><div class="stat-label">'+pripoIcon(12)+' 所持プリポ</div></div>';
-  h+='<div class="stat-card"><div class="stat-num">'+econ.total+'</div><div class="stat-label">累計獲得</div></div>';
-  h+='<div class="stat-card"><div class="stat-num" style="color:#E8590C">'+shownStreak()+'</div><div class="stat-label">🔥 連続達成</div></div>';
   h+='</div>';
-  h+='<div style="font-size:13px;font-weight:700;color:#333;margin-bottom:8px">🏗️ 建物を建てる</div>';
-  BUILDINGS.forEach(function(b){
-    var own=hasBuilding(b.id);
-    h+='<div class="shop-item"'+(own?' style="border-color:#B2F2BB;background:#F4FCF5"':'')+'><div class="shop-ic">'+b.icon+'</div>';
-    h+='<div class="shop-info"><div class="shop-name">'+b.name+'</div><div class="shop-eff">'+b.eff+'</div></div>';
-    if(own) h+='<div class="shop-owned">✔ 建設済み</div>';
-    else h+='<button class="shop-btn" data-buy="'+b.id+'"'+(econ.coins<b.cost?' disabled':'')+'>'+pripoIcon(16)+' '+b.cost+'</button>';
-    h+='</div>';
+  // 所持プリポ
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 2px">';
+  h+='<div style="font-size:15px;font-weight:800;color:#B87800">'+pripoIcon(20)+' '+econ.coins+' <span style="font-size:11px;color:#999;font-weight:400">プリポ</span></div>';
+  h+='<div style="font-size:12px;color:#E8590C;font-weight:700">🔥 '+shownStreak()+'日連続</div></div>';
+  // 指標
+  h+='<div class="town-stats">';
+  TOWN_STATS.forEach(function(s){
+    var v=stats[s.k], label=s.k==='ac'?'偏差値 '+townHensachi(v):v;
+    h+='<div class="ts-row"><span class="ts-name">'+s.icon+' '+s.name+'</span><div class="ts-bar"><div style="width:'+v+'%;background:'+s.color+'"></div></div><span class="ts-val" style="color:'+s.color+'">'+label+'</span></div>';
   });
+  h+='</div>';
+  // 街のニュース
+  h+='<div class="town-news">'+townNews(stats).map(function(t){return '<div>'+t+'</div>';}).join('')+'</div>';
+  // 地図（タイル）
+  h+='<div style="font-size:13px;font-weight:800;color:#333;margin:12px 2px 8px">🗺️ 多摩境マップ <span style="font-size:11px;color:#999;font-weight:400">タップで建設・アップグレード</span></div>';
+  h+='<div class="town-map">';
+  BUILDINGS.forEach(function(b,i){
+    var lv=bLevel(b.id), locked=si<b.stage;
+    var cls='tm-tile'+(lv?' built':locked?' locked':' empty');
+    h+='<button class="'+cls+'" data-b="'+b.id+'" style="'+(lv?'background:'+CAT_COLORS[b.cat]+';':'')+'animation-delay:'+(i*0.02)+'s">';
+    if(locked){
+      h+='<span style="font-size:22px">🔒</span><span class="tm-name">'+b.name+'</span><span class="tm-sub">'+TOWN_STAGES[b.stage].name+'で解放</span>';
+    } else if(!lv){
+      h+='<span style="opacity:.35">'+townImgOrIcon(b,28)+'</span><span class="tm-name">'+b.name+'</span><span class="tm-sub">'+pripoIcon(11)+b.cost+'</span>';
+    } else {
+      h+=townImgOrIcon(b,30)+'<span class="tm-name">'+b.name+'</span><span class="tm-lv">'+'★'.repeat(lv)+'<span style="opacity:.25">'+'★'.repeat(TOWN_MAX_LV-lv)+'</span></span>';
+    }
+    h+='</button>';
+  });
+  h+='</div>';
   h+='<details style="margin-top:12px;font-size:12px;color:#666"><summary style="cursor:pointer;font-weight:700;padding:8px 0">'+pripoIcon(14)+' プリポのもらい方</summary>';
-  h+='<div style="line-height:1.9;padding:4px 2px"><b>🎯 今日のミッション</b>（単語・熟語1セット／音声モード20問／100問テスト／まちがいノート'+REVIEW_GOAL+'問復習 のどれか1つ）：+10<br>3日連続達成：+30<br>7日連続ごと：+70<br>30日連続ごと：+300<br>単語に1問正解：+1<br>100問テスト合格（95点以上）：+100<br>英検に合格：+500<br><span style="color:#999">※ 街のステージは「累計で獲得したプリポ」で決まるので、建物を買っても街は小さくなりません。</span></div></details>';
+  h+='<div style="line-height:1.9;padding:4px 2px"><b>🎯 今日のミッション</b>（単語・熟語1セット／音声モード20問／100問テスト／まちがいノート'+REVIEW_GOAL+'問復習 のどれか1つ）：+10<br>3日連続達成：+30<br>7日連続ごと：+70<br>30日連続ごと：+300<br>単語に1問正解：+1<br>100問テスト合格（95点以上）：+100<br>英検に合格：+500<br><span style="color:#999">※ 街のステージは「累計で獲得したプリポ」で決まるので、建物を建てても街は小さくなりません。</span></div></details>';
   if(currentUser.isGuest) h+='<div class="lock-hint" style="margin-top:10px">👤 ゲストモードではプリポや建物はタブを閉じると消えます</div>';
   el.innerHTML=h;
-  el.querySelectorAll('[data-buy]').forEach(function(btn){
-    btn.addEventListener('click',function(){ buyBuilding(this.dataset.buy); });
+  el.querySelectorAll('[data-b]').forEach(function(btn){
+    btn.addEventListener('click',function(){ showBuildingSheet(this.dataset.b); });
   });
 }
-function buyBuilding(id){
-  var b=BUILDINGS.filter(function(x){return x.id===id;})[0];
-  if(!b||!econ||hasBuilding(id)) return;
-  if(econ.coins<b.cost){ showToast('プリポが足りません（あと'+(b.cost-econ.coins)+'プリポ）'); return; }
-  if(!confirm(b.icon+' '+b.name+' を '+b.cost+'プリポ で建てますか？')) return;
-  econ.coins-=b.cost;
-  econ.town.buildings.push(id);
+function effText(eff,mult){
+  return Object.keys(eff).map(function(k){
+    var s=TOWN_STATS.filter(function(x){return x.k===k;})[0], v=eff[k]*mult*2;
+    return '<span class="eff '+(v>0?'up':'down')+'">'+s.icon+s.name+(v>0?' +':' ')+v+'</span>';
+  }).join(' ');
+}
+function showBuildingSheet(id){
+  var b=bDef(id); if(!b||!econ) return;
+  var lv=bLevel(id), si=stageIndex(econ.total), locked=si<b.stage, maxed=lv>=TOWN_MAX_LV;
+  var cost=upgradeCost(b,lv);
+  var old=document.getElementById('bs-overlay'); if(old) old.remove();
+  var ov=document.createElement('div'); ov.className='overlay'; ov.id='bs-overlay'; ov.style.zIndex='240';
+  var h='<div class="lb-card" style="text-align:left">';
+  h+='<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div style="width:64px;height:64px;border-radius:16px;background:'+CAT_COLORS[b.cat]+';display:flex;align-items:center;justify-content:center">'+townImgOrIcon(b,42)+'</div>';
+  h+='<div><div style="font-size:11px;color:#999">'+b.cat+'</div><div style="font-size:19px;font-weight:900">'+b.name+'</div>';
+  h+='<div style="color:#F59F00;font-size:15px">'+(lv?'★'.repeat(lv)+'<span style="color:#ddd">'+'★'.repeat(TOWN_MAX_LV-lv)+'</span>　Lv.'+lv:'<span style="color:#aaa;font-size:12px">まだ建っていません</span>')+'</div></div></div>';
+  if(lv) h+='<div style="font-size:12px;color:#555;margin-bottom:6px">いまの効果：'+effText(b.eff,lv)+'</div>';
+  if(!maxed) h+='<div style="font-size:12px;color:#555;margin-bottom:6px">'+(lv?'Lv.'+(lv+1)+'にすると':'建てると')+'：'+effText(b.eff,1)+'</div>';
+  if(b.perk) h+='<div class="lock-hint" style="background:#FFF9DB;color:#7A5200">✨ '+(lv?'':'建てると ')+b.perk+'</div>';
+  if(locked){
+    h+='<div class="lock-hint">🔒 街が「'+TOWN_STAGES[b.stage].icon+' '+TOWN_STAGES[b.stage].name+'」になると建てられます</div>';
+  } else if(maxed){
+    h+='<div style="text-align:center;font-weight:800;color:#2B8A3E;margin:10px 0">👑 最大レベルです！</div>';
+  } else {
+    h+='<button class="shop-btn" id="bs-do" style="width:100%;padding:14px;font-size:15px;margin-top:8px"'+(econ.coins<cost?' disabled':'')+'>'
+      +(lv?'⬆️ Lv.'+(lv+1)+'にアップグレード':'🏗️ 建てる')+'　'+pripoIcon(18)+' '+cost+'</button>';
+    if(econ.coins<cost) h+='<div style="font-size:11px;color:#999;text-align:center;margin-top:6px">あと '+(cost-econ.coins)+' プリポ</div>';
+  }
+  h+='<button class="next-btn" id="bs-close" style="background:#adb5bd;margin-top:10px">とじる</button></div>';
+  ov.innerHTML=h;
+  document.body.appendChild(ov);
+  ov.addEventListener('click',function(e){ if(e.target===ov) ov.remove(); });
+  document.getElementById('bs-close').onclick=function(){ ov.remove(); };
+  var d=document.getElementById('bs-do');
+  if(d) d.onclick=function(){ ov.remove(); buildOrUpgrade(id); };
+}
+function buildOrUpgrade(id){
+  var b=bDef(id); if(!b||!econ) return;
+  var lv=bLevel(id);
+  if(lv>=TOWN_MAX_LV||stageIndex(econ.total)<b.stage) return;
+  var cost=upgradeCost(b,lv);
+  if(econ.coins<cost){ showToast('プリポが足りません（あと'+(cost-econ.coins)+'プリポ）'); return; }
+  econ.coins-=cost;
+  econ.town.levels[id]=lv+1;
   econSave(true);
   updateUserBar(true);
   try{ playCorrect(); }catch(e){}
-  showToast(b.icon+' '+b.name+'が完成しました！',2600);
+  showToast(b.icon+' '+b.name+(lv?' が Lv.'+(lv+1)+' になりました！':' が完成しました！'),2600);
   renderContent();
 }
 
@@ -2636,7 +2785,7 @@ function applyWordFilter(pool,f){
 var POS_NAMES={'動':'動詞','名':'名詞','形':'形容詞','副':'副詞','熟語':'熟語','前':'前置詞','接':'接続詞','代名':'代名詞','助動':'助動詞','疑':'疑問詞','冠':'冠詞','他':'その他','':'その他'};
 function renderTestAnalysis(){
   if(!testState||!testState.log||!testState.log.length) return '';
-  if(!hasBuilding('school')) return '<div class="lock-hint" style="margin-top:12px">🔒 マイ街に「学校」を建てると、品詞別の詳しい分析が見られます</div>';
+  if(!hasBuilding('prince')) return '<div class="lock-hint" style="margin-top:12px">🔒 マイ街に「プリンス進学院」を建てると、品詞別の詳しい分析が見られます</div>';
   var g={};
   testState.log.forEach(function(r){
     var k=POS_NAMES[r.pos]||'その他';
@@ -2645,7 +2794,7 @@ function renderTestAnalysis(){
   var rows=Object.keys(g).map(function(k){return {k:k,n:g[k].n,ok:g[k].ok,r:Math.round(g[k].ok/g[k].n*100)};})
     .sort(function(a,b){return b.n-a.n;});
   var h='<div style="margin-top:16px;padding:12px;border:2px solid #E7F5FF;border-radius:14px;background:#F8FBFF">';
-  h+='<div style="font-size:13px;font-weight:800;color:#1864AB;margin-bottom:10px">🏫 学校の分析レポート</div>';
+  h+='<div style="font-size:13px;font-weight:800;color:#1864AB;margin-bottom:10px">👑 プリンス進学院の分析レポート</div>';
   rows.forEach(function(x){
     var c=x.r>=90?'#2B8A3E':x.r>=70?'#F59F00':'#E03131';
     h+='<div class="ana-row"><span style="width:56px">'+x.k+'</span><div class="ana-bar"><div style="width:'+x.r+'%;background:'+c+'"></div></div>'
@@ -2716,7 +2865,8 @@ function renderVoiceSelect(el){
   if([20,100,0].indexOf(size)<0) size=20;
   h+='<div style="font-size:14px;font-weight:700;color:#111;margin-bottom:4px">'+(GRADE_NAMES[grade]||grade)+'　🎤 音声モード</div>';
   h+='<div style="font-size:12px;color:#666;line-height:1.7;margin-bottom:8px">日本語が読み上げられたら、<b>英語で言って答えよう！</b><br>スタートしたら画面を触らずにどんどん進みます。</div>';
-  h+='<div class="lock-hint" style="margin:0 0 10px">🎧 マイク付きイヤホンがおすすめ／🤫 なるべく静かな場所で</div>';
+  h+='<div class="lock-hint" style="margin:0 0 10px">🎧 マイク付きイヤホンがおすすめ／🤫 なるべく静かな場所で／📳 iPhoneはマナーモードをオフに</div>';
+  h+='<button class="chip" id="vt-btn" style="width:100%;margin-bottom:6px">🔊 最初に「声のテスト」をする</button><div id="vt-result" style="font-size:12px;color:#555;line-height:1.7;margin-bottom:10px"></div>';
   h+='<div style="font-size:12px;color:#555;margin-bottom:6px">問題数</div><div class="chip-row">';
   VOICE_SIZES.forEach(function(s){ h+='<button class="chip'+(s[0]===size?' on':'')+'" data-vs="'+s[0]+'">'+s[1]+'</button>'; });
   h+='</div>';
@@ -2739,32 +2889,80 @@ function renderVoiceSelect(el){
   el.querySelectorAll('[data-vs]').forEach(function(b){
     b.addEventListener('click',function(){ localStorage.setItem('eiken_voice_size',this.dataset.vs); renderVoiceSelect(el); });
   });
+  document.getElementById('vt-btn').addEventListener('click',function(){ voiceTest(this); });
   el.querySelectorAll('[data-vlv]').forEach(function(b){
     b.addEventListener('click',function(){ voiceStart(el,+this.dataset.vlv,size); });
   });
 }
 
 // ---- 読み上げ ----
-function pickVoice(lang){
-  var vs=window.speechSynthesis.getVoices()||[], pre=lang.slice(0,2);
-  var exact=vs.filter(function(v){return v.lang.replace('_','-')===lang;});
-  if(exact.length) return exact[0];
-  var near=vs.filter(function(v){return v.lang.indexOf(pre)===0;});
-  return near[0]||null;
+// 声は端末の標準の声を使う（一覧から選ぶと、ダウンロードされていない無音の声を選ぶことがあるため）
+var _uttKeep=[];
+function voiceCount(pre){
+  try{ return (window.speechSynthesis.getVoices()||[]).filter(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(pre)===0;}).length; }catch(e){ return -1; }
 }
-function voiceSay(text,lang,cb,rate){
-  var done=false, t=null;
-  function fin(){ if(done) return; done=true; clearTimeout(t); if(cb) cb(); }
+function voiceSay(text,lang,cb,opt,_retry){
+  opt=opt||{};
+  var done=false, started=false, t=null, w=null;
+  function clear(){ clearTimeout(t); clearTimeout(w); }
+  function fin(){ if(done) return; done=true; clear(); if(cb) cb(); }
+  function retry(){ if(done) return; done=true; clear(); try{ window.speechSynthesis.cancel(); }catch(e){} setTimeout(function(){ voiceSay(text,lang,cb,opt,true); },150); }
   try{
-    window.speechSynthesis.cancel();
+    var ss=window.speechSynthesis;
+    if(ss.speaking||ss.pending) ss.cancel();
+    if(ss.paused) ss.resume();
     var u=new SpeechSynthesisUtterance(text);
-    u.lang=lang; u.rate=rate||(lang==='ja-JP'?1.0:0.85);
-    var v=pickVoice(lang); if(v) u.voice=v;
-    u.onend=fin; u.onerror=fin;
-    window.speechSynthesis.speak(u);
-    // onend が来ない端末向けの保険
-    t=setTimeout(fin, 2500+text.length*(lang==='ja-JP'?280:160));
+    u.lang=lang; u.volume=1;
+    u.rate=opt.rate||(lang==='ja-JP'?1.0:0.85);
+    u.pitch=opt.pitch||1;
+    u.onstart=function(){ started=true; };
+    u.onend=fin;
+    u.onerror=function(){ if(!started&&!_retry) retry(); else fin(); };
+    _uttKeep.push(u); if(_uttKeep.length>6) _uttKeep.shift();   // 途中で消されて onend が来ない不具合の対策
+    // cancel 直後の speak が無視される端末があるので少し待つ
+    setTimeout(function(){ if(!done){ try{ ss.speak(u); }catch(e){ fin(); } } },80);
+    // 読み上げが始まらなければ1回だけやり直す
+    w=setTimeout(function(){ if(!started&&!_retry) retry(); },2200);
+    t=setTimeout(fin, 3500+text.length*(lang==='ja-JP'?320:200));
   }catch(e){ setTimeout(fin,300); }
+}
+// iPhone：タップした瞬間に読み上げを有効化しておく
+function unlockSpeech(){
+  try{
+    var u=new SpeechSynthesisUtterance(' ');
+    u.volume=0; u.lang='ja-JP';
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+  try{ if(navigator.audioSession) navigator.audioSession.type='play-and-record'; }catch(e){}
+}
+// 声のテスト（音声モード画面のボタン）
+function voiceTest(btn){
+  unlockSpeech(); getAudioCtx();
+  var out=document.getElementById('vt-result');
+  var jaN=voiceCount('ja'), enN=voiceCount('en');
+  out.innerHTML='🔊 テスト中…';
+  var jaOK=false;
+  var probe=new SpeechSynthesisUtterance('日本語の、読み上げテストです');
+  probe.lang='ja-JP';
+  probe.onstart=function(){ jaOK=true; };
+  _uttKeep.push(probe);
+  function after(){
+    voiceSay('This is an English test.','en-US',function(){
+      out.innerHTML=(jaOK
+        ?'✅ 日本語の声：OK'
+        :'⚠️ 日本語の声が出ませんでした。<br>'
+         +'<b>iPhone</b>：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 日本語 で声をダウンロード<br>'
+         +'<b>Android</b>：設定 → システム → 言語と入力 → 音声出力（テキスト読み上げ）→ Google 音声サービスで日本語をダウンロード<br>'
+         +'<b>iPhone のマナーモード</b>（横のスイッチ）もオフにしてください')
+        +'<br><span style="color:#aaa">（この端末の声：日本語 '+jaN+'・英語 '+enN+'）</span>';
+    });
+  }
+  var waited=false;
+  probe.onend=function(){ if(!waited){ waited=true; after(); } };
+  probe.onerror=probe.onend;
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  setTimeout(function(){ try{ window.speechSynthesis.speak(probe); }catch(e){} },80);
+  setTimeout(function(){ if(!waited){ waited=true; after(); } },5000);
 }
 function cleanJa(s){
   s=String(s||'');
@@ -2826,9 +3024,48 @@ function voiceMatchOne(heard,target){
   }
   return false;
 }
+// 先生が追加できる別解：{ "英単語": ["これも正解", ...] }
+var EXTRA_ANSWERS={};
+// よくある言い換え（同じグループの単語はどれで答えても正解）
+var SYNONYM_GROUPS=[
+  ['big','large','huge'],['small','little','tiny'],['start','begin'],['finish','end'],['fast','quick'],['quickly','fast'],
+  ['shop','store'],['movie','film'],['sick','ill'],['happy','glad'],['angry','mad'],['difficult','hard'],['easy','simple'],
+  ['test','exam','examination'],['autumn','fall'],['sweets','candy'],['cookie','biscuit'],['taxi','cab'],['subway','underground'],
+  ['vacation','holiday'],['trip','travel','journey'],['buy','purchase'],['get','receive','obtain'],['choose','select','pick'],
+  ['enough','sufficient'],['maybe','perhaps'],['answer','reply'],['near','close'],['rich','wealthy'],['smart','clever','intelligent'],
+  ['kind','nice','gentle'],['pretty','beautiful','lovely'],['cute','pretty'],['correct','right'],['wrong','incorrect'],
+  ['street','road'],['present','gift'],['also','too'],['photo','picture','photograph'],['look for','search for'],
+  ['help','assist'],['understand','see'],['talk','speak'],['say','tell'],['street','avenue'],['jog','run'],['sofa','couch'],
+  ['trash','garbage','rubbish'],['soccer','football'],['mom','mother','mum'],['dad','father'],['TV','television'],
+  ['cellphone','mobile phone','smartphone'],['bicycle','bike'],['airplane','plane'],['refrigerator','fridge'],['math','mathematics']
+];
+var _jaIndex=null;
+function jaCores(m){
+  m=String(m||'').replace(/[（(][^）)]*[）)]/g,'').replace(/[～〜…]/g,'');
+  return m.split(/[、，,／\/・;；]/).map(function(x){ return x.trim().replace(/^[をにがとでのはへ]+/,'').trim(); })
+    .filter(function(x){ return x.length>=2 && ['する','ある','いる','なる','もの','こと','ため','よう'].indexOf(x)<0; });
+}
+function jaIndex(){
+  if(_jaIndex) return _jaIndex;
+  _jaIndex={};
+  Object.keys(VOCAB).forEach(function(g){ VOCAB[g].forEach(function(w){
+    jaCores(w[1]).forEach(function(c){ (_jaIndex[c]=_jaIndex[c]||[]); if(_jaIndex[c].indexOf(w[0])<0) _jaIndex[c].push(w[0]); });
+  }); });
+  return _jaIndex;
+}
 function voiceTargets(g,item){
   var list=[item[0]];
-  VOCAB[g].forEach(function(w){ if(w[1]===item[1]&&list.indexOf(w[0])<0) list.push(w[0]); });  // 同じ意味の単語も正解
+  function add(w){ if(w&&list.indexOf(w)<0) list.push(w); }
+  // ① 同じ級で日本語訳がまったく同じ単語
+  VOCAB[g].forEach(function(w){ if(w[1]===item[1]) add(w[0]); });
+  // ② 全級で、日本語訳の中心部分（「～を」やカッコを除いた部分）が同じ単語
+  var idx=jaIndex();
+  jaCores(item[1]).forEach(function(c){ (idx[c]||[]).forEach(add); });
+  // ③ よくある言い換え
+  var key=item[0].toLowerCase();
+  SYNONYM_GROUPS.forEach(function(gr){ if(gr.indexOf(key)>=0) gr.forEach(add); });
+  // ④ 先生が追加した別解
+  (EXTRA_ANSWERS[item[0]]||[]).forEach(add);
   return list;
 }
 function voiceJudge(alts,g,item){
@@ -2845,6 +3082,7 @@ function voiceStart(el,lv,size){
   voice={id:Date.now(),el:el,g:grade,lv:lv,size:size,pool:pool,order:order,pos:0,answered:0,correct:0,wrong:[],
          noSpeech:0,running:true,rec:null,item:null,missionDone:false,lock:null,last:null};
   getAudioCtx();                                   // iPhone：タップした瞬間に効果音を有効化
+  unlockSpeech();                                  // iPhone：タップした瞬間に読み上げを有効化
   try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ if(voice) voice.lock=l; }).catch(function(){}); }catch(e){}
   voicePrimeMic(function(ok){
     if(!ok) return;
@@ -2940,15 +3178,38 @@ function voiceAnswer(id,alts){
   if(voice.answered%20===0) voiceSyncCloud();
   if(voice.answered>=20&&!voice.missionDone){ voice.missionDone=true; completeTask('音声モードで20問やりきった',true); }
   voiceRender('result');
-  // 正解でも不正解でも、正しい英語を読み上げる
-  setTimeout(function(){
+  function goNext(){
     if(!voiceAlive(id)) return;
-    voiceSay(item[0],'en-US',function(){
+    if(voice.noSpeech>=VOICE_NOSPEECH_PAUSE){ voicePause('声が聞こえないので一時停止しました'); return; }
+    setTimeout(function(){ if(voiceAlive(id)) voiceNext(); },400);
+  }
+  if(ok){
+    // キラリン♪ → Great! など → 正しい英語
+    voice.combo=(voice.combo||0)+1;
+    var praise=voicePraise(voice.combo);
+    voice.last.praise=praise;
+    voiceRender('result');
+    setTimeout(function(){
       if(!voiceAlive(id)) return;
-      if(voice.noSpeech>=VOICE_NOSPEECH_PAUSE){ voicePause('声が聞こえないので一時停止しました'); return; }
-      setTimeout(function(){ if(voiceAlive(id)) voiceNext(); },450);
-    });
-  },550);
+      voiceSay(praise,'en-US',function(){
+        if(!voiceAlive(id)) return;
+        voiceSay(item[0],'en-US',goNext);
+      },{rate:1.0,pitch:1.25});
+    },650);
+  } else {
+    // ブブー → 正しい英語（ゆっくり）
+    voice.combo=0;
+    setTimeout(function(){
+      if(!voiceAlive(id)) return;
+      voiceSay(item[0],'en-US',goNext,{rate:0.75});
+    },800);
+  }
+}
+var PRAISES=['Great!','Good job!','Nice!','Excellent!','Perfect!','Well done!','Awesome!','Good!'];
+function voicePraise(combo){
+  if(combo>=10&&combo%5===0) return combo+' in a row! Amazing!';
+  if(combo>=5&&combo%5===0) return 'Five in a row! Fantastic!';
+  return PRAISES[Math.floor(Math.random()*PRAISES.length)];
 }
 function voiceHalt(){
   if(!voice) return;
@@ -2966,7 +3227,7 @@ function voicePause(msg){
 function voiceResume(){
   if(!voice) return;
   voice.running=true; voice.noSpeech=0; voice.id=Date.now();
-  getAudioCtx();
+  getAudioCtx(); unlockSpeech();
   var id=voice.id;
   voiceSay('さいかいします','ja-JP',function(){ if(voiceAlive(id)) voiceNext(); });
 }
@@ -2980,7 +3241,16 @@ function voiceFatal(msg){
 function voiceStop(){
   if(!voice) return;
   voiceHalt();
-  if(voice.answered>0&&!voice.saved){ voice.saved=true; saveLog('voice',voice.g,voice.correct,voice.answered,null); voiceSyncCloud(); }
+  if(voice.answered>0&&!voice.saved){
+    voice.saved=true;
+    saveLog('voice',voice.g,voice.correct,voice.answered,null);
+    voiceSyncCloud();
+    // ×になったが何か聞き取れていた答えを記録（「これも正解では？」の確認用）
+    var misses=voice.wrong.filter(function(w){return w.heard;}).slice(0,50).map(function(w){return {word:w.word,meaning:w.meaning,heard:w.heard};});
+    if(misses.length&&canSync()){
+      db.collection('users').doc(currentUser.uid).collection('voiceMisses').add({grade:voice.g,misses:misses,timestamp:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){});
+    }
+  }
   try{ if(voice.lock) voice.lock.release(); }catch(e){}
   voice=null;
   window._vocabShowLevelSelect=true;
@@ -3040,6 +3310,7 @@ function voiceRender(phase){
     if(phase==='speak') h+='<div class="vo-sub">よく聞いてね</div>';
     if(phase==='listen') h+='<div class="vo-sub" style="color:#E8590C;font-weight:700">英語で言ってみよう！</div>';
     if(phase==='result'){
+      if(v.last.ok&&v.last.praise) h+='<div class="vo-praise">'+escHtml(v.last.praise)+'</div>';
       h+='<div class="vo-en" style="color:'+(v.last.ok?'#2B8A3E':'#C92A2A')+'">'+escHtml(v.item[0])+'</div>';
       h+='<div class="vo-sub">'+(v.last.none?'聞き取れませんでした':'聞こえた：'+escHtml(v.last.heard))+'</div>';
     }
