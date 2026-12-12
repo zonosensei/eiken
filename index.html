@@ -235,6 +235,25 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .tm-lv{font-size:9px;color:#F59F00;letter-spacing:-1px}
 .eff{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:1px 6px;margin:1px 0}
 .eff.up{background:#EBFBEE;color:#2B8A3E}.eff.down{background:#FFF5F5;color:#C92A2A}
+.town-map{position:relative;overflow:hidden}
+.town-head.decay1 .town-sky2{background:linear-gradient(160deg,#74A9D8,#8C92B8 60%,#9A8FB8)}
+.town-head.decay2 .town-sky2{background:linear-gradient(160deg,#8A929C,#7B7486 60%,#6E6478)}
+.town-head.decay3 .town-sky2{background:linear-gradient(160deg,#5C5F66,#4A3F55 60%,#3B2F45)}
+.town-sky2{background-size:cover;background-position:center bottom}
+.town-map.decay1{background:linear-gradient(#D8F0C8,#C2E0A8)}
+.town-map.decay2{background:linear-gradient(#D9D2B0,#BFB58C)}
+.town-map.decay3{background:linear-gradient(#A8A08A,#7E7663)}
+.town-head.decay2 .town-skyline span{filter:grayscale(.6) sepia(.4) brightness(.85)}
+.town-head.decay3 .town-skyline span{filter:grayscale(.85) sepia(.5) brightness(.7)}
+.tm-tile.ruined{filter:grayscale(.65) sepia(.35) brightness(.92);background:rgba(120,110,90,.25)!important}
+.tm-tile.ruined::after{content:'🕸️';position:absolute;top:2px;right:3px;font-size:12px}
+.tm-tile{position:relative}
+.ruin-f{filter:grayscale(.7) sepia(.45) brightness(.85) contrast(1.1)}
+.decay-obj{position:absolute;z-index:2;pointer-events:none;animation:wobble 2.4s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+.decay-banner{background:rgba(0,0,0,.35);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:800;margin-bottom:8px;display:inline-block}
+.ms-decay{margin-top:8px;font-size:12px;font-weight:700;color:#862E9C;background:#F8F0FC;border-radius:8px;padding:6px 8px}
+.revive{margin:10px 0 0;padding:8px;border-radius:12px;background:linear-gradient(90deg,#FFF9DB,#E6FCF5);font-size:13px;color:#2B8A3E;animation:lbpop .5s ease-out}
 .town-scene{position:relative;border-radius:16px;overflow:hidden;height:240px;margin-bottom:12px;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .town-sky{position:absolute;inset:0}
 .town-sun{position:absolute;top:10px;right:16px;font-size:34px}
@@ -265,6 +284,11 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .ana-bar{flex:1;background:#eee;border-radius:10px;height:8px;overflow:hidden}
 .ana-bar>div{height:8px;border-radius:10px}
 @media (max-width:380px){.ub-name{font-size:15px}.mode-title{font-size:14px}}
+.ui-ic{width:1.25em;height:1.25em;object-fit:contain;vertical-align:-0.25em;display:inline-block}
+.mode-icon .ui-ic{width:52px;height:52px;vertical-align:middle}
+.mode-card.wide .mode-icon .ui-ic{width:48px;height:48px}
+.vo-icon .ui-ic,.vo-big .ui-ic{width:1.1em;height:1.1em}
+body.has-bg{background-size:cover;background-position:center;background-attachment:fixed}
 </style>
 </head>
 <body>
@@ -2204,6 +2228,7 @@ function doLogout(){
 
 // ---- お知らせ（新しいものを上に追加する） ----
 var NEWS=[
+  {date:'2026-12-13', title:'⚠️ サボると街が荒れる！？', body:'今日のミッションを2日やらないと街がよごれ、4日で建物がボロボロに、7日でスラム街に…！でも大丈夫、ミッションを1回やれば一気に元どおりになります。毎日コツコツやろう🔥'},
   {date:'2026-12-12', title:'🏙️ マイ街が「多摩境」になった！', body:'多摩境駅・プリンス進学院・コストコ・スシローなど、おなじみの建物を建ててアップグレードできるようになりました。建物によって街の「学力（偏差値）」「幸福度」「豊かさ」「健康」「安全」「自然」「便利さ」が変わります。どんな街にするかはあなた次第！'},
   {date:'2026-12-12', title:'🎤 音声モードを改良', body:'正解すると「Great!」などのほめ言葉、まちがえると「ブブー」と正しい英語が流れます。同じ意味の別の単語で答えても正解になるようにしました。日本語の声が出ない時は「声のテスト」ボタンで確認してください。'},
   {date:'2026-12-11', title:'🎤 音声モードが登場！', body:'単語・熟語の「🎤 音声モード」タブから。日本語が読み上げられたら英語で言って答えよう。画面を触らずに20問・100問・∞（飽きるまで）続けられます。iPhoneはSafari、AndroidはChromeで使えます。'},
@@ -2384,6 +2409,7 @@ function completeTask(what,quiet){
   if(!econ||!currentUser) return;
   var today=dayStr(new Date());
   if(econ.lastTask===today) return;
+  var revived=townDecay();
   econ.streak=(econ.lastTask===yesterdayStr())?econ.streak+1:1;
   econ.lastTask=today;
   var items=[{label:'🎯 今日のミッション達成',coins:10}];
@@ -2399,9 +2425,11 @@ function completeTask(what,quiet){
   var after=stageIndex(econ.total);
   if(quiet){
     showToast('🎯 ミッション達成！ '+pripoIcon(18)+' +'+sum+'プリポ（🔥'+econ.streak+'日連続）',3500);
+    if(revived) setTimeout(function(){ showToast('✨ 荒れていた街が元どおりになった！',3200); },3600);
     if(after>before) setTimeout(function(){ showToast(TOWN_STAGES[after].icon+' 街が「'+TOWN_STAGES[after].name+'」に発展した！',3200); },3700);
     return;
   }
+  window._revived=revived;
   showBonus(items,sum,true,what);
   if(after>before) window._pendingStageUp=after;
 }
@@ -2428,6 +2456,8 @@ function renderMission(){
     h+='<div class="ms-list"><span>📖 単語・熟語を1セットやりきる</span><span>🎤 音声モードで20問答える</span><span>⏱️ 100問テストを受ける</span>'
       +'<span>📕 まちがいノートで'+REVIEW_GOAL+'問復習する（'+Math.min(reviewCount(),REVIEW_GOAL)+'/'+REVIEW_GOAL+'）</span></div>';
     h+='<div class="ms-note">どれか1つでOK！'+(st>0?'　🔥 今日もやれば'+(st+1)+'日連続':'')+'</div>';
+    var dl=townDecay();
+    if(dl) h+='<div class="ms-decay">'+DECAY_INFO[dl].icon+' マイ街が「'+DECAY_INFO[dl].name+'」状態…！ミッションをやれば元どおりになるよ</div>';
   }
   box.innerHTML=h+'</div>';
 }
@@ -2474,7 +2504,8 @@ function updateUserBar(bump){
   document.getElementById('ub-coins').textContent=e.coins;
   document.getElementById('ub-streak').textContent=shownStreak();
   var st=TOWN_STAGES[stageIndex(e.total)];
-  document.getElementById('ub-stage').textContent=st.icon+' '+st.name;
+  var dl=townDecay();
+  document.getElementById('ub-stage').textContent=dl?(DECAY_INFO[dl].icon+' '+DECAY_INFO[dl].name+'中！'):(st.icon+' '+st.name);
   if(bump){ var b=document.getElementById('ub-town'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
 }
 
@@ -2486,6 +2517,7 @@ function showBonus(items,sum,isMission,what){
   var pos=((econ.streak-1)%7)+1;
   var h='<div class="lb-card">';
   h+='<div style="font-size:15px;font-weight:800;color:#555">'+(isMission?'🎯 今日のミッション達成！':'🎁 ボーナス')+'</div>';
+  if(isMission&&window._revived){ h+='<div class="revive">'+townPic(['revive'],'✨',40,'',false)+'<div>荒れていた街が<b>元どおり</b>になった！</div></div>'; window._revived=0; }
   if(isMission){
     if(what) h+='<div style="font-size:12px;color:#888;margin-top:4px">'+what+'</div>';
     h+='<div class="lb-streak">🔥 '+econ.streak+'日連続達成！</div>';
@@ -2558,7 +2590,7 @@ var BUILDINGS=[
      perk:'単語・熟語クイズの1セットを30問・50問に増やせる'},
   {id:'xebio',    name:'ゼビオ',         icon:'🏀', cat:'買い物',   cost:120, stage:2, eff:{he:4,ri:1,hp:1}},
   {id:'aoyama',   name:'洋服の青山',     icon:'👔', cat:'買い物',   cost:100, stage:2, eff:{ri:2,hp:1}},
-  {id:'gatton',   name:'ガットン',       icon:'🍽️', cat:'食べる',   cost:90,  stage:2, eff:{hp:4,ri:-1,he:-1}},
+  {id:'gatton',   name:'がっとん',       icon:'🍜', cat:'食べる',   cost:90,  stage:2, eff:{hp:5,he:-2}},
   {id:'hospital', name:'病院',           icon:'🏥', cat:'安心',     cost:180, stage:2, eff:{he:7,sa:1}},
   {id:'fire',     name:'消防署',         icon:'🚒', cat:'安心',     cost:150, stage:2, eff:{sa:5,he:1}},
   {id:'cainz',    name:'カインズ',       icon:'🔨', cat:'買い物',   cost:160, stage:3, eff:{ri:3,cv:3}},
@@ -2575,7 +2607,8 @@ function upgradeCost(b,lv){ return b.cost*(lv+1); }   // 建設 = cost、Lv2 = c
 function townStats(){
   var raw={}; TOWN_STATS.forEach(function(s){raw[s.k]=0;});
   BUILDINGS.forEach(function(b){ var lv=bLevel(b.id); if(!lv) return; Object.keys(b.eff).forEach(function(k){ raw[k]+=b.eff[k]*lv; }); });
-  var out={}; TOWN_STATS.forEach(function(s){ out[s.k]=Math.max(0,Math.min(100,TOWN_BASE+raw[s.k]*2)); });
+  var pen=DECAY_PENALTY[townDecay()]||0;
+  var out={}; TOWN_STATS.forEach(function(s){ out[s.k]=Math.max(0,Math.min(100,TOWN_BASE+raw[s.k]*2-pen)); });
   return out;
 }
 function townHensachi(ac){ return Math.round(35+ac*0.45); }
@@ -2588,7 +2621,8 @@ function townRank(st){
   return avg>=75?'S':avg>=60?'A':avg>=45?'B':avg>=35?'C':'D';
 }
 function townNews(st){
-  var n=[];
+  var n=[], dl=townDecay();
+  if(dl) n.push(DECAY_INFO[dl].news+'（'+missedDays()+'日サボり中）<br><b>今日のミッションをやれば、すぐ元どおり！</b>');
   if(st.he<35) n.push('🤒 体調をくずす人が増えています…。病院やゼビオで健康な街に！');
   if(st.sa<35) n.push('🚨 事件や火事が心配です。交番や消防署を建てよう');
   if(st.na<30) n.push('🌫️ 空気がよごれてきました。街路樹・公園・お寺で自然を取り戻そう');
@@ -2600,9 +2634,86 @@ function townNews(st){
   if(!n.length) n.push('🌤️ 今日も多摩境は平和です');
   return n.slice(0,3);
 }
+// ---- 画像：town フォルダに「建物ID.png」を置くだけで自動で絵に切り替わる ----
+var TOWN_AUTO_IMAGES=true, TOWN_IMG_DIR='town/';
+var _townMissing={}, _townExt={}, TOWN_EXTS=['png','webp','jpg'];
+function townSrc(key,e){
+  if(TOWN_IMAGES[key]) return TOWN_IMAGES[key];
+  if(TOWN_AUTO_IMAGES&&!_townMissing[key]) return TOWN_IMG_DIR+key+'.'+TOWN_EXTS[e!=null?e:(_townExt[key]||0)];
+  return '';
+}
+// 背景（CSS で使う画像）は先に形式を調べておく
+['bg_dirty','bg_slum'].forEach(function(key){
+  if(!TOWN_AUTO_IMAGES||TOWN_IMAGES[key]) return;
+  var e=0;(function next(){ if(e>=TOWN_EXTS.length){ _townMissing[key]=true; return; }
+    var im=new Image(), my=e; im.onload=function(){ _townExt[key]=my; }; im.onerror=function(){ e++; next(); }; im.src=TOWN_IMG_DIR+key+'.'+TOWN_EXTS[my]; })();
+});
+function townImgOk(img){
+  var keys=(img.dataset.keys||'').split('|'), i=+img.dataset.i||0;
+  if(!TOWN_IMAGES[keys[i]]) _townExt[keys[i]]=+img.dataset.e||0;
+}
+// 画像が無ければ次の候補 → 最後は絵文字
+function townImgFail(img){
+  var keys=(img.dataset.keys||'').split('|'), i=+img.dataset.i||0, e=+img.dataset.e||0;
+  // 同じ名前で png → webp → jpg の順に試す
+  if(!TOWN_IMAGES[keys[i]]&&_townExt[keys[i]]==null&&e<TOWN_EXTS.length-1){ img.dataset.e=e+1; img.src=townSrc(keys[i],e+1); return; }
+  _townMissing[keys[i]]=true;
+  for(var j=i+1;j<keys.length;j++){
+    var src=townSrc(keys[j],_townExt[keys[j]]!=null?_townExt[keys[j]]:0);
+    if(src){ img.dataset.i=j; img.dataset.e=_townExt[keys[j]]||0; if(j>0&&img.dataset.ruinfb) img.classList.add('ruin-f'); img.src=src; return; }
+  }
+  var sp=document.createElement('span');
+  sp.className=img.className; sp.style.fontSize=img.style.width; sp.style.lineHeight='1';
+  sp.textContent=img.dataset.emoji||'';
+  if(img.parentNode) img.parentNode.replaceChild(sp,img);
+}
+function townPic(keys,emoji,size,cls,ruinFallback){
+  for(var i=0;i<keys.length;i++){
+    var src=townSrc(keys[i]);
+    if(src){
+      return '<img src="'+src+'" alt="" class="'+(cls||'')+(ruinFallback&&i>0?' ruin-f':'')+'" data-keys="'+keys.join('|')+'" data-i="'+i+'" data-emoji="'+emoji+'"'
+        +(ruinFallback?' data-ruinfb="1"':'')+' data-e="'+(_townExt[keys[i]]||0)+'" onload="townImgOk(this)" onerror="townImgFail(this)" style="width:'+size+'px;height:'+size+'px;object-fit:contain">';
+    }
+  }
+  return '<span class="'+(cls||'')+(ruinFallback?' ruin-f':'')+'" style="font-size:'+size+'px;line-height:1">'+emoji+'</span>';
+}
 function townImgOrIcon(b,size){
-  var src=TOWN_IMAGES[b.id];
-  return src?'<img src="'+src+'" alt="" style="width:'+size+'px;height:'+size+'px;object-fit:contain">':'<span style="font-size:'+size+'px;line-height:1">'+b.icon+'</span>';
+  // 荒れ果て以上：「建物ID_ruin.png」→ 無ければふつうの絵をくすませて表示
+  if(townDecay()>=2&&bLevel(b.id)>0) return townPic([b.id+'_ruin',b.id],b.icon,size,'',true);
+  return townPic([b.id],b.icon,size,'',false);
+}
+
+// ---- サボると街が荒れる ----
+// ミッションをやっていない日数 → 0:ふつう 1:よごれ 2:荒れ果て 3:スラム街
+var DECAY_DAYS=[2,4,7];
+var DECAY_PENALTY=[0,8,18,30];
+var DECAY_INFO=[
+  null,
+  {name:'よごれ',     icon:'🗑️', news:'🗑️ 街にゴミが目立ってきた…カラスも集まってきています'},
+  {name:'荒れ果て',   icon:'🏚️', news:'🏚️ 建物がボロボロに…。このままだとスラム街になってしまう！'},
+  {name:'スラム街',   icon:'☠️', news:'☠️ 多摩境はスラム街になってしまった！ネズミが運動会をしています…'}
+];
+var DECAY_ITEMS=[['decay_trash','🗑️'],['decay_crow','🐦'],['decay_rat','🐀'],['decay_weeds','🌾'],['decay_light','🪫'],['decay_fence','🚧'],['decay_car','🚙'],['decay_trash','🥫']];
+function parseDay(s){ var a=String(s||'').split('-'); return a.length===3?new Date(+a[0],+a[1]-1,+a[2]):null; }
+function missedDays(){
+  if(!econ||!econ.lastTask) return 0;          // まだ一度もミッションをしていない人は荒れない
+  var d=parseDay(econ.lastTask); if(!d) return 0;
+  var n=new Date(), today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  return Math.max(0,Math.round((today-d)/86400000)-1);
+}
+function townDecay(){
+  var m=missedDays(), lv=0;
+  DECAY_DAYS.forEach(function(d,i){ if(m>=d) lv=i+1; });
+  return lv;
+}
+function decayScatter(lv){
+  var n=[0,6,10,18][lv]||0, h='';
+  for(var i=0;i<n;i++){
+    var it=DECAY_ITEMS[i%DECAY_ITEMS.length];
+    var x=(i*37+13)%92, y=(i*53+7)%90, sz=18+((i*7)%3)*6;
+    h+='<span class="decay-obj" style="left:'+x+'%;top:'+y+'%;animation-delay:'+(i*0.3)+'s">'+townPic([it[0]],it[1],sz,'',false)+'</span>';
+  }
+  return h;
 }
 
 function openTown(){
@@ -2619,8 +2730,10 @@ function renderTown(el){
   }
   var si=stageIndex(econ.total), st=TOWN_STAGES[si], nx=TOWN_STAGES[si+1], stats=townStats();
   var built=BUILDINGS.filter(function(b){return bLevel(b.id)>0;});
-  var h='<div class="town-head">';
-  h+='<div class="town-sky2">';
+  var dl=townDecay();
+  var h='<div class="town-head decay'+dl+'">';
+  h+='<div class="town-sky2"'+(dl&&townSrc(dl>=3?'bg_slum':'bg_dirty')?' style="background-image:url('+townSrc(dl>=3?'bg_slum':'bg_dirty')+'),linear-gradient(160deg,#868E96,#5C5F66)"':'')+'>';
+  if(dl) h+='<div class="decay-banner">'+DECAY_INFO[dl].icon+' 街が「'+DECAY_INFO[dl].name+'」状態です</div>';
   h+='<div style="display:flex;justify-content:space-between;align-items:flex-start">';
   h+='<div><div style="font-size:11px;opacity:.85">マイ街</div><div style="font-size:19px;font-weight:900">'+st.icon+' '+st.name+'</div>';
   h+='<div style="font-size:11px;opacity:.9;margin-top:2px">👥 人口 '+townPopulation().toLocaleString()+'人</div></div>';
@@ -2651,10 +2764,11 @@ function renderTown(el){
   h+='<div class="town-news">'+townNews(stats).map(function(t){return '<div>'+t+'</div>';}).join('')+'</div>';
   // 地図（タイル）
   h+='<div style="font-size:13px;font-weight:800;color:#333;margin:12px 2px 8px">🗺️ 多摩境マップ <span style="font-size:11px;color:#999;font-weight:400">タップで建設・アップグレード</span></div>';
-  h+='<div class="town-map">';
+  h+='<div class="town-map decay'+dl+'">';
+  h+=decayScatter(dl);
   BUILDINGS.forEach(function(b,i){
     var lv=bLevel(b.id), locked=si<b.stage;
-    var cls='tm-tile'+(lv?' built':locked?' locked':' empty');
+    var cls='tm-tile'+(lv?' built':locked?' locked':' empty')+(lv&&dl>=2?' ruined':'');
     h+='<button class="'+cls+'" data-b="'+b.id+'" style="'+(lv?'background:'+CAT_COLORS[b.cat]+';':'')+'animation-delay:'+(i*0.02)+'s">';
     if(locked){
       h+='<span style="font-size:22px">🔒</span><span class="tm-name">'+b.name+'</span><span class="tm-sub">'+TOWN_STAGES[b.stage].name+'で解放</span>';
@@ -3409,6 +3523,122 @@ function restoreProgressFromCloud(data){
     store().setItem('eiken_passes',JSON.stringify(localPasses));
   }catch(e){console.warn('合格記録復元エラー',e);}
 }
+// ==== 画像アイコン：ui フォルダに画像を置くだけで絵文字が絵に切り替わる ====
+// 対応形式：png / webp / jpg（ChatGPT から保存したままの形式でOK。ファイル名だけ合わせる）
+var UI_AUTO_IMAGES=true, UI_IMG_DIR='ui/', UI_EXTS=['png','webp','jpg'];
+// 絵文字 → 画像ファイル名
+var UI_EMOJI={
+  '📖':'mode_vocab','📕':'mode_mistakes','📋':'mode_wordlist','📊':'mode_stats','⏱':'mode_test','🏆':'mode_ranking',
+  '✏':'mode_choice','🎤':'mode_voice','⭕':'judge_correct','❌':'judge_wrong',
+  '🔊':'voice_speak','🎧':'voice_ready','⏸':'voice_pause',
+  '🔥':'icon_streak','🎯':'icon_mission','🎁':'icon_gift','📢':'icon_news','🔒':'icon_lock',
+  '⭐':'icon_star','👑':'icon_crown','👤':'icon_guest','🏗':'icon_build','⬆':'icon_upgrade',
+  '🥇':'medal_1','🥈':'medal_2','🥉':'medal_3',
+  '🎓':'stat_ac','😊':'stat_hp','💰':'stat_ri','❤':'stat_he','🛡':'stat_sa','🌳':'stat_na','🚃':'stat_cv',
+  '🌱':'stage_0','🏠':'stage_1','🏘':'stage_2','🏢':'stage_3','🏙':'stage_4','🌍':'stage_5',
+  '🗑':'decay_1','🏚':'decay_2','☠':'decay_3'
+};
+// メニューのカードの中だけ別の絵にするもの
+var UI_EMOJI_MODECARD={'🏙':'mode_town'};
+var _uiSrc={}, _uiRe=null, _uiObs=null;
+function uiSrc(key){ return _uiSrc[key]||''; }
+function uiProbe(key,cb){
+  var i=0;
+  (function next(){
+    if(i>=UI_EXTS.length){ cb(false); return; }
+    var url=UI_IMG_DIR+key+'.'+UI_EXTS[i++], im=new Image();
+    im.onload=function(){ _uiSrc[key]=url; cb(true); };
+    im.onerror=next;
+    im.src=url;
+  })();
+}
+function uiBuildRe(){
+  var ks=Object.keys(UI_EMOJI).concat(Object.keys(UI_EMOJI_MODECARD)).filter(function(e){
+    return _uiSrc[UI_EMOJI[e]]||_uiSrc[UI_EMOJI_MODECARD[e]];
+  });
+  if(!ks.length){ _uiRe=null; return; }
+  ks.sort(function(a,b){return b.length-a.length;});
+  _uiRe=new RegExp('('+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')\uFE0F?','g');
+}
+function uiImgEl(key,emoji){
+  var im=document.createElement('img');
+  im.src=_uiSrc[key]; im.alt=emoji; im.className='ui-ic'; im.draggable=false;
+  return im;
+}
+var UI_SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1,TITLE:1,SELECT:1};
+function uiSwapText(node){
+  var t=node.nodeValue; if(!_uiRe||!t) return;
+  _uiRe.lastIndex=0; if(!_uiRe.test(t)) return;
+  var p=node.parentNode; if(!p||UI_SKIP[p.nodeName]) return;
+  if(p.closest&&p.closest('[data-noui]')) return;
+  var inCard=p.closest&&p.closest('.mode-card');
+  var inMic=p.closest&&p.closest('.vo-mic');
+  var frag=document.createDocumentFragment(), last=0, m;
+  _uiRe.lastIndex=0;
+  while((m=_uiRe.exec(t))){
+    var e=m[1], key=(inCard&&UI_EMOJI_MODECARD[e]&&_uiSrc[UI_EMOJI_MODECARD[e]])?UI_EMOJI_MODECARD[e]:UI_EMOJI[e];
+    if(inMic&&e==='🎤'&&_uiSrc.voice_listen) key='voice_listen';
+    if(!key||!_uiSrc[key]) continue;
+    if(m.index>last) frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+    frag.appendChild(uiImgEl(key,m[0]));
+    last=m.index+m[0].length;
+  }
+  if(!last) return;
+  if(last<t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+  p.replaceChild(frag,node);
+}
+function uiScan(root){
+  if(!root) return;
+  if(root.nodeType===3){ uiSwapText(root); return; }
+  if(root.nodeType!==1||UI_SKIP[root.nodeName]) return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false), list=[], n;
+  while((n=w.nextNode())) list.push(n);
+  list.forEach(uiSwapText);
+  uiSpecial(root);
+}
+// 絵文字以外の置きかえ（合格スタンプ・背景）
+function uiSpecial(root){
+  if(_uiSrc.stamp_pass){
+    var sv=(root.id==='pass-stamp')?root:(root.querySelector&&root.querySelector('svg#pass-stamp'));
+    if(sv&&sv.nodeName.toLowerCase()==='svg'){
+      var im=document.createElement('img');
+      im.src=_uiSrc.stamp_pass; im.alt='合格'; im.id='pass-stamp';
+      im.setAttribute('style',sv.getAttribute('style')||''); im.style.width='170px'; im.style.height='170px';
+      sv.parentNode.replaceChild(im,sv);
+    }
+  }
+}
+function uiApplyBackgrounds(){
+  if(_uiSrc.bg_app) document.body.style.backgroundImage='url('+_uiSrc.bg_app+')', document.body.classList.add('has-bg');
+  var ov=document.getElementById('login-overlay');
+  if(ov&&_uiSrc.bg_login){ ov.style.background='url('+_uiSrc.bg_login+') center/cover no-repeat'; ov.classList.add('has-bg'); }
+}
+function uiStart(){
+  if(!UI_AUTO_IMAGES) return;
+  var keys={}, k;
+  for(k in UI_EMOJI) keys[UI_EMOJI[k]]=1;
+  for(k in UI_EMOJI_MODECARD) keys[UI_EMOJI_MODECARD[k]]=1;
+  ['stamp_pass','bg_app','bg_login','confetti','voice_listen'].forEach(function(x){keys[x]=1;});
+  var list=Object.keys(keys), left=list.length, timer=null;
+  function refresh(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){ uiBuildRe(); uiApplyBackgrounds(); uiScan(document.body); },60);
+  }
+  list.forEach(function(key){ uiProbe(key,function(ok){ left--; if(ok) refresh(); }); });
+  if(window.MutationObserver&&!_uiObs){
+    _uiObs=new MutationObserver(function(muts){
+      if(!_uiRe&&!_uiSrc.stamp_pass) return;
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='characterData') uiSwapText(m.target);
+        else for(var j=0;j<m.addedNodes.length;j++){ var a=m.addedNodes[j]; if(a.className!=='ui-ic') uiScan(a); }
+      }
+    });
+    _uiObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+}
+uiStart();
+
 </script>
 </body>
 </html>
