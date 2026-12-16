@@ -28,7 +28,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .word-counter{font-size:12px;color:#aaa;text-align:center;margin-bottom:20px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
 .choice-btn{padding:12px 8px;border:1px solid #ddd;border-radius:8px;font-size:14px;cursor:pointer;background:#fff;color:#111;transition:all 0.15s;text-align:center;line-height:1.4}
-.choice-btn:hover:not(.disabled){background:#f0f0f0}
+@media (hover:hover){.choice-btn:hover:not(.disabled){background:#f0f0f0}}
 .choice-btn.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A;font-weight:600}
 .choice-btn.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
 .choice-btn.disabled{cursor:default}
@@ -40,7 +40,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .fill-blank{background:#EBF4FF;border-radius:4px;padding:2px 8px;font-weight:600;color:#185FA5}
 .qchoices{display:flex;flex-direction:column;gap:8px}
 .qchoice-btn{padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;cursor:pointer;background:#fff;color:#111;text-align:left;transition:all 0.15s}
-.qchoice-btn:hover:not(.disabled){background:#f0f0f0}
+@media (hover:hover){.qchoice-btn:hover:not(.disabled){background:#f0f0f0}}
 .qchoice-btn.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A;font-weight:600}
 .qchoice-btn.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
 .qchoice-btn.disabled{cursor:default}
@@ -64,7 +64,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .cat-row{margin-bottom:14px}
 .test-grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .tg-btn{padding:12px 8px;border:1px solid #ddd;border-radius:8px;font-size:14px;cursor:pointer;background:#fff;color:#111;font-weight:600;transition:all 0.15s}
-.tg-btn:hover{background:#EBF4FF;border-color:#185FA5;color:#185FA5}
+@media (hover:hover){.tg-btn:hover{background:#EBF4FF;border-color:#185FA5;color:#185FA5}}
 .timer-bar{display:flex;align-items:center;justify-content:space-between;background:#f5f5f5;border-radius:8px;padding:10px 14px;margin-bottom:16px}
 .timer-num{font-size:22px;font-weight:700;color:#111;font-variant-numeric:tabular-nums}
 .timer-num.danger{color:#A32D2D}
@@ -74,7 +74,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .test-word{font-size:28px;font-weight:700;color:#111;text-align:center;margin-bottom:20px}
 .test-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .test-choice{padding:12px 8px;border:1px solid #ddd;border-radius:8px;font-size:13px;cursor:pointer;background:#fff;color:#111;text-align:center;line-height:1.4;transition:all 0.1s}
-.test-choice:hover:not(.disabled){background:#f0f0f0}
+@media (hover:hover){.test-choice:hover:not(.disabled){background:#f0f0f0}}
 .test-choice.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A;font-weight:600}
 .test-choice.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
 .test-choice.disabled{cursor:default}
@@ -240,6 +240,10 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .town-head.decay2 .town-sky2{background:linear-gradient(160deg,#8A929C,#7B7486 60%,#6E6478)}
 .town-head.decay3 .town-sky2{background:linear-gradient(160deg,#5C5F66,#4A3F55 60%,#3B2F45)}
 .town-sky2{background-size:cover;background-position:center bottom}
+.decay-smog{position:absolute;left:-10%;width:120%;opacity:.38;pointer-events:none;z-index:3;animation:smogdrift 14s ease-in-out infinite alternate}
+@keyframes smogdrift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.town-sky2.has-img{text-shadow:0 1px 3px rgba(0,0,0,.45);background-size:cover!important;background-position:center 75%!important}
+.town-skyline img{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .town-map.decay1{background:linear-gradient(#D8F0C8,#C2E0A8)}
 .town-map.decay2{background:linear-gradient(#D9D2B0,#BFB58C)}
 .town-map.decay3{background:linear-gradient(#A8A08A,#7E7663)}
@@ -247,7 +251,8 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .town-head.decay3 .town-skyline span{filter:grayscale(.85) sepia(.5) brightness(.7)}
 .tm-tile.ruined{filter:grayscale(.65) sepia(.35) brightness(.92);background:rgba(120,110,90,.25)!important}
 .tm-tile.ruined::after{content:'🕸️';position:absolute;top:2px;right:3px;font-size:12px}
-.tm-tile{position:relative}
+.tm-tile{position:relative;min-width:0;overflow:hidden}
+.tm-tile>img,.tm-tile>span>img{max-width:100%;height:auto!important;aspect-ratio:1/1}
 .ruin-f{filter:grayscale(.7) sepia(.45) brightness(.85) contrast(1.1)}
 .decay-obj{position:absolute;z-index:2;pointer-events:none;animation:wobble 2.4s ease-in-out infinite}
 @keyframes wobble{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
@@ -287,8 +292,56 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .ui-ic{width:1.25em;height:1.25em;object-fit:contain;vertical-align:-0.25em;display:inline-block}
 .mode-icon .ui-ic{width:52px;height:52px;vertical-align:middle}
 .mode-card.wide .mode-icon .ui-ic{width:48px;height:48px}
+.mode-grid{grid-template-columns:repeat(6,1fr)!important}
+.mode-grid>.mode-card{grid-column:span 3;min-width:0}
+.mode-grid>.mode-card.wide,.mode-grid>.mode-card.hero{grid-column:1/-1}
+.mode-grid>.mode-card.mini{grid-column:span 2;min-height:0;padding:10px 4px;text-align:center}
+.mode-card.mini .mode-icon{margin:0 auto 2px;font-size:26px}
+.mode-card.mini .mode-icon .ui-ic{width:40px;height:40px}
+.mode-card.mini .mode-title{font-size:13px;line-height:1.25}
+.mode-card.hero{display:flex;align-items:center;gap:12px;padding:18px 16px;min-height:132px;box-shadow:0 4px 0 rgba(11,74,139,.18),0 6px 18px rgba(24,95,165,.18)}
+.mode-card.hero .mode-icon{font-size:52px;margin:0;flex:none}
+.mode-card.hero .mode-icon .ui-ic{width:84px;height:84px}
+.mode-card.hero .hero-body{flex:1;min-width:0}
+.mode-card.hero .mode-title{font-size:24px;letter-spacing:-.5px}
+.mode-card.hero .mode-desc{font-size:12px}
+.hero-prog{margin-top:8px;font-size:12px;font-weight:700}
+.hero-prog .hp-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.7);overflow:hidden;margin-top:4px}
+.hero-prog .hp-bar>div{height:100%;border-radius:8px;background:linear-gradient(90deg,#4DABF7,#185FA5)}
+.hero-go{flex:none;width:44px;height:44px;border-radius:50%;background:#185FA5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 0 #0C447C;animation:heroPulse 1.8s ease-in-out infinite}
+@keyframes heroPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .vo-icon .ui-ic,.vo-big .ui-ic{width:1.1em;height:1.1em}
 body.has-bg{background-size:cover;background-position:center;background-attachment:fixed}
+
+.gc-overlay{z-index:400;background:rgba(10,30,60,.55);backdrop-filter:blur(2px)}
+.gc-card{background:#fff;border-radius:22px;padding:22px 18px;width:100%;max-width:400px;max-height:92vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
+.gc-title{font-size:19px;font-weight:900;color:#0B4A8B;margin-bottom:6px}
+.gc-sub{font-size:13px;color:#555;line-height:1.7;margin-bottom:16px}
+.gc-big{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer;font-size:15px}
+.gc-big b{display:block;font-size:17px}.gc-big small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.gc-ic{font-size:30px}
+.gc-yes{background:linear-gradient(135deg,#E5F8EA,#C8F0D3);color:#1E6B35}
+.gc-no{background:linear-gradient(135deg,#E3F0FF,#C9E2FF);color:#0B4A8B}
+.gc-link{background:none;border:none;color:#888;font-size:13px;padding:10px;cursor:pointer;text-decoration:underline}
+.gc-main{width:100%;border:none;border-radius:14px;padding:15px;font-size:17px;font-weight:900;color:#fff;background:#185FA5;box-shadow:0 4px 0 #0C447C;cursor:pointer;margin:6px 0 4px}
+.gc-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}
+.gc-g{padding:14px 4px;border:2px solid #ddd;border-radius:12px;background:#fff;font-size:15px;font-weight:800;color:#555;cursor:pointer}
+.gc-g.sel{background:#185FA5;border-color:#185FA5;color:#fff}
+.gc-qhead{display:flex;justify-content:space-between;font-size:12px;color:#888;margin-bottom:6px}
+.gc-dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:8px;margin-bottom:10px}
+.gc-dots i{width:8px;height:8px;border-radius:50%;background:#51CF66}.gc-dots i.x{background:#FF8787}
+.gc-word{font-size:30px;font-weight:900;color:#111;margin:8px 0 16px}
+.gc-speak{background:none;border:none;font-size:20px;opacity:.6;cursor:pointer;vertical-align:middle}
+.gc-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.gc-ch{padding:14px 6px;min-height:56px;border:2px solid #ddd;border-radius:12px;background:#fff;font-size:15px;color:#111;cursor:pointer}
+.gc-ch.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A;font-weight:700}
+.gc-ch.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.gc-dunno{width:100%;min-height:0;padding:10px;color:#888;background:#F4F4F4;border-color:#eee}
+.gc-rec{font-size:44px;font-weight:900;color:#E8590C;margin:4px 0 6px}
+.gc-table{background:#F7F9FC;border-radius:12px;padding:8px 12px;margin-bottom:14px;text-align:left}
+.gc-table>div{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.gc-table b.ok{color:#2B8A3E}.gc-table b.ng{color:#C92A2A}
+.gc-open{width:100%;margin-top:6px;padding:14px;border:2px dashed #9775FA;border-radius:14px;background:#F8F4FF;color:#5B2DB3;font-size:14px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -303,8 +356,8 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
     <div id="login-err" style="font-size:13px;color:#A32D2D;background:#FCEBEB;padding:8px 12px;border-radius:6px;margin-bottom:12px;display:none"></div>
     <label style="font-size:13px;color:#555;display:block;margin-bottom:6px">生徒ID（S/Tから始まるID、または数字8桁）</label>
     <input id="login-sid" type="text" inputmode="text" autocomplete="off" placeholder="例：S01234567" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px;outline:none">
-    <label style="font-size:13px;color:#555;display:block;margin-bottom:6px">受験する級を選ぶ</label>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px" id="login-grade-btns">
+    <div style="height:8px"></div>
+    <div style="display:none" id="login-grade-btns">
       <button class="login-grade-btn" data-g="5">5級</button>
       <button class="login-grade-btn" data-g="4">4級</button>
       <button class="login-grade-btn" data-g="3">3級</button>
@@ -348,25 +401,26 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
     <button class="grade-btn" data-grade="p1">準1級</button>
   </div>
   <div class="mode-grid">
-    <div class="mode-card active" data-mode="vocab">
+    <div class="mode-card hero active" data-mode="vocab">
       <div class="mode-icon">📖</div>
-      <div class="mode-title">単語・熟語</div>
-      <div class="mode-desc">4択クイズで覚える<br>1問正解で<span class="pp-slot"></span>+1</div>
+      <div class="hero-body">
+        <div class="mode-title">単語・熟語</div>
+        <div class="mode-desc">4択・音声で覚えよう</div>
+        <div class="hero-prog" id="hero-prog"></div>
+      </div>
+      <div class="hero-go">▶</div>
     </div>
-    <div class="mode-card" data-mode="mistakes">
+    <div class="mode-card mini" data-mode="mistakes">
       <div class="mode-icon">📕</div>
-      <div class="mode-title">まちがいノート</div>
-      <div class="mode-desc">苦手な単語を<br>集中して復習</div>
+      <div class="mode-title">まちがい<br>ノート</div>
     </div>
-    <div class="mode-card" data-mode="wordlist">
+    <div class="mode-card mini" data-mode="wordlist">
       <div class="mode-icon">📋</div>
-      <div class="mode-title">単語リスト</div>
-      <div class="mode-desc">級の単語を一覧で<br>発音も聞ける</div>
+      <div class="mode-title">単語<br>リスト</div>
     </div>
-    <div class="mode-card" data-mode="stats">
+    <div class="mode-card mini" data-mode="stats">
       <div class="mode-icon">📊</div>
-      <div class="mode-title">進捗確認</div>
-      <div class="mode-desc">どこまで覚えたか<br>チェック</div>
+      <div class="mode-title">進捗<br>確認</div>
     </div>
     <div class="mode-card wide" data-mode="test100">
       <div class="mode-icon">⏱️</div>
@@ -387,7 +441,7 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
   <div class="content-area" id="content-area"></div>
 </div>
 <script>
-const VOCAB={"5":[["friend", "友達", "名"], ["member", "メンバー", "名"], ["man", "男性", "名"], ["woman", "女性", "名"], ["lady", "ご婦人", "名"], ["adult", "大人", "名"], ["boy", "少年", "名"], ["girl", "少女", "名"], ["child", "子ども", "名"], ["children", "child の複数形", "名"], ["baby", "赤ちゃん", "名"], ["people", "人々", "名"], ["job", "仕事", "名"], ["worker", "働く人", "名"], ["doctor", "医者", "名"], ["player", "選手", "名"], ["cook", "コック", "名"], ["driver", "運転手", "名"], ["officer", "役人", "名"], ["singer", "歌手", "名"], ["farmer", "農場経営者", "名"], ["nurse", "看護師", "名"], ["pilot", "パイロット", "名"], ["waiter", "ウエーター", "名"], ["police officer", "警察官", "名"], ["dancer", "ダンサー", "名"], ["pianist", "ピアニスト", "名"], ["firefighter", "消防士", "名"], ["brother", "兄、弟", "名"], ["sister", "姉、妹", "名"], ["father", "父", "名"], ["mother", "母", "名"], ["family", "家族", "名"], ["uncle", "おじ", "名"], ["aunt", "おば", "名"], ["son", "息子", "名"], ["daughter", "娘", "名"], ["grandfather", "祖父", "名"], ["grandmother", "祖母", "名"], ["one", "1", "名"], ["two", "2", "名"], ["three", "3", "名"], ["four", "4", "名"], ["five", "5", "名"], ["six", "6", "名"], ["seven", "7", "名"], ["eight", "8", "名"], ["nine", "9", "名"], ["ten", "10", "名"], ["eleven", "11", "名"], ["twelve", "12", "名"], ["thirteen", "13", "名"], ["fourteen", "14", "名"], ["fifteen", "15", "名"], ["sixteen", "16", "名"], ["seventeen", "17", "名"], ["eighteen", "18", "名"], ["nineteen", "19", "名"], ["twenty", "20", "名"], ["thirty", "30", "名"], ["forty", "40", "名"], ["fifty", "50", "名"], ["sixty", "60", "名"], ["seventy", "70", "名"], ["eighty", "80", "名"], ["ninety", "90", "名"], ["hundred", "100", "名"], ["thousand", "1000", "名"], ["first", "1 番目の", "形"], ["second", "2 番目の", "形"], ["third", "3 番目の", "形"], ["fourth", "4 番目の", "形"], ["fifth", "5 番目の", "形"], ["sixth", "6 番目の", "形"], ["seventh", "7 番目の", "形"], ["eighth", "8 番目の", "形"], ["ninth", "9 番目の", "形"], ["tenth", "10 番目の", "形"], ["eleventh", "11 番目の", "形"], ["twelfth", "12 番目の", "形"], ["twice", "２回", "名"], ["today", "今日", "名"], ["tomorrow", "明日", "名"], ["yesterday", "きのう", "名"], ["day", "日", "名"], ["date", "日付", "名"], ["time", "時刻", "名"], ["hour", "１時間", "名"], ["minute", "分", "名"], ["morning", "朝、午前", "名"], ["noon", "正午", "名"], ["afternoon", "午後", "名"], ["evening", "夕方、晩", "名"], ["night", "夜", "名"], ["week", "週", "名"], ["weekend", "週末", "名"], ["year", "年", "名"], ["month", "月、１ヶ月", "名"], ["January", "１月", "名"], ["February", "２月", "名"], ["March", "３月", "名"], ["April", "４月", "名"], ["May", "５月", "名"], ["June", "６月", "名"], ["July", "７月", "名"], ["August", "８月", "名"], ["September", "９月", "名"], ["October", "１０月", "名"], ["November", "１１月", "名"], ["December", "１２月", "名"], ["spring", "春", "名"], ["summer", "夏", "名"], ["fall", "秋", "名"], ["autumn", "秋", "名"], ["winter", "冬", "名"], ["party", "パーティー", "名"], ["present", "プレゼント", "名"], ["holiday", "休日", "名"], ["festival", "祭り", "名"], ["birthday", "誕生日", "名"], ["Sunday", "日曜日", "名"], ["Monday", "月曜日", "名"], ["Tuesday", "火曜日", "名"], ["Wednesday", "水曜日", "名"], ["Thursday", "木曜日", "名"], ["Friday", "金曜日", "名"], ["Saturday", "土曜日", "名"], ["meter", "メートル", "名"], ["centimeter", "センチメートル", "名"], ["dollar", "ドル", "名"], ["cent", "セント", "名"], ["yen", "円", "名"], ["kilogram", "キログラム", "名"], ["house", "家", "名"], ["room", "部屋", "名"], ["home", "家庭", "名"], ["table", "テーブル", "名"], ["bed", "ベッド", "名"], ["door", "ドア", "名"], ["book", "本", "名"], ["picture", "絵", "名"], ["computer", "コンピューター", "名"], ["box", "箱", "名"], ["TV", "テレビ", "名"], ["cap", "縁のない帽子", "名"], ["bag", "かばん", "名"], ["letter", "手紙", "名"], ["camera", "カメラ", "名"], ["pet", "ペット", "名"], ["T-shirt", "Ｔシャツ", "名"], ["window", "窓", "名"], ["e-mail", "Eメール", "名"], ["bath", "入浴", "名"], ["watch", "腕時計", "名"], ["comic book", "マンガ本", "名"], ["umbrella", "傘", "名"], ["chair", "いす", "名"], ["magazine", "雑誌", "名"], ["phone", "電話", "名"], ["bathroom", "浴室", "名"], ["hat", "ふちのある帽子", "名"], ["cup", "カップ", "名"], ["kitchen", "キッチン", "名"], ["desk", "机", "名"], ["basket", "かご", "名"], ["garden", "庭", "名"], ["bedroom", "寝室", "名"], ["newspaper", "新聞", "名"], ["shirt", "シャツ", "名"], ["DVD", "ＤＶＤ", "名"], ["floor", "床", "名"], ["glove", "手袋", "名"], ["living room", "居間", "名"], ["shoe", "くつ", "名"], ["jacket", "ジャケット", "名"], ["postcard", "はがき", "名"], ["shower", "シャワー", "名"], ["sofa", "ソファー", "名"], ["album", "アルバム", "名"], ["card", "カード", "名"], ["curtain", "カーテン", "名"], ["diary", "日記", "名"], ["dining room", "食堂", "名"], ["radio", "ラジオ", "名"], ["towel", "タオル", "名"], ["backpack", "バックパック", "名"], ["calendar", "カレンダー", "名"], ["coat", "コート", "名"], ["pocket", "ポケット", "名"], ["skirt", "スカート", "名"], ["toy", "おもちゃ", "名"], ["wall", "壁", "名"], ["clock", "置き時計", "名"], ["coin", "硬貨", "名"], ["doghouse", "犬小屋", "名"], ["living", "暮らし", "名"], ["package", "荷物", "名"], ["poster", "ポスター", "名"], ["shoes", "くつ", "名"], ["soap", "せっけん", "名"], ["telephone", "電話", "名"], ["case", "箱", "名"], ["life", "生活", "名"], ["light", "明かり", "名"], ["video", "ビデオ", "名"], ["dream", "夢", "名"], ["exercise", "運動", "名"], ["glasses", "めがね", "名"], ["hobby", "趣味", "名"], ["park", "公園", "名"], ["train", "列車", "名"], ["bus", "バス", "名"], ["library", "図書館", "名"], ["car", "車", "名"], ["movie", "映画", "名"], ["restaurant", "レストラン", "名"], ["station", "駅", "名"], ["shop", "店", "名"], ["zoo", "動物園", "名"], ["city", "都市", "名"], ["museum", "博物館", "名"], ["hospital", "病院", "名"], ["street", "通り", "名"], ["store", "店", "名"], ["supermarket", "スーパーマーケット", "名"], ["office", "会社", "名"], ["department store", "デパート", "名"], ["ship", "船", "名"], ["ticket", "チケット", "名"], ["airport", "空港", "名"], ["bookstore", "書店", "名"], ["bridge", "橋", "名"], ["building", "建物", "名"], ["tower", "塔", "名"], ["bank", "銀行", "名"], ["bus stop", "バス停", "名"], ["gas station", "ガソリンスタンド", "名"], ["hotel", "ホテル", "名"], ["plane", "飛行機", "名"], ["post office", "郵便局", "名"], ["police station", "警察署", "名"], ["taxi", "タクシー", "名"], ["shopping", "買物", "名"], ["place", "場所", "名"], ["theater", "劇場", "名"], ["post", "郵便", "名"], ["police", "警察", "名"], ["bench", "ベンチ", "名"], ["City Hall", "市役所", "名"], ["movie theater", "映画館", "名"], ["town", "町", "名"], ["village", "村", "名"], ["money", "お金", "名"], ["musical", "ミュージカル", "名"], ["trip", "旅行", "名"], ["turn", "順番", "名"], ["school", "学校", "名"], ["textbook", "教科書", "名"], ["class", "クラス", "名"], ["pen", "ペン", "名"], ["homework", "宿題", "名"], ["name", "名前", "名"], ["math", "数学", "名"], ["student", "生徒", "名"], ["teacher", "先生", "名"], ["pencil", "鉛筆", "名"], ["club", "クラブ", "名"], ["eraser", "消しゴム", "名"], ["dictionary", "辞書", "名"], ["gym", "体育館", "名"], ["science", "理科", "名"], ["classroom", "教室", "名"], ["notebook", "ノート", "名"], ["art", "美術", "名"], ["classmate", "同級生", "名"], ["number", "番号", "名"], ["subject", "科目", "名"], ["story", "物語", "名"], ["pencil case", "筆箱", "名"], ["lesson", "レッスン", "名"], ["page", "ページ", "名"], ["pool", "プール", "名"], ["cafeteria", "カフェテリア", "名"], ["test", "テスト", "名"], ["P.E.", "体育", "名"], ["ruler", "定規", "名"], ["blackboard", "黒板", "名"], ["ground", "グラウンド", "名"], ["history", "歴史", "名"], ["idea", "考え", "名"], ["chalk", "チョーク", "名"], ["exam", "試験", "名"], ["map", "地図", "名"], ["plan", "計画", "名"], ["question", "質問", "名"], ["music", "音楽", "名"], ["show", "番組、ショー", "名"], ["song", "歌", "名"], ["CD", "ＣＤ", "名"], ["band", "バンド", "名"], ["concert", "コンサート", "名"], ["guitar", "ギター", "名"], ["piano", "ピアノ", "名"], ["violin", "バイオリン", "名"], ["flute", "フルート", "名"], ["drum", "太鼓", "名"], ["harmonica", "ハーモニカ", "名"], ["breakfast", "朝食", "名"], ["lunch", "昼食", "名"], ["lunchtime", "昼食時間", "名"], ["dinner", "夕食", "名"], ["glass", "コップ", "名"], ["tea", "茶", "名"], ["coffee", "コーヒー", "名"], ["plate", "浅い皿", "名"], ["knife", "ナイフ", "名"], ["fork", "フォーク", "名"], ["dish", "皿", "名"], ["spoon", "スプーン", "名"], ["lunchbox", "弁当箱", "名"], ["chopstick", "はし", "名"], ["food", "食べ物", "名"], ["egg", "卵", "名"], ["milk", "牛乳", "名"], ["fruit", "果物", "名"], ["ice", "氷", "名"], ["sugar", "砂糖", "名"], ["cake", "ケーキ", "名"], ["bread", "パン", "名"], ["meat", "肉", "名"], ["salt", "塩", "名"], ["cream", "クリーム", "名"], ["apple", "リンゴ", "名"], ["orange", "オレンジ", "名"], ["vegetable", "野菜", "名"], ["potato", "じゃがいも", "名"], ["chocolate", "チョコレート", "名"], ["sandwich", "サンドイッチ", "名"], ["juice", "ジュース", "名"], ["jam", "ジャム", "名"], ["rice", "米", "名"], ["pie", "パイ", "名"], ["ham", "ハム", "名"], ["tomato", "トマト", "名"], ["soup", "スープ", "名"], ["salad", "サラダ", "名"], ["onion", "玉ねぎ", "名"], ["banana", "バナナ", "名"], ["sausage", "ソーセージ", "名"], ["carrot", "にんじん", "名"], ["grape", "ぶどう", "名"], ["peach", "もも", "名"], ["strawberry", "いちご", "名"], ["pizza", "ピザ", "名"], ["curry", "カレー", "名"], ["dessert", "デザート", "名"], ["burger", "ハンバーガー", "名"], ["pineapple", "パイナップル", "名"], ["ice cream", "アイスクリーム", "名"], ["yogurt", "ヨーグルト", "名"], ["spaghetti", "スパゲティー", "名"], ["cucumber", "きゅうり", "名"], ["hamburger", "ハンバーガー", "名"], ["pumpkin", "かぼちゃ", "名"], ["cookie", "クッキー", "名"], ["sushi", "寿司", "名"], ["team", "チーム", "名"], ["game", "試合", "名"], ["sport", "スポーツ", "名"], ["score", "得点", "名"], ["ball", "ボール", "名"], ["softball", "ソフトボール", "名"], ["football", "フットボール", "名"], ["tennis", "テニス", "名"], ["bike", "自転車", "名"], ["soccer", "サッカー", "名"], ["bicycle", "自転車", "名"], ["racket", "ラケット", "名"], ["baseball", "野球", "名"], ["badminton", "バドミントン", "名"], ["basketball", "バスケットボール", "名"], ["volleyball", "バレーボール", "名"], ["English", "英語", "名"], ["Japanese", "日本語", "名"], ["French", "フランス語", "名"], ["world", "世界", "名"], ["country", "国", "名"], ["Japan", "日本", "名"], ["England", "イギリス", "名"], ["France", "フランス", "名"], ["Germany", "ドイツ", "名"], ["Australia", "オーストラリア", "名"], ["China", "中国", "名"], ["India", "インド", "名"], ["Italy", "イタリア", "名"], ["Canada", "カナダ", "名"], ["Singapore", "シンガポール", "名"], ["American", "アメリカ人", "名"], ["Spanish", "スペイン人", "名"], ["hand", "手", "名"], ["eye", "目", "名"], ["hair", "髪の毛", "名"], ["leg", "脚", "名"], ["face", "顔", "名"], ["head", "頭", "名"], ["mouth", "口", "名"], ["finger", "手の指", "名"], ["teeth", "歯の複数形", "名"], ["foot", "足", "名"], ["ear", "耳", "名"], ["shoulder", "肩", "名"], ["neck", "首", "名"], ["animal", "動物", "名"], ["dog", "犬", "名"], ["bird", "鳥", "名"], ["cat", "猫", "名"], ["fish", "魚", "名"], ["sheep", "羊", "名"], ["rabbit", "ウサギ", "名"], ["dolphin", "イルカ", "名"], ["elephant", "象", "名"], ["butterfly", "蝶", "名"], ["monkey", "猿", "名"], ["hamster", "ハムスター", "名"], ["tree", "木", "名"], ["rose", "バラ", "名"], ["wood", "木", "名"], ["flower", "花", "名"], ["water", "水", "名"], ["sea", "海", "名"], ["river", "川", "名"], ["sun", "太陽", "名"], ["star", "星", "名"], ["rock", "岩", "名"], ["wind", "風", "名"], ["mountain", "山", "名"], ["weather", "天気", "名"], ["sky", "空", "名"], ["lake", "湖", "名"], ["beach", "海辺", "名"], ["cloud", "雲", "名"], ["snow", "雪", "名"], ["moon", "月", "名"], ["color", "色", "名"], ["black", "黒", "名"], ["white", "白", "名"], ["green", "緑色", "名"], ["red", "赤", "名"], ["blue", "青", "名"], ["brown", "茶色", "名"], ["yellow", "黄色", "名"], ["pink", "ピンク色", "名"], ["purple", "紫色", "名"], ["this", "これ", "代名"], ["that", "あれ", "代名"], ["these", "これら", "代名"], ["those", "あれら", "代名"], ["I", "私は", "代名"], ["my", "私の", "代名"], ["me", "私を", "代名"], ["mine", "私のもの", "代名"], ["you", "あなたは", "代名"], ["your", "あなたの", "代名"], ["you", "あなたを", "代名"], ["yours", "あなたのもの", "代名"], ["he", "彼は", "代名"], ["his", "彼の", "代名"], ["him", "彼を", "代名"], ["his", "彼のもの", "代名"], ["she", "彼女は", "代名"], ["her", "彼女の", "代名"], ["her", "彼女を", "代名"], ["hers", "彼女のもの", "代名"], ["it", "それは", "代名"], ["its", "それの", "代名"], ["it", "それを", "代名"], ["we", "私たちは", "代名"], ["our", "私たちの", "代名"], ["us", "私たちに", "代名"], ["ours", "私たちのもの", "代名"], ["they", "彼らは", "代名"], ["their", "彼らの", "代名"], ["them", "彼らを", "代名"], ["theirs", "彼らのもの", "代名"], ["one", "1 つ", "代名"], ["all", "すべての", "代名"], ["some", "いくつかの", "代名"], ["any", "いくつかの", "代名"], ["many", "たくさんの", "代名"], ["every", "毎～", "代名"], ["everything", "全てのもの", "代名"], ["everyone", "みんな", "代名"], ["am", "～である", "動"], ["are", "～である", "動"], ["is", "～である", "動"], ["\"　do", "does\"", ""], ["like", "～が好きである", "動"], ["have", "～を持っている", "動"], ["go", "行く", "動"], ["come", "来る", "動"], ["play", "遊ぶ", "動"], ["want", "～が欲しい", "動"], ["make", "～を作る", "動"], ["open", "～を開く", "動"], ["close", "～を閉じる", "動"], ["see", "～を見る", "動"], ["eat", "～を食べる", "動"], ["read", "～を読む", "動"], ["look", "注意して見る", "動"], ["watch", "～をじっと見る", "動"], ["know", "～を知っている", "動"], ["speak", "～を話す", "動"], ["use", "～を使う", "動"], ["wash", "～を洗う", "動"], ["run", "走る", "動"], ["write", "～を書く", "動"], ["take", "乗り物に乗る", "動"], ["live", "住む", "動"], ["sing", "～を歌う", "動"], ["get", "～を得る", "動"], ["study", "～を勉強する", "動"], ["walk", "歩く", "動"], ["listen", "聴く", "動"], ["drink", "～を飲む", "動"], ["swim", "泳ぐ", "動"], ["meet", "～に会う", "動"], ["cook", "～を料理する", "動"], ["start", "始まる", "動"], ["talk", "話す", "動"], ["teach", "教える", "動"], ["clean", "～を掃除する", "動"], ["help", "～を助ける", "動"], ["love", "～を愛する", "動"], ["sit", "座る", "動"], ["stand", "立つ", "動"], ["work", "働く", "動"], ["jump", "跳ぶ", "動"], ["brush", "をみがく", "動"], ["dance", "踊る", "動"], ["fly", "飛ぶ", "動"], ["skate", "スケートをする", "動"], ["stop", "～を止める", "動"], ["enjoy", "～を楽しむ", "動"], ["practice", "～を練習する", "動"], ["put", "～を置く", "動"], ["buy", "～を買う", "動"], ["cut", "～を切る", "動"], ["sleep", "眠る", "動"], ["need", "～を必要とする", "動"], ["paint", "絵の具で～を書く", "動"], ["rain", "雨が降る", "動"], ["call", "～に電話をかける", "動"], ["camp", "キャンプをする", "動"], ["find", "～を見つける", "動"], ["ski", "スキーをする", "動"], ["think", "～と思う", "動"], ["smile", "ほほえむ", "動"], ["begin", "～を始める", "動"], ["give", "～を与える", "動"], ["learn", "～を習う", "動"], ["wait", "待つ", "動"], ["hike", "ハイキングをする", "動"], ["shut", "閉める", "動"], ["carry", "運ぶ", "動"], ["sell", "売る", "動"], ["stay", "滞在", "動"], ["try", "やってみる", "動"], ["win", "勝つ", "動"], ["good", "良い", "形"], ["old", "古い", "形"], ["new", "新しい", "形"], ["fine", "元気で", "形"], ["nice", "すてきな", "形"], ["right", "正しい", "形"], ["big", "大きい", "形"], ["small", "小さい", "形"], ["little", "小さい", "形"], ["long", "長い", "形"], ["short", "短い", "形"], ["high", "高い", "形"], ["cute", "かわいい", "形"], ["next", "次の", "形"], ["great", "すばらしい", "形"], ["hungry", "空腹の", "形"], ["cold", "寒い", "形"], ["hot", "暑い", "形"], ["favorite", "お気に入りの", "形"], ["ready", "用意ができて", "形"], ["beautiful", "美しい", "形"], ["Chinese", "中国の", "形"], ["last", "最後の", "形"], ["wonderful", "すばらしい", "形"], ["tall", "背の高い", "形"], ["easy", "簡単な", "形"], ["happy", "幸せな", "形"], ["pretty", "きれいな", "形"], ["sunny", "晴れている", "形"], ["cloudy", "曇った", "形"], ["rainy", "雨の", "形"], ["windy", "風が強い", "形"], ["snowy", "雪の降る", "形"], ["young", "若い", "形"], ["large", "大きい", "形"], ["slow", "遅い", "形"], ["fast", "速い", "形"], ["busy", "忙しい", "形"], ["soft", "柔らかい", "形"], ["sweet", "甘い", "形"], ["warm", "暖かい", "形"], ["sleepy", "眠い", "形"], ["Italian", "イタリアの", "形"], ["kind", "親切な", "形"], ["much", "たくさんの", "形"], ["lot", "たくさん", "形"], ["more", "もっと多数の", "形"], ["final", "最後の", "形"], ["main", "主な", "形"], ["angry", "怒って", "形"], ["sad", "悲しい", "形"], ["bad", "悪い", "形"], ["special", "特別な", "形"], ["not", "～でない", "副"], ["here", "ここに", "副"], ["very", "とても", "副"], ["too", "～もまた", "副"], ["often", "しばしば", "副"], ["now", "今", "副"], ["there", "そこに", "副"], ["o’clock", "～時", "副"], ["up", "上へ", "副"], ["down", "下へ", "副"], ["into", "～の中へ", "副"], ["then", "それから", "副"], ["out", "外へ", "副"], ["only", "ただ～だけ", "副"], ["over", "上方に", "副"], ["just", "ちょうど", "副"], ["also", "～もまた", "副"], ["well", "上手に", "副"], ["off", "離れて", "副"], ["again", "再び", "副"], ["early", "早い", "副"], ["really", "本当に", "副"], ["always", "いつも", "副"], ["around", "～頃", "副"], ["together", "一緒に", "副"], ["sure", "もちろん", "副"], ["sometimes", "時々", "副"], ["usually", "普通", "副"], ["fast", "速く", "副"], ["the", "その", "冠"], ["a", "ひとつの", "冠"], ["what", "何", "疑"], ["how", "どうやって", "疑"], ["where", "どこに", "疑"], ["when", "いつ", "疑"], ["who", "誰が", "疑"], ["whose", "誰の", "疑"], ["which", "どちら", "疑"], ["why", "なぜ", "疑"], ["can", "～することができる", "助動"], ["will", "～だろう", "助動"], ["in", "～の中に", "前"], ["of", "～の", "前"], ["to", "～へ", "前"], ["for", "～のために", "前"], ["on", "～の上に", "前"], ["with", "～と一緒に", "前"], ["by", "～で", "前"], ["at", "～に", "前"], ["from", "～から", "前"], ["about", "～についての", "前"], ["after", "～の後に", "前"], ["before", "～の前に", "前"], ["under", "～の下に", "前"], ["near", "～の近くに", "前"], ["and", "～と…", "接"], ["or", "～か…", "接"], ["but", "けれども", "接"], ["so", "それで", "接"]],
+const VOCAB={"5":[["friend", "友達", "名"], ["member", "メンバー", "名"], ["man", "男性", "名"], ["woman", "女性", "名"], ["lady", "ご婦人", "名"], ["adult", "大人", "名"], ["boy", "少年", "名"], ["girl", "少女", "名"], ["child", "子ども", "名"], ["children", "child の複数形", "名"], ["baby", "赤ちゃん", "名"], ["people", "人々", "名"], ["job", "仕事", "名"], ["worker", "働く人", "名"], ["doctor", "医者", "名"], ["player", "選手", "名"], ["cook", "コック", "名"], ["driver", "運転手", "名"], ["officer", "役人", "名"], ["singer", "歌手", "名"], ["farmer", "農場経営者", "名"], ["nurse", "看護師", "名"], ["pilot", "パイロット", "名"], ["waiter", "ウエーター", "名"], ["police officer", "警察官", "名"], ["dancer", "ダンサー", "名"], ["pianist", "ピアニスト", "名"], ["firefighter", "消防士", "名"], ["brother", "兄、弟", "名"], ["sister", "姉、妹", "名"], ["father", "父", "名"], ["mother", "母", "名"], ["family", "家族", "名"], ["uncle", "おじ", "名"], ["aunt", "おば", "名"], ["son", "息子", "名"], ["daughter", "娘", "名"], ["grandfather", "祖父", "名"], ["grandmother", "祖母", "名"], ["one", "1", "名"], ["two", "2", "名"], ["three", "3", "名"], ["four", "4", "名"], ["five", "5", "名"], ["six", "6", "名"], ["seven", "7", "名"], ["eight", "8", "名"], ["nine", "9", "名"], ["ten", "10", "名"], ["eleven", "11", "名"], ["twelve", "12", "名"], ["thirteen", "13", "名"], ["fourteen", "14", "名"], ["fifteen", "15", "名"], ["sixteen", "16", "名"], ["seventeen", "17", "名"], ["eighteen", "18", "名"], ["nineteen", "19", "名"], ["twenty", "20", "名"], ["thirty", "30", "名"], ["forty", "40", "名"], ["fifty", "50", "名"], ["sixty", "60", "名"], ["seventy", "70", "名"], ["eighty", "80", "名"], ["ninety", "90", "名"], ["hundred", "100", "名"], ["thousand", "1000", "名"], ["first", "1 番目の", "形"], ["second", "2 番目の", "形"], ["third", "3 番目の", "形"], ["fourth", "4 番目の", "形"], ["fifth", "5 番目の", "形"], ["sixth", "6 番目の", "形"], ["seventh", "7 番目の", "形"], ["eighth", "8 番目の", "形"], ["ninth", "9 番目の", "形"], ["tenth", "10 番目の", "形"], ["eleventh", "11 番目の", "形"], ["twelfth", "12 番目の", "形"], ["twice", "２回", "名"], ["today", "今日", "名"], ["tomorrow", "明日", "名"], ["yesterday", "きのう", "名"], ["day", "日", "名"], ["date", "日付", "名"], ["time", "時刻", "名"], ["hour", "１時間", "名"], ["minute", "分", "名"], ["morning", "朝、午前", "名"], ["noon", "正午", "名"], ["afternoon", "午後", "名"], ["evening", "夕方、晩", "名"], ["night", "夜", "名"], ["week", "週", "名"], ["weekend", "週末", "名"], ["year", "年", "名"], ["month", "月、１ヶ月", "名"], ["January", "１月", "名"], ["February", "２月", "名"], ["March", "３月", "名"], ["April", "４月", "名"], ["May", "５月", "名"], ["June", "６月", "名"], ["July", "７月", "名"], ["August", "８月", "名"], ["September", "９月", "名"], ["October", "１０月", "名"], ["November", "１１月", "名"], ["December", "１２月", "名"], ["spring", "春", "名"], ["summer", "夏", "名"], ["fall", "秋", "名"], ["autumn", "秋", "名"], ["winter", "冬", "名"], ["party", "パーティー", "名"], ["present", "プレゼント", "名"], ["holiday", "休日", "名"], ["festival", "祭り", "名"], ["birthday", "誕生日", "名"], ["Sunday", "日曜日", "名"], ["Monday", "月曜日", "名"], ["Tuesday", "火曜日", "名"], ["Wednesday", "水曜日", "名"], ["Thursday", "木曜日", "名"], ["Friday", "金曜日", "名"], ["Saturday", "土曜日", "名"], ["meter", "メートル", "名"], ["centimeter", "センチメートル", "名"], ["dollar", "ドル", "名"], ["cent", "セント", "名"], ["yen", "円", "名"], ["kilogram", "キログラム", "名"], ["house", "家", "名"], ["room", "部屋", "名"], ["home", "家庭", "名"], ["table", "テーブル", "名"], ["bed", "ベッド", "名"], ["door", "ドア", "名"], ["book", "本", "名"], ["picture", "絵", "名"], ["computer", "コンピューター", "名"], ["box", "箱", "名"], ["TV", "テレビ", "名"], ["cap", "縁のない帽子", "名"], ["bag", "かばん", "名"], ["letter", "手紙", "名"], ["camera", "カメラ", "名"], ["pet", "ペット", "名"], ["T-shirt", "Ｔシャツ", "名"], ["window", "窓", "名"], ["e-mail", "Eメール", "名"], ["bath", "入浴", "名"], ["watch", "腕時計", "名"], ["comic book", "マンガ本", "名"], ["umbrella", "傘", "名"], ["chair", "いす", "名"], ["magazine", "雑誌", "名"], ["phone", "電話", "名"], ["bathroom", "浴室", "名"], ["hat", "ふちのある帽子", "名"], ["cup", "カップ", "名"], ["kitchen", "キッチン", "名"], ["desk", "机", "名"], ["basket", "かご", "名"], ["garden", "庭", "名"], ["bedroom", "寝室", "名"], ["newspaper", "新聞", "名"], ["shirt", "シャツ", "名"], ["DVD", "ＤＶＤ", "名"], ["floor", "床", "名"], ["glove", "手袋", "名"], ["living room", "居間", "名"], ["shoe", "くつ", "名"], ["jacket", "ジャケット", "名"], ["postcard", "はがき", "名"], ["shower", "シャワー", "名"], ["sofa", "ソファー", "名"], ["album", "アルバム", "名"], ["card", "カード", "名"], ["curtain", "カーテン", "名"], ["diary", "日記", "名"], ["dining room", "食堂", "名"], ["radio", "ラジオ", "名"], ["towel", "タオル", "名"], ["backpack", "バックパック", "名"], ["calendar", "カレンダー", "名"], ["coat", "コート", "名"], ["pocket", "ポケット", "名"], ["skirt", "スカート", "名"], ["toy", "おもちゃ", "名"], ["wall", "壁", "名"], ["clock", "置き時計", "名"], ["coin", "硬貨", "名"], ["doghouse", "犬小屋", "名"], ["living", "暮らし", "名"], ["package", "荷物", "名"], ["poster", "ポスター", "名"], ["shoes", "くつ", "名"], ["soap", "せっけん", "名"], ["telephone", "電話", "名"], ["case", "箱", "名"], ["life", "生活", "名"], ["light", "明かり", "名"], ["video", "ビデオ", "名"], ["dream", "夢", "名"], ["exercise", "運動", "名"], ["glasses", "めがね", "名"], ["hobby", "趣味", "名"], ["park", "公園", "名"], ["train", "列車", "名"], ["bus", "バス", "名"], ["library", "図書館", "名"], ["car", "車", "名"], ["movie", "映画", "名"], ["restaurant", "レストラン", "名"], ["station", "駅", "名"], ["shop", "店", "名"], ["zoo", "動物園", "名"], ["city", "都市", "名"], ["museum", "博物館", "名"], ["hospital", "病院", "名"], ["street", "通り", "名"], ["store", "店", "名"], ["supermarket", "スーパーマーケット", "名"], ["office", "会社", "名"], ["department store", "デパート", "名"], ["ship", "船", "名"], ["ticket", "チケット", "名"], ["airport", "空港", "名"], ["bookstore", "書店", "名"], ["bridge", "橋", "名"], ["building", "建物", "名"], ["tower", "塔", "名"], ["bank", "銀行", "名"], ["bus stop", "バス停", "名"], ["gas station", "ガソリンスタンド", "名"], ["hotel", "ホテル", "名"], ["plane", "飛行機", "名"], ["post office", "郵便局", "名"], ["police station", "警察署", "名"], ["taxi", "タクシー", "名"], ["shopping", "買物", "名"], ["place", "場所", "名"], ["theater", "劇場", "名"], ["post", "郵便", "名"], ["police", "警察", "名"], ["bench", "ベンチ", "名"], ["City Hall", "市役所", "名"], ["movie theater", "映画館", "名"], ["town", "町", "名"], ["village", "村", "名"], ["money", "お金", "名"], ["musical", "ミュージカル", "名"], ["trip", "旅行", "名"], ["turn", "順番", "名"], ["school", "学校", "名"], ["textbook", "教科書", "名"], ["class", "クラス", "名"], ["pen", "ペン", "名"], ["homework", "宿題", "名"], ["name", "名前", "名"], ["math", "数学", "名"], ["student", "生徒", "名"], ["teacher", "先生", "名"], ["pencil", "鉛筆", "名"], ["club", "クラブ", "名"], ["eraser", "消しゴム", "名"], ["dictionary", "辞書", "名"], ["gym", "体育館", "名"], ["science", "理科", "名"], ["classroom", "教室", "名"], ["notebook", "ノート", "名"], ["art", "美術", "名"], ["classmate", "同級生", "名"], ["number", "番号", "名"], ["subject", "科目", "名"], ["story", "物語", "名"], ["pencil case", "筆箱", "名"], ["lesson", "レッスン", "名"], ["page", "ページ", "名"], ["pool", "プール", "名"], ["cafeteria", "カフェテリア", "名"], ["test", "テスト", "名"], ["P.E.", "体育", "名"], ["ruler", "定規", "名"], ["blackboard", "黒板", "名"], ["ground", "グラウンド", "名"], ["history", "歴史", "名"], ["idea", "考え", "名"], ["chalk", "チョーク", "名"], ["exam", "試験", "名"], ["map", "地図", "名"], ["plan", "計画", "名"], ["question", "質問", "名"], ["music", "音楽", "名"], ["show", "番組、ショー", "名"], ["song", "歌", "名"], ["CD", "ＣＤ", "名"], ["band", "バンド", "名"], ["concert", "コンサート", "名"], ["guitar", "ギター", "名"], ["piano", "ピアノ", "名"], ["violin", "バイオリン", "名"], ["flute", "フルート", "名"], ["drum", "太鼓", "名"], ["harmonica", "ハーモニカ", "名"], ["breakfast", "朝食", "名"], ["lunch", "昼食", "名"], ["lunchtime", "昼食時間", "名"], ["dinner", "夕食", "名"], ["glass", "コップ", "名"], ["tea", "茶", "名"], ["coffee", "コーヒー", "名"], ["plate", "浅い皿", "名"], ["knife", "ナイフ", "名"], ["fork", "フォーク", "名"], ["dish", "皿", "名"], ["spoon", "スプーン", "名"], ["lunchbox", "弁当箱", "名"], ["chopstick", "はし", "名"], ["food", "食べ物", "名"], ["egg", "卵", "名"], ["milk", "牛乳", "名"], ["fruit", "果物", "名"], ["ice", "氷", "名"], ["sugar", "砂糖", "名"], ["cake", "ケーキ", "名"], ["bread", "パン", "名"], ["meat", "肉", "名"], ["salt", "塩", "名"], ["cream", "クリーム", "名"], ["apple", "リンゴ", "名"], ["orange", "オレンジ", "名"], ["vegetable", "野菜", "名"], ["potato", "じゃがいも", "名"], ["chocolate", "チョコレート", "名"], ["sandwich", "サンドイッチ", "名"], ["juice", "ジュース", "名"], ["jam", "ジャム", "名"], ["rice", "米", "名"], ["pie", "パイ", "名"], ["ham", "ハム", "名"], ["tomato", "トマト", "名"], ["soup", "スープ", "名"], ["salad", "サラダ", "名"], ["onion", "玉ねぎ", "名"], ["banana", "バナナ", "名"], ["sausage", "ソーセージ", "名"], ["carrot", "にんじん", "名"], ["grape", "ぶどう", "名"], ["peach", "もも", "名"], ["strawberry", "いちご", "名"], ["pizza", "ピザ", "名"], ["curry", "カレー", "名"], ["dessert", "デザート", "名"], ["burger", "ハンバーガー", "名"], ["pineapple", "パイナップル", "名"], ["ice cream", "アイスクリーム", "名"], ["yogurt", "ヨーグルト", "名"], ["spaghetti", "スパゲティー", "名"], ["cucumber", "きゅうり", "名"], ["hamburger", "ハンバーガー", "名"], ["pumpkin", "かぼちゃ", "名"], ["cookie", "クッキー", "名"], ["sushi", "寿司", "名"], ["team", "チーム", "名"], ["game", "試合", "名"], ["sport", "スポーツ", "名"], ["score", "得点", "名"], ["ball", "ボール", "名"], ["softball", "ソフトボール", "名"], ["football", "フットボール", "名"], ["tennis", "テニス", "名"], ["bike", "自転車", "名"], ["soccer", "サッカー", "名"], ["bicycle", "自転車", "名"], ["racket", "ラケット", "名"], ["baseball", "野球", "名"], ["badminton", "バドミントン", "名"], ["basketball", "バスケットボール", "名"], ["volleyball", "バレーボール", "名"], ["English", "英語", "名"], ["Japanese", "日本語", "名"], ["French", "フランス語", "名"], ["world", "世界", "名"], ["country", "国", "名"], ["Japan", "日本", "名"], ["England", "イギリス", "名"], ["France", "フランス", "名"], ["Germany", "ドイツ", "名"], ["Australia", "オーストラリア", "名"], ["China", "中国", "名"], ["India", "インド", "名"], ["Italy", "イタリア", "名"], ["Canada", "カナダ", "名"], ["Singapore", "シンガポール", "名"], ["American", "アメリカ人", "名"], ["Spanish", "スペイン人", "名"], ["hand", "手", "名"], ["eye", "目", "名"], ["hair", "髪の毛", "名"], ["leg", "脚", "名"], ["face", "顔", "名"], ["head", "頭", "名"], ["mouth", "口", "名"], ["finger", "手の指", "名"], ["teeth", "歯の複数形", "名"], ["foot", "足", "名"], ["ear", "耳", "名"], ["shoulder", "肩", "名"], ["neck", "首", "名"], ["animal", "動物", "名"], ["dog", "犬", "名"], ["bird", "鳥", "名"], ["cat", "猫", "名"], ["fish", "魚", "名"], ["sheep", "羊", "名"], ["rabbit", "ウサギ", "名"], ["dolphin", "イルカ", "名"], ["elephant", "象", "名"], ["butterfly", "蝶", "名"], ["monkey", "猿", "名"], ["hamster", "ハムスター", "名"], ["tree", "木", "名"], ["rose", "バラ", "名"], ["wood", "木", "名"], ["flower", "花", "名"], ["water", "水", "名"], ["sea", "海", "名"], ["river", "川", "名"], ["sun", "太陽", "名"], ["star", "星", "名"], ["rock", "岩", "名"], ["wind", "風", "名"], ["mountain", "山", "名"], ["weather", "天気", "名"], ["sky", "空", "名"], ["lake", "湖", "名"], ["beach", "海辺", "名"], ["cloud", "雲", "名"], ["snow", "雪", "名"], ["moon", "月", "名"], ["color", "色", "名"], ["black", "黒", "名"], ["white", "白", "名"], ["green", "緑色", "名"], ["red", "赤", "名"], ["blue", "青", "名"], ["brown", "茶色", "名"], ["yellow", "黄色", "名"], ["pink", "ピンク色", "名"], ["purple", "紫色", "名"], ["this", "これ", "代名"], ["that", "あれ", "代名"], ["these", "これら", "代名"], ["those", "あれら", "代名"], ["I", "私は", "代名"], ["my", "私の", "代名"], ["me", "私を", "代名"], ["mine", "私のもの", "代名"], ["you", "あなたは", "代名"], ["your", "あなたの", "代名"], ["you", "あなたを", "代名"], ["yours", "あなたのもの", "代名"], ["he", "彼は", "代名"], ["his", "彼の", "代名"], ["him", "彼を", "代名"], ["his", "彼のもの", "代名"], ["she", "彼女は", "代名"], ["her", "彼女の", "代名"], ["her", "彼女を", "代名"], ["hers", "彼女のもの", "代名"], ["it", "それは", "代名"], ["its", "それの", "代名"], ["it", "それを", "代名"], ["we", "私たちは", "代名"], ["our", "私たちの", "代名"], ["us", "私たちに", "代名"], ["ours", "私たちのもの", "代名"], ["they", "彼らは", "代名"], ["their", "彼らの", "代名"], ["them", "彼らを", "代名"], ["theirs", "彼らのもの", "代名"], ["one", "1 つ", "代名"], ["all", "すべての", "代名"], ["some", "いくつかの", "代名"], ["any", "いくつかの", "代名"], ["many", "たくさんの", "代名"], ["every", "毎～", "代名"], ["everything", "全てのもの", "代名"], ["everyone", "みんな", "代名"], ["am", "～である", "動"], ["are", "～である", "動"], ["is", "～である", "動"], ["do", "～をする", "動"], ["like", "～が好きである", "動"], ["have", "～を持っている", "動"], ["go", "行く", "動"], ["come", "来る", "動"], ["play", "遊ぶ", "動"], ["want", "～が欲しい", "動"], ["make", "～を作る", "動"], ["open", "～を開く", "動"], ["close", "～を閉じる", "動"], ["see", "～を見る", "動"], ["eat", "～を食べる", "動"], ["read", "～を読む", "動"], ["look", "注意して見る", "動"], ["watch", "～をじっと見る", "動"], ["know", "～を知っている", "動"], ["speak", "～を話す", "動"], ["use", "～を使う", "動"], ["wash", "～を洗う", "動"], ["run", "走る", "動"], ["write", "～を書く", "動"], ["take", "乗り物に乗る", "動"], ["live", "住む", "動"], ["sing", "～を歌う", "動"], ["get", "～を得る", "動"], ["study", "～を勉強する", "動"], ["walk", "歩く", "動"], ["listen", "聴く", "動"], ["drink", "～を飲む", "動"], ["swim", "泳ぐ", "動"], ["meet", "～に会う", "動"], ["cook", "～を料理する", "動"], ["start", "始まる", "動"], ["talk", "話す", "動"], ["teach", "教える", "動"], ["clean", "～を掃除する", "動"], ["help", "～を助ける", "動"], ["love", "～を愛する", "動"], ["sit", "座る", "動"], ["stand", "立つ", "動"], ["work", "働く", "動"], ["jump", "跳ぶ", "動"], ["brush", "をみがく", "動"], ["dance", "踊る", "動"], ["fly", "飛ぶ", "動"], ["skate", "スケートをする", "動"], ["stop", "～を止める", "動"], ["enjoy", "～を楽しむ", "動"], ["practice", "～を練習する", "動"], ["put", "～を置く", "動"], ["buy", "～を買う", "動"], ["cut", "～を切る", "動"], ["sleep", "眠る", "動"], ["need", "～を必要とする", "動"], ["paint", "絵の具で～を書く", "動"], ["rain", "雨が降る", "動"], ["call", "～に電話をかける", "動"], ["camp", "キャンプをする", "動"], ["find", "～を見つける", "動"], ["ski", "スキーをする", "動"], ["think", "～と思う", "動"], ["smile", "ほほえむ", "動"], ["begin", "～を始める", "動"], ["give", "～を与える", "動"], ["learn", "～を習う", "動"], ["wait", "待つ", "動"], ["hike", "ハイキングをする", "動"], ["shut", "閉める", "動"], ["carry", "運ぶ", "動"], ["sell", "売る", "動"], ["stay", "滞在", "動"], ["try", "やってみる", "動"], ["win", "勝つ", "動"], ["good", "良い", "形"], ["old", "古い", "形"], ["new", "新しい", "形"], ["fine", "元気で", "形"], ["nice", "すてきな", "形"], ["right", "正しい", "形"], ["big", "大きい", "形"], ["small", "小さい", "形"], ["little", "小さい", "形"], ["long", "長い", "形"], ["short", "短い", "形"], ["high", "高い", "形"], ["cute", "かわいい", "形"], ["next", "次の", "形"], ["great", "すばらしい", "形"], ["hungry", "空腹の", "形"], ["cold", "寒い", "形"], ["hot", "暑い", "形"], ["favorite", "お気に入りの", "形"], ["ready", "用意ができて", "形"], ["beautiful", "美しい", "形"], ["Chinese", "中国の", "形"], ["last", "最後の", "形"], ["wonderful", "すばらしい", "形"], ["tall", "背の高い", "形"], ["easy", "簡単な", "形"], ["happy", "幸せな", "形"], ["pretty", "きれいな", "形"], ["sunny", "晴れている", "形"], ["cloudy", "曇った", "形"], ["rainy", "雨の", "形"], ["windy", "風が強い", "形"], ["snowy", "雪の降る", "形"], ["young", "若い", "形"], ["large", "大きい", "形"], ["slow", "遅い", "形"], ["fast", "速い", "形"], ["busy", "忙しい", "形"], ["soft", "柔らかい", "形"], ["sweet", "甘い", "形"], ["warm", "暖かい", "形"], ["sleepy", "眠い", "形"], ["Italian", "イタリアの", "形"], ["kind", "親切な", "形"], ["much", "たくさんの", "形"], ["lot", "たくさん", "形"], ["more", "もっと多数の", "形"], ["final", "最後の", "形"], ["main", "主な", "形"], ["angry", "怒って", "形"], ["sad", "悲しい", "形"], ["bad", "悪い", "形"], ["special", "特別な", "形"], ["not", "～でない", "副"], ["here", "ここに", "副"], ["very", "とても", "副"], ["too", "～もまた", "副"], ["often", "しばしば", "副"], ["now", "今", "副"], ["there", "そこに", "副"], ["o’clock", "～時", "副"], ["up", "上へ", "副"], ["down", "下へ", "副"], ["into", "～の中へ", "副"], ["then", "それから", "副"], ["out", "外へ", "副"], ["only", "ただ～だけ", "副"], ["over", "上方に", "副"], ["just", "ちょうど", "副"], ["also", "～もまた", "副"], ["well", "上手に", "副"], ["off", "離れて", "副"], ["again", "再び", "副"], ["early", "早い", "副"], ["really", "本当に", "副"], ["always", "いつも", "副"], ["around", "～頃", "副"], ["together", "一緒に", "副"], ["sure", "もちろん", "副"], ["sometimes", "時々", "副"], ["usually", "普通", "副"], ["fast", "速く", "副"], ["the", "その", "冠"], ["a", "ひとつの", "冠"], ["what", "何", "疑"], ["how", "どうやって", "疑"], ["where", "どこに", "疑"], ["when", "いつ", "疑"], ["who", "誰が", "疑"], ["whose", "誰の", "疑"], ["which", "どちら", "疑"], ["why", "なぜ", "疑"], ["can", "～することができる", "助動"], ["will", "～だろう", "助動"], ["in", "～の中に", "前"], ["of", "～の", "前"], ["to", "～へ", "前"], ["for", "～のために", "前"], ["on", "～の上に", "前"], ["with", "～と一緒に", "前"], ["by", "～で", "前"], ["at", "～に", "前"], ["from", "～から", "前"], ["about", "～についての", "前"], ["after", "～の後に", "前"], ["before", "～の前に", "前"], ["under", "～の下に", "前"], ["near", "～の近くに", "前"], ["and", "～と…", "接"], ["or", "～か…", "接"], ["but", "けれども", "接"], ["so", "それで", "接"]],
 "4":[["say", "～と言う", "動"], ["get", "～を手に入れる", "動"], ["know", "知っている", "動"], ["take", "～を取る", "動"], ["think", "思う", "動"], ["see", "見る", "動"], ["like", "好む", "動"], ["use", "使う", "動"], ["look", "見る", "動"], ["find", "見つける", "動"], ["want", "欲しい", "動"], ["right", "右の", "形"], ["many", "多くの", "形"], ["such", "そのような", "形"], ["last", "この前の", "形"], ["late", "遅い", "形"], ["same", "同じ", "形"], ["another", "ほかの", "形"], ["interesting", "興味深い", "形"], ["early", "早い", "形"], ["each", "各々の", "形"], ["different", "違った", "形"], ["left", "左の", "形"], ["time", "時", "名"], ["way", "道", "名"], ["thing", "もの", "名"], ["meaning", "意味", "名"], ["part", "部分", "名"], ["state", "州", "名"], ["group", "グループ", "名"], ["number", "数", "名"], ["company", "会社", "名"], ["problem", "問題", "名"], ["meeting", "会議", "名"], ["report", "レポート", "名"], ["small", "小サイズ", "名"], ["something", "何か", "名"], ["play", "劇", "名"], ["large", "大サイズ", "名"], ["member", "一員", "名"], ["second", "秒", "名"], ["word", "言葉", "名"], ["social studies", "社会", "名"], ["market", "市場", "名"], ["month", "月", "名"], ["this month", "今月", "名"], ["information", "情報", "名"], ["car", "自動車", "名"], ["reading", "読書", "名"], ["court", "（球技の）コート", "名"], ["nothing", "何も～ない", "名"], ["view", "ながめ", "名"], ["body", "身体", "名"], ["law", "法律", "名"], ["hour", "時間", "名"], ["war", "戦争", "名"], ["thought", "考え", "名"], ["tell", "話す", "動"], ["feel", "感じる", "動"], ["show", "見せる", "動"], ["put", "置く", "動"], ["change", "変える", "動"], ["become", "～になる", "動"], ["mean", "意味する", "動"], ["end", "終わる", "動"], ["call", "電話する", "動"], ["seem", "～の様に見える", "動"], ["ask", "質問する", "動"], ["set", "置く", "動"], ["turn", "曲がる", "動"], ["meet", "会う", "動"], ["hold", "握る", "動"], ["hold", "握る", "動"], ["closed", "閉まっている", "形"], ["important", "重要な", "形"], ["enough", "十分な", "形"], ["full", "いっぱいの", "形"], ["either", "どちらの～もない", "形"], ["black", "黒い", "形"], ["past", "過去の", "形"], ["hard", "難しい", "形"], ["sure", "確信して", "形"], ["behind", "～の後ろに", "形"], ["real", "ほんとうの", "形"], ["free", "自由な", "形"], ["difficult", "難しい", "形"], ["strong", "強い", "形"], ["low", "低い", "形"], ["person", "人", "名"], ["land", "土地", "名"], ["walk", "散歩", "名"], ["anything", "何か", "名"], ["city", "市", "名"], ["million", "100万", "名"], ["practice", "練習", "名"], ["father", "父親", "名"], ["bear", "クマ", "名"], ["health", "健康", "名"], ["sound", "音", "名"], ["future", "将来", "名"], ["south", "南", "名"], ["answer", "答え", "名"], ["language", "言葉", "名"], ["morning", "朝", "名"], ["north", "北", "名"], ["event", "出来事", "名"], ["model", "モデル", "名"], ["parents", "両親", "名"], ["example", "例", "名"], ["yesterday", "昨日", "名"], ["university", "大学", "名"], ["wife", "妻", "名"], ["everything", "すべてのもの", "名"], ["nature", "自然", "名"], ["soon", "すぐに", "名"], ["east", "東", "名"], ["picture", "写真", "名"], ["lie", "嘘", "名"], ["lie", "嘘", "名"], ["notice", "お知らせ", "名"], ["green", "緑", "名"], ["heart", "心", "名"], ["evening", "夕方", "名"], ["help", "手伝う", "動"], ["begin", "始める", "動"], ["start", "始める", "動"], ["keep", "保つ", "動"], ["write", "書く", "動"], ["move", "動く", "動"], ["build", "建てる", "動"], ["bring", "持ってくる", "動"], ["pay", "払う", "動"], ["study", "勉強する", "動"], ["hear", "～が聞こえる", "動"], ["try", "試す", "動"], ["leave", "去る", "動"], ["fine", "元気な", "形"], ["poor", "貧しい", "形"], ["wrong", "間違った", "形"], ["front", "正面の", "形"], ["red", "赤い", "形"], ["dark", "暗い", "形"], ["nice", "良い", "形"], ["professional", "プロの", "形"], ["happy", "幸福な", "形"], ["cold", "冷たい", "形"], ["blue", "青い", "形"], ["popular", "人気のある", "形"], ["ready", "準備のできた", "形"], ["heavy", "重い", "形"], ["double", "２倍の", "形"], ["clean", "きれいな", "形"], ["useful", "役に立つ", "形"], ["piece", "一切れ", "名"], ["inside", "内側", "名"], ["success", "成功", "名"], ["capital", "首都", "名"], ["arm", "腕", "名"], ["everyone", "みんな", "名"], ["lady", "婦人", "名"], ["hall", "廊下", "名"], ["college", "大学", "名"], ["season", "季節", "名"], ["horse", "馬", "名"], ["seat", "席", "名"], ["address", "住所", "名"], ["brother", "兄弟", "名"], ["stone", "石", "名"], ["farm", "農場", "名"], ["advice", "忠告", "名"], ["memory", "記憶", "名"], ["island", "島", "名"], ["culture", "文化", "名"], ["hill", "丘", "名"], ["goods", "商品", "名"], ["earth", "地球", "名"], ["waste", "浪費", "名"], ["sister", "姉妹", "名"], ["wood", "木材", "名"], ["corner", "角", "名"], ["interview", "面接", "名"], ["finger", "指", "名"], ["kitchen", "台所", "名"], ["believe", "信じる", "動"], ["happen", "起こる", "動"], ["understand", "理解する", "動"], ["hope", "望む", "動"], ["lose", "なくす", "動"], ["draw", "描く", "動"], ["add", "加える", "動"], ["stop", "止める", "動"], ["speak", "話す", "動"], ["remember", "覚えている", "動"], ["break", "壊す", "動"], ["welcome", "歓迎する", "形"], ["dry", "乾いた", "形"], ["dear", "親愛なる", "形"], ["brown", "茶色の", "形"], ["senior", "年上の", "形"], ["pretty", "かわいい", "形"], ["rich", "お金持ちの", "形"], ["quiet", "静かな", "形"], ["cheap", "安い", "形"], ["strange", "奇妙な", "形"], ["famous", "有名な", "形"], ["bright", "明るい", "形"], ["usual", "通常の", "形"], ["tired", "疲れた", "形"], ["tea", "お茶", "名"], ["wave", "波", "名"], ["cook", "調理師", "名"], ["queen", "女王", "名"], ["rain", "雨", "名"], ["net", "網", "名"], ["bag", "カバン", "名"], ["clothes", "衣服", "名"], ["farmer", "農場主", "名"], ["yard", "庭", "名"], ["tonight", "今夜", "名"], ["gentleman", "紳士", "名"], ["theater", "映画館", "名"], ["school trip", "修学旅行", "名"], ["factory", "工場", "名"], ["examination", "試験", "名"], ["Japanese", "日本人", "名"], ["school gate", "校門", "名"], ["scientist", "科学者", "名"], ["tooth", "歯", "名"], ["roof", "屋根", "名"], ["beach", "海岸", "名"], ["port", "港", "名"], ["prize", "賞", "名"], ["desk", "勉強机", "名"], ["nose", "鼻", "名"], ["gift", "おくりもの", "名"], ["knee", "ひざ", "名"], ["bath", "風呂", "名"], ["spend", "費やす", "動"], ["cut", "切る", "動"], ["learn", "学ぶ", "動"], ["practice", "練習する", "動"], ["receive", "受け取る", "動"], ["send", "送る", "動"], ["grow", "育つ", "動"], ["decide", "決心する", "動"], ["drive", "運転する", "動"], ["watch", "視聴する", "動"], ["die", "死ぬ", "動"], ["answer", "答える", "動"], ["visit", "～を訪問する", "動"], ["pass", "手渡す", "動"], ["afraid", "恐れて", "形"], ["expensive", "高価な", "形"], ["dangerous", "危険な", "形"], ["exciting", "ワクワクする", "形"], ["careful", "注意深い", "形"], ["cool", "かっこいい", "形"], ["fun", "楽しみ", "形"], ["fat", "太った", "形"], ["funny", "面白い", "形"], ["sick", "病気の", "形"], ["weak", "弱い", "形"], ["angry", "怒った", "形"], ["glad", "うれしい", "形"], ["healthy", "健康的な", "形"], ["host", "主人", "名"], ["grass", "草", "名"], ["poem", "詩", "名"], ["hat", "帽子", "名"], ["grade", "成績", "名"], ["desert", "砂漠", "名"], ["beer", "ビール", "名"], ["drama", "劇", "名"], ["actor", "俳優", "名"], ["medium", "中サイズ", "名"], ["cap", "帽子", "名"], ["medicine", "薬", "名"], ["joy", "喜び", "名"], ["luck", "運", "名"], ["uniform", "制服", "名"], ["sheep", "ヒツジ", "名"], ["twins", "双子", "名"], ["designer", "デザイナー", "名"], ["bathroom", "お風呂", "名"], ["fool", "馬鹿", "名"], ["temple", "お寺", "名"], ["contest", "コンテスト", "名"], ["cow", "ウシ", "名"], ["chicken", "鶏肉", "名"], ["cousin", "いとこ", "名"], ["pig", "ブタ", "名"], ["planet", "惑星", "名"], ["nest", "巣", "名"], ["pond", "池", "名"], ["cloth", "服", "名"], ["adventure", "冒険", "名"], ["apartment", "アパート", "名"], ["liberty", "自由", "名"], ["mouse", "ネズミ", "名"], ["musician", "音楽家", "名"], ["bean", "豆", "名"], ["happiness", "幸福", "名"], ["neighborhood", "近所", "名"], ["miss", "乗り遅れる", "動"], ["stay", "滞在する", "動"], ["please", "喜ばせる", "動"], ["wish", "望む", "動"], ["rest", "休息する", "動"], ["explain", "説明する", "動"], ["rise", "昇る", "動"], ["rise", "昇る", "動"], ["choose", "選ぶ", "動"], ["drink", "飲む", "動"], ["join", "加わる", "動"], ["fail", "失敗する", "動"], ["loud", "騒々しい", "形"], ["honest", "正直な", "形"], ["dirty", "汚い", "形"], ["weekly", "毎週の、週一の", "形"], ["clever", "利口な", "形"], ["absent", "欠席の", "形"], ["foolish", "愚かな", "形"], ["delicious", "おいしい", "形"], ["sunny", "晴れた", "形"], ["sleepy", "ねむい", "形"], ["thirsty", "のどがかわいた", "形"], ["rainy", "雨降りの", "形"], ["boring", "退屈な", "形"], ["leaf", "葉", "名"], ["supermarket", "スーパー", "名"], ["colored pencil", "色えんぴつ", "名"], ["beef", "牛肉", "名"], ["statue", "像", "名"], ["gloves", "手袋", "名"], ["snake", "蛇", "名"], ["soccer field", "サッカー場", "名"], ["tiger", "トラ", "名"], ["actress", "女優", "名"], ["headache", "頭痛", "名"], ["sailor", "船員", "名"], ["butterfly", "ちょうちょ", "名"], ["arena", "競技場", "名"], ["monkey", "サル", "名"], ["stadium", "スタジアム", "名"], ["convenience store", "コンビニ", "名"], ["frog", "カエル", "名"], ["Florida", "フロリダ", "名"], ["dentist", "歯医者", "名"], ["nephew", "おい", "名"], ["grape", "ブドウ", "名"], ["elementary school", "小学校", "名"], ["junior high school", "中学校", "名"], ["high school", "高校", "名"], ["grandparent", "祖父母", "名"], ["hockey", "ホッケー", "名"], ["pork", "豚肉", "名"], ["hairdresser", "美容師", "名"], ["pants", "ズボン", "名"], ["niece", "めい", "名"], ["barber", "床屋", "名"], ["maple", "かえで", "名"], ["stew", "シチュー", "名"], ["vacation", "休暇", "名"], ["Broadway", "ブロードウェイ", "名"], ["Mt. Everest", "エベレスト山", "名"], ["Hawaii", "ハワイ", "名"], ["flea market", "フリーマーケット", "名"], ["garbage", "ゴミ", "名"], ["skier", "スキー選手", "名"], ["lemonade", "レモネード", "名"], ["e-mail", "電子メール", "名"], ["subway", "地下鉄", "名"], ["airplane", "飛行機", "名"], ["hometown", "故郷", "名"], ["bookstore", "本屋", "名"], ["save", "節約する", "動"], ["prepare", "準備する", "動"], ["wear", "身につけている", "動"], ["catch", "捕まえる", "動"], ["realize", "実現する", "動"], ["eat", "食べる", "動"], ["pick", "選ぶ", "動"], ["finish", "終える", "動"], ["paint", "描く", "動"], ["enjoy", "楽しむ", "動"], ["introduce", "紹介する", "動"], ["enter", "入る", "動"], ["arrive", "到着する", "動"], ["travel", "旅行する", "動"], ["worry", "心配する", "動"], ["forget", "忘れる", "動"], ["hit", "たたく", "動"], ["throw", "なげる", "動"], ["laugh", "笑う", "動"], ["promise", "約束する", "動"], ["push", "押す", "動"], ["discover", "発見する", "動"], ["cry", "泣く", "動"], ["collect", "集める", "動"], ["ride", "乗る", "動"], ["row", "こぐ", "動"], ["wash", "洗う", "動"], ["climb", "登る", "動"], ["sing", "歌う", "動"], ["shout", "叫ぶ", "動"], ["invite", "招く", "動"], ["wake", "目を覚ます", "動"], ["rent", "借りる", "動"], ["smell", "におう", "動"], ["spell", "～をつづる", "動"], ["guess", "推測する", "動"], ["borrow", "借りる", "動"], ["excuse", "許す", "動"], ["brush", "みがく", "動"], ["lend", "貸す", "動"], ["hurry", "急ぐ", "動"], ["graduate", "卒業する", "動"], ["dislike", "嫌う", "動"], ["so", "とても", "副"], ["then", "それで", "副"], ["out", "外に", "副"], ["only", "～だけ", "副"], ["very", "非常に", "副"], ["after", "～の後で", "副"], ["down", "下に", "副"], ["still", "まだ", "副"], ["even", "～さえ", "副"], ["off", "割り引いて", "副"], ["later", "あとで", "副"], ["under", "～の下に", "副"], ["again", "もう一度", "副"], ["around", "～のあたり", "副"], ["away", "離れて", "副"], ["once", "一度", "副"], ["ever", "今まで", "副"], ["together", "いっしょに", "副"], ["near", "～の近くに", "副"], ["else", "他に", "副"], ["usually", "普通は", "副"], ["certainly", "たしかに", "副"], ["maybe", "もしかすると", "副"], ["straight", "まっすぐに", "副"], ["carefully", "注意深く", "副"], ["twice", "２回", "副"], ["anytime", "いつでも", "副"], ["all", "全部", "代名"], ["both", "両方とも", "代名"], ["none", "全くない", "代名"], ["as", "～として", "前"], ["between", "～と・・・の間", "前"], ["during", "～の間中", "前"], ["above", "～の上に", "前"], ["among", "～の間に", "前"], ["if", "もし～なら", "接"], ["than", "～よりも", "接"], ["because", "～なので", "接"], ["while", "～する間", "接"], ["though", "～だけれど", "接"], ["a couple of times", "2～3回", "熟語"], ["a pair of", "ひと組の～", "熟語"], ["a week", "１週間につき", "熟語"], ["absent from", "～を欠席して", "熟語"], ["all over", "～のいたる所", "熟語"], ["at once", "すぐに", "熟語"], ["be famous for", "で有名である", "熟語"], ["be fine with", "～にとって問題ない", "熟語"], ["be interested in", "～に興味がある", "熟語"], ["by car", "車で", "熟語"], ["do well", "うまくやる", "熟語"], ["each other", "お互いに", "熟語"], ["final game", "決勝戦", "熟語"], ["for a long time", "長い間", "熟語"], ["for example", "たとえば", "熟語"], ["from now on", "これから", "熟語"], ["get along with", "うまくやる", "熟語"], ["get angry", "怒る", "熟語"], ["get dark", "暗くなる", "熟語"], ["get home", "家に着く", "熟語"], ["get out of", "～から出る", "熟語"], ["get ready", "準備する", "熟語"], ["get there", "そこへ着く", "熟語"], ["get tired", "疲れる", "熟語"], ["get to", "～に着く", "熟語"], ["get together", "集まる", "熟語"], ["go back to", "～に戻る", "熟語"], ["go out of", "～から外へ出る", "熟語"], ["go straight", "まっすぐ行く", "熟語"], ["good at", "～が上手で", "熟語"], ["have a headache", "頭痛がする", "熟語"], ["have fun", "楽しむ", "熟語"], ["have got", "～を持っている", "熟語"], ["have no idea", "わからない", "熟語"], ["have to", "～しなければいけない", "熟語"], ["in front of", "～の前で", "熟語"], ["in the future", "将来に", "熟語"], ["in the world", "世界で", "熟語"], ["in time", "時間内に", "熟語"], ["keep in touch", "連絡を取り合う", "熟語"], ["kind of", "～の種類の", "熟語"], ["know that", "～ということを知る", "熟語"], ["last night", "昨夜", "熟語"], ["late for", "～に遅刻して", "熟語"], ["learn about", "～について学ぶ", "熟語"], ["leave for", "～へ出かける", "熟語"], ["leave home", "家を出る", "熟語"], ["like to", "～するのが好き", "熟語"], ["live abroad", "海外で生活する", "熟語"], ["look after", "～の世話をする", "熟語"], ["look for", "～を探す", "熟語"], ["look forward to", "～を楽しみに待つ", "熟語"], ["look like", "～に似ている", "熟語"], ["miss the train", "電車に乗り遅れる", "熟語"], ["more and more", "どんどん", "熟語"], ["on foot", "徒歩で", "熟語"], ["on the phone", "電話で", "熟語"], ["on the wall", "壁に", "熟語"], ["on the way", "道の途中で", "熟語"], ["on TV", "テレビで", "熟語"], ["on vacation", "休暇中で", "熟語"], ["on weekends", "週末に", "熟語"], ["once again", "もう一度", "熟語"], ["one day", "ある日", "熟語"], ["one hour", "１時間", "熟語"], ["over there", "あそこに", "熟語"], ["pick up", "拾い上げる", "熟語"], ["plan to", "～する予定である", "熟語"], ["play cards", "トランプをする", "熟語"], ["play catch", "キャッチボールをする", "熟語"], ["run fast", "はやく走る", "熟語"], ["say hello to", "～によろしく伝える", "熟語"], ["search for", "を探索する", "熟語"], ["stand by", "そばに立つ", "熟語"], ["stand up", "立つ", "熟語"], ["stay in", "～に滞在する", "熟語"], ["stay up", "起きている", "熟語"], ["stay with", "～のところに泊まる", "熟語"], ["study hard", "熱心に勉強する", "熟語"], ["take a rest", "休憩する", "熟語"], ["take care of", "～の世話をする", "熟語"], ["take it back", "取り戻す", "熟語"], ["take part in", "～に参加する", "熟語"], ["talk about", "について話す", "熟語"], ["tell a lie", "うそをつく", "熟語"], ["to drink", "飲むための", "熟語"], ["to eat", "食べるための", "熟語"], ["to go to", "～へ行くために", "熟語"], ["to read", "読むための", "熟語"], ["too much", "あまりにもたくさん", "熟語"], ["try on", "試着する", "熟語"], ["turn left", "左へ曲がる", "熟語"], ["turn off", "～を消す", "熟語"], ["turn on", "～をつける", "熟語"], ["turn right", "右へ曲がる", "熟語"], ["want to", "～したい", "熟語"], ["water the flowers", "花に水をやる", "熟語"], ["win a prize", "賞をとる", "熟語"], ["with a smile", "笑顔で", "熟語"], ["work for", "のために働く", "熟語"], ["would like to", "～したい", "熟語"], ["write down", "書く", "熟語"], ["write with", "～を使って書く", "熟語"]],
 "3":[["say", "言う", "動"], ["make", "を作る", "動"], ["take", "（時間など）がかかる", "動"], ["see", "が見える", "動"], ["give", "与える", "動"], ["need", "必要とする", "動"], ["call", "呼ぶ", "動"], ["hold", "（会を）開く", "動"], ["keep", "を保つ", "動"], ["pay", "支払う", "動"], ["hear", "聞いて知る", "動"], ["close", "を閉める", "動"], ["cost", "費用がかかる", "動"], ["leave", "置き忘れる", "動"], ["other", "他の", "形"], ["most", "大部分の", "形"], ["own", "自分自身の", "形"], ["both", "両方の", "形"], ["late", "遅れた", "形"], ["another", "もう１つの", "形"], ["different", "異なった", "形"], ["little", "少しの", "形"], ["better", "より良い", "形"], ["best", "最も良い", "形"], ["way", "方法", "名"], ["end", "終わり", "名"], ["area", "地域", "名"], ["meeting", "会合", "名"], ["report", "報告", "名"], ["plan", "予定", "名"], ["word", "単語", "名"], ["business", "商売", "名"], ["line", "列", "名"], ["just", "たった今", "副"], ["also", "〜も", "副"], ["well", "よく", "副"], ["first", "最初に", "副"], ["even", "～でさえ", "副"], ["never", "一度も～ない", "副"], ["early", "早く", "副"], ["each", "１個につき", "副"], ["often", "よく", "副"], ["if", "もし～ならば", "接"], ["when", "～するときに", "接"], ["before", "～する前に", "接"], ["however", "しかしながら", "接"], ["while", "～する間に", "接"], ["by", "〜で", "前"], ["over", "〜を超えて", "前"], ["through", "〜を通り抜けて", "前"], ["since", "〜から", "前"], ["around", "〜のあちこちを", "前"], ["until", "〜まで", "前"], ["could", "〜できた", "助動"], ["should", "〜すべきだ", "助動"], ["must", "～しなければならない", "助動"], ["one", "もの", "代名"], ["all", "すべての人", "代名"], ["something", "何か", "代名"], ["order", "注文する", "動"], ["return", "返す", "動"], ["lose", "～をなくす", "動"], ["remember", "思い出す", "動"], ["break", "を割る", "動"], ["spend", "を過ごす", "動"], ["design", "デザインする", "動"], ["grow", "を栽培する", "動"], ["decide", "決める", "動"], ["sound", "聞こえる", "動"], ["watch", "を（注意して）見る", "動"], ["pass", "合格する", "動"], ["join", "参加する", "動"], ["save", "貯める", "動"], ["wear", "身に付ける", "動"], ["half", "半分の", "形"], ["main", "おもな", "形"], ["sure", "確かな", "形"], ["free", "無料の", "形"], ["international", "国際的な", "形"], ["fine", "結構な", "形"], ["French", "フランスの", "形"], ["train", "電車", "名"], ["reason", "理由", "名"], ["office", "事務所", "名"], ["kind", "種類", "名"], ["stop", "停留所", "名"], ["minute", "１分", "名"], ["subject", "件名", "名"], ["rule", "規則", "名"], ["future", "未来", "名"], ["paper", "紙", "名"], ["sign", "看板", "名"], ["event", "行事", "名"], ["model", "模型", "名"], ["parent", "親", "名"], ["sale", "セール", "名"], ["university", "総合大学", "名"], ["sir", "（男性に対して）お客様", "名"], ["notice", "掲示", "名"], ["already", "すでに", "副"], ["yet", "まだ", "副"], ["almost", "ほとんど", "副"], ["far", "遠くに", "副"], ["either", "～もまた", "副"], ["once", "１度", "副"], ["hard", "熱心に", "副"], ["ever", "今までに", "副"], ["outside", "外で", "副"], ["else", "その他に", "副"], ["sometimes", "ときどき", "副"], ["ago", "～前に", "副"], ["usually", "たいてい", "副"], ["soon", "まもなく", "副"], ["anything", "（疑問文で）何か", "代名"], ["herself", "彼女自身", "代名"], ["contact", "連絡をとる", "動"], ["marry", "結婚する", "動"], ["check", "調べる", "動"], ["throw", "投げる", "動"], ["clean", "きれいにする", "動"], ["perform", "を上演する", "動"], ["invite", "招待する", "動"], ["hurt", "傷つける", "動"], ["camp", "キャンプする", "動"], ["surprised", "驚いた", "形"], ["sorry", "気の毒な", "形"], ["afraid", "怖がって", "形"], ["excited", "わくわくした", "形"], ["exciting", "わくわくさせる", "形"], ["key", "鍵", "名"], ["space", "宇宙", "名"], ["performance", "上演", "名"], ["machine", "機械", "名"], ["race", "競争", "名"], ["floor", "階", "名"], ["hall", "ホール", "名"], ["college", "単科大学", "名"], ["husband", "夫", "名"], ["copy", "コピー", "名"], ["goal", "得点", "名"], ["band", "音楽バンド", "名"], ["speech", "スピーチ", "名"], ["tour", "旅行", "名"], ["accident", "事故", "名"], ["writer", "作家", "名"], ["license", "免許証", "名"], ["visitor", "訪問者", "名"], ["trip", "旅行する", "名"], ["bottle", "びん", "名"], ["winner", "優勝者", "名"], ["alone", "１人で", "副"], ["finally", "ついに", "副"], ["instead", "代わりに", "副"], ["tonight", "今夜", "副"], ["twice", "２度", "副"], ["beside", "〜のそばに", "前"], ["anyone", "（疑問文で）誰か", "代名"], ["myself", "私自身", "代名"], ["relax", "くつろぐ", "動"], ["guess", "～だと思う", "動"], ["celebrate", "祝う", "動"], ["snow", "雪が降る", "動"], ["bake", "焼く", "動"], ["hike", "ハイキングする", "動"], ["funny", "おかしい", "形"], ["wet", "ぬれた", "形"], ["angry", "怒っている", "形"], ["healthy", "健康な", "形"], ["Spanish", "スペインの", "形"], ["nervous", "緊張した", "形"], ["dirty", "汚れた", "形"], ["crowded", "混雑した", "形"], ["passage", "一節", "名"], ["fun", "楽しみ", "名"], ["beach", "浜辺", "名"], ["gift", "贈り物", "名"], ["lesson", "授業", "名"], ["concert", "演奏会", "名"], ["photo", "写真", "名"], ["tournament", "トーナメント", "名"], ["recipe", "作り方", "名"], ["parade", "パレード", "名"], ["comedy", "喜劇", "名"], ["sofa", "ソファ", "名"], ["stadium", "競技場", "名"], ["café", "喫茶店", "名"], ["snack", "軽い食事", "名"], ["a.m.", "午前", "名"], ["wallet", "財布", "名"], ["p.m.", "午後", "名"], ["vacation", "休み", "名"], ["locker", "ロッカー", "名"], ["bakery", "パン屋", "名"], ["badminton", "バトミントン", "名"], ["astronaut", "宇宙飛行士", "名"], ["Internet", "インターネット", "名"], ["wedding", "結婚式", "名"], ["website", "ウェブサイト", "名"], ["snowboard", "スノーボード", "名"], ["abroad", "海外で", "副"], ["part-time", "パートタイムで", "副"], ["someday", "いつか", "副"], ["seem", "〜のように思われる", "動"], ["follow", "従う", "動"], ["start", "を始める", "動"], ["lead", "導く", "動"], ["support", "支える", "動"], ["control", "制御する", "動"], ["act", "演じる", "動"], ["offer", "提供する", "動"], ["record", "録画する", "動"], ["fall", "落ちる", "動"], ["continue", "続ける", "動"], ["produce", "生産する", "動"], ["expect", "予想する", "動"], ["appear", "現れる", "動"], ["cause", "引き起こす", "動"], ["share", "共有する", "動"], ["let", "させる", "動"], ["reach", "着く", "動"], ["agree", "賛成する", "動"], ["cover", "覆う", "動"], ["raise", "上げる", "動"], ["local", "その土地の", "形"], ["national", "国民の", "形"], ["public", "公の", "形"], ["less", "〜より少ない", "形"], ["round", "丸い", "形"], ["possible", "可能な", "形"], ["lost", "道に迷った", "形"], ["whole", "全体の", "形"], ["full", "満員の", "形"], ["million", "100万の", "形"], ["broken", "壊れた", "形"], ["several", "数個の", "形"], ["few", "２、３の", "形"], ["government", "政府", "名"], ["point", "点", "名"], ["system", "制度", "名"], ["life", "生涯", "名"], ["fact", "事実", "名"], ["side", "側", "名"], ["court", "（テニスの）コート", "名"], ["view", "眺め", "名"], ["program", "計画", "名"], ["body", "体", "名"], ["mind", "心", "名"], ["age", "年齢", "名"], ["experience", "経験", "名"], ["road", "道路", "名"], ["price", "値段", "名"], ["center", "中心", "名"], ["figure", "図", "名"], ["care", "世話", "名"], ["voice", "声", "名"], ["land", "陸", "名"], ["course", "講座", "名"], ["type", "型", "名"], ["action", "行動", "名"], ["god", "神", "名"], ["top", "頂上", "名"], ["note", "メモ", "名"], ["mark", "印", "名"], ["staff", "職員", "名"], ["church", "教会", "名"], ["section", "部門", "名"], ["century", "世紀", "名"], ["activity", "活動", "名"], ["death", "死", "名"], ["project", "研究課題", "名"], ["stage", "舞台", "名"], ["language", "言語", "名"], ["field", "野原", "名"], ["human", "人間", "名"], ["award", "賞", "名"], ["list", "リスト", "名"], ["manager", "支配人", "名"], ["air", "空気", "名"], ["actually", "実際", "副"], ["although", "〜だけれども", "接"], ["between", "2つの間に", "前"], ["against", "〜に反対して", "前"], ["without", "〜なしで", "前"], ["nothing", "何も〜ない", "前"], ["toward", "〜の方へ", "前"], ["above", "〜の上に", "前"], ["across", "～を渡って", "前"], ["behind", "〜の後ろに", "前"], ["among", "（３つ以上の）間で", "前"], ["rise", "上がる", "動"], ["plant", "植える", "動"], ["kill", "殺す", "動"], ["attack", "攻撃する", "動"], ["lay", "横たえる", "動"], ["serve", "（食事を）出す", "動"], ["fight", "戦う", "動"], ["direct", "監督する", "動"], ["fit", "合う", "動"], ["realize", "気づく", "動"], ["pull", "引く", "動"], ["express", "表現する", "動"], ["cross", "横切る", "動"], ["hit", "をぶつける", "動"], ["judge", "判断する", "動"], ["touch", "触る", "動"], ["exchange", "交換する", "動"], ["hang", "掛ける", "動"], ["welcome", "歓迎する", "動"], ["waste", "無駄に使う", "動"], ["protect", "保護する", "動"], ["central", "中央の", "形"], ["common", "共通の", "形"], ["true", "本当の", "形"], ["necessary", "必要な", "形"], ["wide", "幅が広い", "形"], ["foreign", "外国の", "形"], ["official", "公式の", "形"], ["simple", "簡単な", "形"], ["natural", "自然の", "形"], ["male", "男性の", "形"], ["deep", "深い", "形"], ["serious", "真剣な", "形"], ["female", "女性の", "形"], ["useful", "役立つ", "形"], ["traditional", "伝統的な", "形"], ["rest", "急速", "名"], ["difference", "違い", "名"], ["fire", "火", "名"], ["worker", "労働者", "名"], ["president", "大統領", "名"], ["director", "監督", "名"], ["chance", "機会", "名"], ["painting", "絵", "名"], ["damage", "ダメージ", "名"], ["environment", "環境", "名"], ["difficulty", "困難", "名"], ["energy", "エネルギー", "名"], ["middle", "真ん中", "名"], ["skill", "技術", "名"], ["glass", "ガラス", "名"], ["trouble", "トラブル", "名"], ["dress", "ドレス", "名"], ["promise", "約束", "名"], ["customer", "客", "名"], ["oil", "油", "名"], ["shape", "形", "名"], ["rock", "ロック", "名"], ["sentence", "文", "名"], ["advice", "アドバイス", "名"], ["score", "点数", "名"], ["memory", "思い出", "名"], ["fair", "バザー", "名"], ["speed", "速度", "名"], ["importance", "重要性", "名"], ["communication", "コミュニケーション", "名"], ["heat", "熱", "名"], ["especially", "特に", "副"], ["below", "下に", "副"], ["anyway", "とにかく", "副"], ["suddenly", "突然に", "副"], ["easily", "簡単に", "副"], ["along", "〜に沿って", "前"], ["inside", "～の中に", "前"], ["someone", "誰か", "代名"], ["interview", "インタビューする", "動"], ["attend", "出席する", "動"], ["repeat", "繰り返す", "動"], ["imagine", "想像する", "動"], ["survive", "生き残る", "動"], ["hide", "隠れる", "動"], ["mix", "混ぜる", "動"], ["feed", "食べ物を与える", "動"], ["fix", "修理する", "動"], ["smoke", "タバコを吸う", "動"], ["escape", "逃げる", "動"], ["burn", "燃える", "動"], ["shock", "ショックを与える", "動"], ["arrest", "逮捕する", "動"], ["deliver", "配達する", "動"], ["jump", "ジャンプする", "動"], ["destroy", "破壊する", "動"], ["taste", "の味がする", "動"], ["disappear", "消える", "動"], ["steal", "盗む", "動"], ["wake", "目がさめる", "動"], ["hunt", "狩りをする", "動"], ["smell", "においがする", "動"], ["sail", "航海する", "動"], ["rich", "金持ちの", "形"], ["huge", "非常に大きい", "形"], ["powerful", "強力な", "形"], ["impossible", "不可能な", "形"], ["fresh", "新鮮な", "形"], ["narrow", "狭い", "形"], ["excellent", "優れた", "形"], ["bright", "光り輝く", "形"], ["usual", "いつもの", "形"], ["perfect", "完全な", "形"], ["wild", "野生の", "形"], ["familiar", "見慣れた", "形"], ["opinion", "意見", "名"], ["forest", "森", "名"], ["message", "伝言", "名"], ["guide", "ガイド", "名"], ["peace", "平和", "名"], ["scene", "場面", "名"], ["block", "区画", "名"], ["expression", "表現", "名"], ["owner", "所有者", "名"], ["safety", "安全", "名"], ["pain", "痛み", "名"], ["package", "包み", "名"], ["battle", "戦い", "名"], ["suit", "スーツ", "名"], ["sight", "視力", "名"], ["bottom", "底", "名"], ["tie", "ネクタイ", "名"], ["danger", "危険", "名"], ["hole", "穴", "名"], ["wine", "ワイン", "名"], ["secret", "秘密", "名"], ["generation", "世代", "名"], ["tradition", "伝統", "名"], ["meal", "食事", "名"], ["description", "描写", "名"], ["freedom", "自由", "名"], ["flight", "飛行機の便", "名"], ["kid", "子ども", "名"], ["castle", "城", "名"], ["pleasure", "喜び", "名"], ["captain", "主将", "名"], ["temperature", "温度", "名"], ["gate", "門", "名"], ["circle", "円", "名"], ["noise", "騒音", "名"], ["wing", "翼", "名"], ["instrument", "楽器", "名"], ["fashion", "ファッション", "名"], ["tool", "道具", "名"], ["coach", "コーチ", "名"], ["schedule", "予定", "名"], ["pretty", "とても", "副"], ["ahead", "前に", "副"], ["injure", "怪我をさせる", "動"], ["invent", "発明する", "動"], ["jog", "ジョギングする", "動"], ["silent", "静かな", "形"], ["junior", "年下の", "形"], ["loud", "（音が）大きい", "形"], ["native", "ある土地生まれの", "形"], ["smart", "利口な", "形"], ["absent", "欠席して", "形"], ["shy", "内気な", "形"], ["enjoyable", "楽しい", "形"], ["thirsty", "喉が渇いた", "形"], ["homesick", "ホームシックの", "形"], ["height", "高さ", "名"], ["jeans", "ジーンズ", "名"], ["boss", "上司", "名"], ["pollution", "汚染", "名"], ["alarm", "警報", "名"], ["entrance", "入り口", "名"], ["tourist", "旅行客", "名"], ["volunteer", "ボランティア", "名"], ["platform", "プラットフォーム", "名"], ["discount", "割引", "名"], ["stamp", "切手", "名"], ["fence", "フェンス", "名"], ["trick", "芸", "名"], ["horror", "ホラー", "名"], ["slice", "１切れ", "名"], ["mayor", "市長", "名"], ["cloth", "布", "名"], ["celebration", "お祝い", "名"], ["continent", "大陸", "名"], ["medal", "メダル", "名"], ["elephant", "ゾウ", "名"], ["comic", "漫画本", "名"], ["librarian", "図書館員", "名"], ["decoration", "飾り", "名"], ["Olympic", "オリンピック", "名"], ["jazz", "ジャズ", "名"], ["waiter", "ウェイター", "名"], ["convenience", "便利さ", "名"], ["athlete", "スポーツ選手", "名"], ["sweater", "セーター", "名"], ["beginner", "初心者", "名"], ["hurricane", "ハリケーン", "名"], ["steak", "ステーキ", "名"], ["scarf", "スカーフ", "名"], ["barbecue", "バーベキュー", "名"], ["kitten", "子猫", "名"], ["necklace", "ネックレス", "名"], ["chimpanzee", "チンパンジー", "名"], ["goldfish", "金魚", "名"], ["panda", "パンダ", "名"], ["pancake", "パンケーキ", "名"], ["sightseeing", "観光", "名"], ["doughnut", "ドーナツ", "名"], ["icecream", "アイクスリーム", "名"], ["schoolwork", "学校の勉強", "名"], ["stomachache", "腹痛", "名"], ["cell phone", "携帯電話", "名"], ["dining", "食事", "名"], ["homestay", "ホームステイ", "名"], ["science fiction", "空想科学小説", "名"], ["daily life", "日常生活", "名"], ["anywhere", "どこかに", "副"], ["everywhere", "いたるところに", "副"], ["sincerely", "（手紙の結びで）敬具", "副"], ["luckily", "幸運にも", "副"], ["farther", "遠くに", "副"], ["cheaply", "安く", "副"], ["anymore", "（否定文で）これ以上〜ない", "副"], ["include", "～を含む", "動"], ["stand", "～をがまんする", "動"], ["charge", "～を充電する", "動"], ["accept", "～を受け入れる", "動"], ["apply", "当てはまる", "動"], ["lie", "横たわる", "動"], ["discuss", "話し合う", "動"], ["wonder", "不思議に思う", "動"], ["drop", "落ちる", "動"], ["trust", "を信用する", "動"], ["announce", "を発表する", "動"], ["fill", "いっぱいにする", "動"], ["warn", "警告する", "動"], ["depend", "頼る", "動"], ["shake", "震える", "動"], ["handle", "～を処理する", "動"], ["respect", "～を尊敬する", "動"], ["spread", "広がる", "動"], ["blow", "吹く", "動"], ["certain", "確かな", "形"], ["personal", "個人の", "形"], ["modern", "現代の", "形"], ["worth", "～の価値がある", "形"], ["successful", "成功した", "形"], ["flat", "平らな", "形"], ["square", "正方形の", "形"], ["correct", "正確な", "形"], ["daily", "毎日の", "形"], ["quick", "速い", "形"], ["interest", "興味", "名"], ["matter", "問題", "名"], ["period", "時代", "名"], ["trade", "貿易", "名"], ["sort", "種類", "名"], ["moment", "瞬間", "名"], ["condition", "状況", "名"], ["decision", "決定", "名"], ["art", "芸術", "名"], ["stay", "滞在", "名"], ["tax", "税", "名"], ["step", "階段", "名"], ["amount", "量", "名"], ["front", "前面", "名"], ["match", "試合", "名"], ["loss", "喪失", "名"], ["purpose", "目的", "名"], ["piece", "一部分", "名"], ["film", "映画", "名"], ["attention", "注意", "名"], ["army", "陸軍", "名"], ["title", "題名", "名"], ["discussion", "討論", "名"], ["image", "画像", "名"], ["disease", "病気", "名"], ["blood", "血", "名"], ["progress", "進歩", "名"], ["quarter", "4分の1", "名"], ["branch", "枝", "名"], ["railway", "鉄道", "名"], ["gas", "ガソリン", "名"], ["tear", "涙", "名"], ["quite", "かなり", "副"], ["perhaps", "多分", "副"], ["probably", "多分", "副"], ["certainly", "確かに", "副"], ["quickly", "素早く", "副"], ["recently", "最近", "副"], ["neither", "どちらも～ない", "副"], ["somewhere", "どこかに", "副"], ["though", "だけれども", "接"], ["beyond", "～を越えて", "前"], ["himself", "彼自身", "代名"], ["everyone", "すべての人", "代名"], ["satisfy", "～を満足させる", "動"], ["belong", "所属する", "動"], ["succeed", "成功する", "動"], ["knock", "ノックする", "動"], ["spell", "つづる", "動"], ["shoot", "撃つ", "動"], ["complain", "不満を言う", "動"], ["solve", "解く", "動"], ["brush", "～をみがく", "動"], ["fold", "折りたたむ", "動"], ["impress", "印象づける", "動"], ["shine", "輝く", "動"], ["greet", "挨拶する", "動"], ["wrap", "を包む", "動"], ["communicate", "意思疎通する", "動"], ["tiny", "小さな", "形"], ["southern", "南の", "形"], ["thick", "厚い", "形"], ["elderly", "年配の", "形"], ["alive", "生きている", "形"], ["lucky", "運がいい", "形"], ["friendly", "親しみやすい", "形"], ["blind", "目の見えない", "形"], ["comfortable", "心地よい", "形"], ["tight", "きつい", "形"], ["calm", "落ちついた", "形"], ["upset", "うろたえた", "形"], ["helpful", "役に立つ", "形"], ["gentle", "やさしい", "形"], ["holy", "神聖な", "形"], ["lip", "唇", "名"], ["audience", "聴衆", "名"], ["signal", "信号", "名"], ["border", "国境", "名"], ["crowd", "群衆", "名"], ["brain", "頭脳", "名"], ["root", "根", "名"], ["metal", "金属", "名"], ["iron", "鉄", "名"], ["valley", "谷", "名"], ["soldier", "兵士", "名"], ["novel", "小説", "名"], ["coal", "石炭", "名"], ["soil", "土", "名"], ["mirror", "鏡", "名"], ["neighbor", "近所の人", "名"], ["enemy", "敵", "名"], ["billion", "10億", "名"], ["lawyer", "弁護士", "名"], ["passenger", "乗客", "名"], ["stair", "階段", "名"], ["habit", "習慣", "名"], ["electricity", "電力", "名"], ["illness", "病気", "名"], ["custom", "慣習", "名"], ["storm", "嵐", "名"], ["steam", "蒸気", "名"], ["furniture", "家具", "名"], ["hero", "英雄", "名"], ["gesture", "ジェエスチャー", "名"], ["stomach", "胃", "名"], ["poet", "詩人", "名"], ["resort", "リゾート", "名"], ["symbol", "象徴", "名"], ["climate", "気候", "名"], ["heaven", "天国", "名"], ["twin", "双子", "名"], ["shade", "陰", "名"], ["hint", "ヒント", "名"], ["merchant", "商人", "名"], ["button", "ボタン", "名"], ["universe", "宇宙", "名"], ["ceiling", "天井", "名"], ["surely", "確かに", "副"], ["unfortunately", "不運にも", "副"], ["badly", "ひどく", "副"], ["quietly", "静かに", "副"], ["overseas", "海外へ", "副"], ["upstairs", "上の階へ", "副"], ["boil", "ゆでる", "動"], ["cancel", "取り消す", "動"], ["cheer", "元気づける", "動"], ["awake", "目が覚める", "動"], ["decorate", "飾る", "動"], ["recycle", "再利用する", "動"], ["oversleep", "寝過ごす", "動"], ["weekly", "毎週の", "形"], ["raw", "生の", "形"], ["asleep", "眠って", "形"], ["convenient", "便利な", "形"], ["monthly", "月に1回の", "形"], ["brave", "勇敢な", "形"], ["digital", "デジタルの", "形"], ["unhappy", "不幸な", "形"], ["crazy", "気の狂った", "形"], ["lonely", "寂しい", "形"], ["mild", "温和な", "形"], ["peaceful", "平和な", "形"], ["polite", "礼儀正しい", "形"], ["cheerful", "元気のよい", "形"], ["noisy", "騒がしい", "形"], ["outdoor", "屋外の", "形"], ["lazy", "怠け者の", "形"], ["hopeful", "希望を持っている", "形"], ["tasty", "おいしい", "形"], ["latest", "最新の", "形"], ["scared", "おびえた", "形"], ["suprising", "驚くべき", "形"], ["stranger", "見知らぬ人", "名"], ["ocean", "海洋", "名"], ["silk", "絹", "名"], ["friendship", "友情", "名"], ["flag", "旗", "名"], ["ceremony", "儀式", "名"], ["courage", "勇気", "名"], ["airline", "航空会社", "名"], ["midnight", "真夜中", "名"], ["horizon", "地平線", "名"], ["treasure", "宝物", "名"], ["arrow", "矢", "名"], ["oven", "オーブン", "名"], ["feather", "羽", "名"], ["honey", "蜂蜜", "名"], ["costume", "衣装", "名"], ["fever", "熱", "名"], ["fridge", "冷蔵庫", "名"], ["rocket", "ロケット", "名"], ["ink", "インク", "名"], ["aquarium", "水族館", "名"], ["chef", "シェフ", "名"], ["jewel", "宝石", "名"], ["suitcase", "スーツケース", "名"], ["sadness", "悲しみ", "名"], ["earthquake", "地震", "名"], ["puppy", "子犬", "名"], ["shrine", "神社", "名"], ["grandson", "孫息子", "名"], ["sunset", "日没", "名"], ["firework", "花火", "名"], ["hallway", "廊下", "名"], ["gram", "グラム", "名"], ["pajamas", "パジャマ", "名"], ["scissors", "はさみ", "名"], ["shampoo", "シャンプー", "名"], ["closet", "クローゼット", "名"], ["garbage", "ごみ", "名"], ["elevator", "エレベーター", "名"], ["sunrise", "日の出", "名"], ["typhoon", "台風", "名"], ["sneaker", "スニーカー", "名"], ["drugstore", "薬局", "名"], ["shuttle bus", "往復便", "名"], ["beginning", "はじめ", "名"], ["greeting", "挨拶", "名"], ["salesclerk", "販売員", "名"], ["softly", "優しく", "副"], ["safely", "安全に", "副"], ["aloud", "声に出して", "副"], ["online", "オンラインで", "副"]],
 "p2":[["seem", "～のようだ", "動"], ["follow", "ついていく", "動"], ["long", "切望する", "動"], ["include", "含む", "動"], ["turn", "進路を変える", "動"], ["hold", "開催する", "動"], ["report", "報告する", "動"], ["run", "経営する", "動"], ["move", "引っ越す", "動"], ["increase", "増加する", "動"], ["stand", "我慢する", "動"], ["offer", "申し出る", "動"], ["leave", "のままにする", "動"], ["train", "訓練する", "動"], ["allow", "〜するのを許す", "動"], ["return", "帰る", "動"], ["mind", "気にする", "動"], ["expect", "予期する", "動"], ["appear", "出現する", "動"], ["lose", "失う", "動"], ["suggest", "を提案する", "動"], ["care", "気にかける", "動"], ["trade", "貿易する", "動"], ["design", "設計する", "動"], ["reach", "到着する", "動"], ["bear", "我慢する", "動"], ["grow", "成長する", "動"], ["decide", "決意する", "動"], ["agree", "同意する", "動"], ["sound", "〜のように思われる", "動"], ["describe", "描写する", "動"], ["remain", "〜のままである", "動"], ["create", "創造する", "動"], ["miss", "いなくて寂しく思う", "動"], ["wish", "願う", "動"], ["contain", "含む", "動"], ["serve", "給仕する", "動"], ["park", "駐車する", "動"], ["fit", "ぴったり合う", "動"], ["notice", "気づく", "動"], ["pick", "摘む", "動"], ["paint", "ペンキを塗る", "動"], ["wonder", "〜かなと思う", "動"], ["surprise", "驚かせる", "動"], ["damage", "損傷を与える", "動"], ["improve", "改善する", "動"], ["avoid", "避ける", "動"], ["fill", "満たす", "動"], ["dress", "服を着る", "動"], ["reply", "返事をする", "動"], ["copy", "写す", "動"], ["search", "探す", "動"], ["transport", "輸送する", "動"], ["waste", "浪費する", "動"], ["perform", "演じる", "動"], ["guide", "案内する", "動"], ["count", "数える", "動"], ["prefer", "〜をより好む", "動"], ["pack", "詰める", "動"], ["arrange", "取り決める", "動"], ["attract", "心をとらえる", "動"], ["recommend", "推薦する", "動"], ["reserve", "予約する", "動"], ["other", "ほかの", "形"], ["following", "次の", "形"], ["another", "もう一つの", "形"], ["different", "異なる", "形"], ["local", "地元の", "形"], ["close", "近い", "形"], ["national", "国の", "形"], ["public", "公共の", "形"], ["clear", "はっきりした", "形"], ["available", "利用できる", "形"], ["several", "いくつかの", "形"], ["likely", "〜しそうな", "形"], ["few", "ほとんどない", "形"], ["similar", "似ている", "形"], ["private", "個人的な", "形"], ["recent", "最近の", "形"], ["normal", "普通の", "形"], ["extra", "追加の", "形"], ["safe", "安全な", "形"], ["correct", "正しい", "形"], ["afraid", "心配して", "形"], ["service", "サービス", "名"], ["result", "結果", "名"], ["price", "価格", "名"], ["land", "陸地", "名"], ["research", "調査", "名"], ["community", "コミュニティー", "名"], ["condition", "状態", "名"], ["detail", "詳細", "名"], ["industry", "産業", "名"], ["staff", "スタッフ", "名"], ["section", "欄", "名"], ["project", "計画", "名"], ["department", "部", "名"], ["product", "製品", "名"], ["sign", "標識", "名"], ["material", "材料", "名"], ["situation", "状況", "名"], ["rest", "休憩", "名"], ["sale", "販売", "名"], ["quality", "質", "名"], ["method", "方法", "名"], ["bill", "請求書", "名"], ["operation", "手術", "名"], ["front", "前部", "名"], ["couple", "１対", "名"], ["performance", "演技", "名"], ["environment", "自然環境", "名"], ["statement", "記述", "名"], ["choice", "選択", "名"], ["effort", "努力", "名"], ["degree", "〜度", "名"], ["character", "登場人物", "名"], ["trouble", "悩み", "名"], ["average", "平均", "名"], ["item", "品物", "名"], ["advantage", "有利な点", "名"], ["goods", "品物", "名"], ["fair", "見本市", "名"], ["article", "記事", "名"], ["organization", "組織", "名"], ["network", "ネットワーク", "名"], ["employee", "従業員", "名"], ["tour", "見学", "名"], ["route", "ルート", "名"], ["distance", "距離", "名"], ["expert", "専門家", "名"], ["vehicle", "乗り物", "名"], ["flight", "定期航空便", "名"], ["quite", "とても", "副"], ["less", "より少なく", "副"], ["though", "でも", "副"], ["yet", "まだ～ない", "副"], ["probably", "たぶん", "副"], ["actually", "実際に", "副"], ["outside", "外(そと)に", "副"], ["forward", "前方へ", "副"], ["inside", "屋内で", "副"], ["quickly", "すぐに", "副"], ["nearly", "ほとんど", "副"], ["completely", "完全に", "副"], ["pretty", "かなり", "副"], ["instead", "その代わりに", "副"], ["through", "〜を通って", "前"], ["against", "反対して", "前"], ["within", "〜以内で", "前"], ["below", "〜より下に", "前"], ["throughout", "〜の間ずっと", "前"], ["provide", "供給する", "動"], ["support", "支持する", "動"], ["control", "管理する", "動"], ["act", "行動する", "動"], ["require", "必要とする", "動"], ["develop", "発達させる", "動"], ["approach", "接近する", "動"], ["date", "デートする", "動"], ["accept", "受け入れる", "動"], ["apply", "申し込む", "動"], ["award", "賞を与える", "動"], ["limit", "制限する", "動"], ["reduce", "減らす", "動"], ["press", "押す", "動"], ["measure", "測定する", "動"], ["achieve", "達成する", "動"], ["recognize", "認識する", "動"], ["publish", "出版する", "動"], ["aim", "狙う", "動"], ["discuss", "議論する", "動"], ["argue", "言い争う", "動"], ["film", "撮影する", "動"], ["ring", "鳴る", "動"], ["trust", "信用する", "動"], ["compare", "比較する", "動"], ["announce", "発表する", "動"], ["treat", "扱う", "動"], ["hit", "打つ", "動"], ["balance", "バランスをとる", "動"], ["remove", "取り除く", "動"], ["admit", "認める", "動"], ["replace", "取り換える", "動"], ["shape", "形成する", "動"], ["access", "アクセスする", "動"], ["hang", "吊るす", "動"], ["prevent", "防ぐ", "動"], ["organize", "組織する", "動"], ["lift", "持ち上げる", "動"], ["stare", "じっと見つめる", "動"], ["block", "邪魔をする", "動"], ["stress", "ストレスを与える", "動"], ["flow", "流れる", "動"], ["gather", "集まる", "動"], ["delay", "遅らせる", "動"], ["advise", "忠告する", "動"], ["recover", "回復する", "動"], ["repair", "修理する", "動"], ["solve", "解決する", "動"], ["upset", "動揺する", "動"], ["volunteer", "志願者", "動"], ["cancel", "中止する", "動"], ["cheer", "歓声を上げる", "動"], ["cop", "写しを取る", "動"], ["particular", "特別の", "形"], ["human", "人間の", "形"], ["single", "独身の", "形"], ["colored", "色つきの", "形"], ["central", "中心の", "形"], ["direct", "直接の", "形"], ["dead", "死んだ", "形"], ["serious", "重大な", "形"], ["basic", "基本的な", "形"], ["original", "元の", "形"], ["square", "平方", "形"], ["huge", "巨大な", "形"], ["regular", "通常の", "形"], ["ordinary", "普通の", "形"], ["empty", "空の", "形"], ["formal", "正式な", "形"], ["familiar", "よく知られている", "形"], ["ancient", "古代の", "形"], ["friendly", "友好的な", "形"], ["unusual", "普通ではない", "形"], ["comfortable", "快適な", "形"], ["calm", "落ち着いた", "形"], ["nearby", "近くの", "形"], ["loud", "音が大きい", "形"], ["nervous", "緊張して", "形"], ["concrete", "具体的な", "形"], ["portable", "持ち運びできる", "形"], ["arctic", "北極の", "形"], ["level", "水準", "名"], ["issue", "問題", "名"], ["effect", "影響", "名"], ["figure", "人物", "名"], ["position", "位置", "名"], ["education", "教育", "名"], ["sense", "感覚", "名"], ["charge", "料金", "名"], ["role", "役", "名"], ["data", "データ", "名"], ["officer", "警官", "名"], ["movement", "動き", "名"], ["site", "場所", "名"], ["agreement", "合意", "名"], ["population", "人口", "名"], ["knowledge", "知識", "名"], ["behavior", "ふるまい", "名"], ["argument", "口論", "名"], ["image", "イメージ", "名"], ["conference", "会議", "名"], ["direction", "方向", "名"], ["technique", "技術", "名"], ["ability", "能力", "名"], ["edge", "ふち", "名"], ["engineer", "エンジニア", "名"], ["variety", "多様性", "名"], ["weight", "重さ", "名"], ["equipment", "用具", "名"], ["crime", "犯罪", "名"], ["track", "線路", "名"], ["cash", "現金", "名"], ["credit", "信用", "名"], ["spirit", "精神", "名"], ["nation", "国家", "名"], ["commercial", "コマーシャル", "名"], ["skin", "皮", "名"], ["row", "列", "名"], ["engine", "エンジン", "名"], ["author", "作家", "名"], ["mistake", "間違い", "名"], ["exhibition", "展覧会", "名"], ["traffic", "交通", "名"], ["photograph", "写真", "名"], ["experiment", "実験", "名"], ["conversation", "会話", "名"], ["audience", "観衆", "名"], ["favor", "親切な行為", "名"], ["victory", "勝利", "名"], ["fee", "料金", "名"], ["guest", "招待客", "名"], ["professor", "教授", "名"], ["passage", "通行", "名"], ["wheel", "車輪", "名"], ["plenty", "たくさん", "名"], ["plastic", "プラスチック", "名"], ["excuse", "言い訳", "名"], ["countryside", "田舎", "名"], ["grade", "等級", "名"], ["presentation", "発表", "名"], ["seed", "種", "名"], ["discovery", "発見", "名"], ["tourist", "観光客", "名"], ["disaster", "災害", "名"], ["luck", "幸運", "名"], ["shelter", "避難所", "名"], ["entertainment", "娯楽", "名"], ["advertisement", "広告", "名"], ["anniversary", "記念日", "名"], ["insect", "昆虫", "名"], ["navy", "海軍", "名"], ["avenue", "大通り", "名"], ["recipe", "調理法", "名"], ["orchestra", "管弦楽団", "名"], ["reservation", "予約", "名"], ["honey", "はちみつ", "名"], ["fossil", "化石", "名"], ["sunlight", "日光", "名"], ["miniature", "ミニチュア", "名"], ["pigeon", "ハト", "名"], ["dinosaur", "恐竜", "名"], ["transportation", "交通機関", "名"], ["puppet", "操り人形", "名"], ["ma’am", "奥様", "名"], ["lighthouse", "灯台", "名"], ["mall", "ショッピングモール", "名"], ["graduation", "卒業", "名"], ["firefighter", "消防隊員", "名"], ["avocado", "アボカド", "名"], ["co-worker", "同僚", "名"], ["smartphone", "スマートフォン", "名"], ["restroom", "トイレ", "名"], ["drugstore", "ドラッグストア", "名"], ["none", "１つも〜ない", "代名"], ["further", "もっと遠くに", "副"], ["perhaps", "もしかすると", "副"], ["generally", "一般的に", "副"], ["exactly", "正確に", "副"], ["eventually", "結局", "副"], ["otherwise", "さもなければ", "副"], ["environmentally", "環境の点で", "副"], ["apparently", "明白に", "副"], ["fairly", "まあまあ", "副"], ["equally", "等しく", "副"], ["moreover", "さらに", "副"], ["regularly", "定期的に", "副"], ["gradually", "徐々に", "副"], ["nowadays", "近ごろは", "副"], ["sometime", "いつか", "副"], ["luckily", "運良く", "副"], ["anymore", "今後は〜しない", "副"], ["afterward", "後で", "副"], ["whether", "〜かどうか", "接"], ["unless", "〜しない限り", "接"], ["toward", "〜のほうへ", "前"], ["despite", "〜にもかかわらず", "前"], ["beyond", "〜を超えて", "前"], ["except", "〜を除いて", "前"], ["unlike", "〜と異なり", "前"], ["face", "直面する", "動"], ["concern", "心配している", "動"], ["claim", "主張する", "動"], ["consider", "よく考える", "動"], ["major", "専攻する", "動"], ["exist", "存在する", "動"], ["unite", "団結させる", "動"], ["bite", "かむ", "動"], ["march", "行進する", "動"], ["supply", "供給する", "動"], ["seek", "探し求める", "動"], ["occur", "起こる", "動"], ["link", "結びつける", "動"], ["prove", "証明する", "動"], ["lower", "下げる", "動"], ["suffer", "苦しむ", "動"], ["refer", "言及する", "動"], ["lack", "欠ける", "動"], ["release", "解放する", "動"], ["review", "復習する", "動"], ["mention", "述べる", "動"], ["maintain", "維持する", "動"], ["gain", "得る", "動"], ["separate", "分ける", "動"], ["tend", "〜する傾向にある", "動"], ["reflect", "反射する", "動"], ["propose", "提案する", "動"], ["display", "展示する", "動"], ["beat", "負かす", "動"], ["depend", "依存する", "動"], ["stick", "くっつく", "動"], ["shake", "振る", "動"], ["examine", "調べる", "動"], ["handle", "扱う", "動"], ["vary", "異なる", "動"], ["respect", "尊敬する", "動"], ["select", "選ぶ", "動"], ["employ", "雇う", "動"], ["request", "要請する", "動"], ["combine", "結びつける", "動"], ["deny", "否定する", "動"], ["concentrate", "集中する", "動"], ["divide", "分ける", "動"], ["respond", "応答する", "動"], ["lock", "鍵をかける", "動"], ["demonstrate", "実演して見せる", "動"], ["insist", "強く主張する", "動"], ["reject", "拒絶する", "動"], ["stretch", "伸ばす", "動"], ["consist", "〜から成る", "動"], ["surround", "囲む", "動"], ["advertise", "宣伝する", "動"], ["hunt", "狩る", "動"], ["guard", "守る", "動"], ["kick", "蹴る", "動"], ["remind", "思い出させる", "動"], ["earn", "稼ぐ", "動"], ["expand", "拡大する", "動"], ["rely", "頼る", "動"], ["afford", "～する余裕がある", "動"], ["import", "輸入する", "動"], ["cycle", "自転車に乗る", "動"], ["sink", "沈む", "動"], ["connect", "接続する", "動"], ["retire", "引退する", "動"], ["explore", "探検する", "動"], ["slide", "滑り降りる", "動"], ["crash", "衝突する", "動"], ["braethe", "呼吸する", "動"], ["freeze", "凍る", "動"], ["appreciate", "感謝する", "動"], ["complain", "不平を言う", "動"], ["whisper", "ささやく", "動"], ["pour", "注ぐ", "動"], ["swing", "揺れる", "動"], ["scream", "叫ぶ", "動"], ["trap", "わなで捕らえる", "動"], ["compete", "競争する", "動"], ["confuse", "混同する", "動"], ["brush", "ブラシをかける", "動"], ["locate", "位置する", "動"], ["injure", "傷つける", "動"], ["burst", "破裂する", "動"], ["twist", "ねじる", "動"], ["hire", "雇う", "動"], ["overcome", "克服する", "動"], ["disappoint", "失望させる", "動"], ["float", "浮かぶ", "動"], ["rescue", "救助する", "動"], ["dig", "掘る", "動"], ["behave", "行動する", "動"], ["harm", "損なう", "動"], ["impress", "感心する", "動"], ["decrease", "減少する", "動"], ["weigh", "重さがある", "動"], ["exhibit", "展示する", "動"], ["forgive", "許す", "動"], ["melt", "溶ける", "動"], ["recycle", "再生利用する", "動"], ["apologize", "謝る", "動"], ["bark", "ほえる", "動"], ["quit", "やめる", "動"], ["surf", "サーフィンをする", "動"], ["memorize", "暗記する", "動"], ["general", "一般の", "形"], ["individual", "個人の", "形"], ["patient", "我慢強い", "形"], ["real", "本当の", "形"], ["standard", "標準の", "形"], ["missing", "欠けている", "形"], ["various", "様々な", "形"], ["legal", "法律の", "形"], ["worth", "価値がある", "形"], ["specific", "特定の", "形"], ["physical", "身体の", "形"], ["responsible", "責任のある", "形"], ["positive", "肯定的な", "形"], ["nuclear", "核の", "形"], ["active", "活動的な", "形"], ["technical", "工業技術の", "形"], ["ideal", "理想的な", "形"], ["opposite", "反対の", "形"], ["reasonable", "手頃な", "形"], ["suitable", "ふさわしい", "形"], ["thin", "薄い", "形"], ["unlikely", "〜しそうにない", "形"], ["tiny", "小さい", "形"], ["historical", "歴史の", "形"], ["constant", "一定の", "形"], ["delighted", "喜んで", "形"], ["ill", "病気で", "形"], ["sharp", "鋭い", "形"], ["negative", "否定的な", "形"], ["typical", "典型的な", "形"], ["plain", "簡素な", "形"], ["terrible", "ひどい", "形"], ["unknown", "知られていない", "形"], ["unique", "独特の", "形"], ["frightened", "おびえた", "形"], ["frightening", "恐ろしい", "形"], ["tough", "困難な", "形"], ["valuable", "貴重な", "形"], ["dependent", "依存している", "形"], ["dramatic", "劇的な", "形"], ["spare", "予備の", "形"], ["rapid", "急速な", "形"], ["rough", "粗い", "形"], ["pure", "純粋な", "形"], ["global", "地球の", "形"], ["medium", "中くらいの", "形"], ["electronic", "電子の", "形"], ["stupid", "愚かな", "形"], ["charming", "魅力的な", "形"], ["confident", "確信して", "形"], ["helpful", "助けになる", "形"], ["gentle", "優しい", "形"], ["awful", "ひどい", "形"], ["silly", "ばかな", "形"], ["full-time", "常勤の", "形"], ["smart", "頭の良い", "形"], ["delicate", "繊細な", "形"], ["handsome", "ハンサムな", "形"], ["alike", "似ている", "形"], ["fantastic", "素晴らしい", "形"], ["cheerful", "陽気な", "形"], ["outdoor", "屋外で", "形"], ["harmful", "有害な", "形"], ["allergic", "アレルギー体質の", "形"], ["secondhand", "中古の", "形"], ["form", "用紙", "名"], ["policy", "政策", "名"], ["rate", "比率", "名"], ["process", "過程", "名"], ["term", "期間", "名"], ["period", "期間", "名"], ["value", "価値", "名"], ["ground", "地面", "名"], ["pound", "ポンド（お金、重さの単位）", "名"], ["feature", "特徴", "名"], ["property", "財産", "名"], ["production", "生産", "名"], ["opportunity", "機会", "名"], ["security", "警備", "名"], ["pattern", "様式", "名"], ["influence", "影響", "名"], ["factor", "要素", "名"], ["pressure", "圧力", "名"], ["vote", "投票", "名"], ["fear", "恐れ", "名"], ["relation", "関係", "名"], ["technology", "科学技術", "名"], ["resource", "資源", "名"], ["task", "課題", "名"], ["economy", "経済", "名"], ["campaign", "キャンペーン", "名"], ["surface", "表面", "名"], ["attitude", "態度", "名"], ["goal", "目標", "名"], ["competition", "競争", "名"], ["species", "種", "名"], ["partner", "パートナー", "名"], ["failure", "失敗", "名"], ["truth", "真実", "名"], ["strength", "強さ", "名"], ["media", "マスメディア", "名"], ["reaction", "反応", "名"], ["belief", "信仰", "名"], ["relative", "親戚", "名"], ["conclusion", "結論", "名"], ["code", "暗号", "名"], ["license", "免許", "名"], ["introduction", "導入", "名"], ["victim", "被害者", "名"], ["plate", "皿", "名"], ["explanation", "説明", "名"], ["silence", "静寂", "名"], ["selection", "品揃え", "名"], ["appointment", "予約", "名"], ["instruction", "指示", "名"], ["temperature", "気温", "名"], ["journey", "旅行", "名"], ["brain", "脳", "名"], ["connection", "関係", "名"], ["frame", "枠", "名"], ["instrument", "道具", "名"], ["location", "場所", "名"], ["gallery", "画廊", "名"], ["theme", "テーマ", "名"], ["fashion", "流行", "名"], ["fuel", "燃料", "名"], ["faith", "信仰", "名"], ["literature", "文学", "名"], ["soil", "土壌", "名"], ["suggestion", "提案", "名"], ["principal", "校長", "名"], ["coast", "海岸", "名"], ["pause", "休止", "名"], ["honor", "光栄", "名"], ["creation", "創造", "名"], ["shadow", "影", "名"], ["diet", "ダイエット", "名"], ["atmosphere", "雰囲気", "名"], ["reward", "報酬", "名"], ["origin", "起源", "名"], ["citizen", "市民", "名"], ["charity", "慈善事業", "名"], ["achievement", "功績", "名"], ["corporation", "大企業", "名"], ["beauty", "美", "名"], ["assistant", "助手", "名"], ["topic", "話題", "名"], ["fault", "欠点、間違え", "名"], ["emergency", "緊急事態", "名"], ["delivery", "配達", "名"], ["recovery", "回復", "名"], ["wealth", "財産", "名"], ["electricity", "電気", "名"], ["crop", "作物", "名"], ["personality", "人格", "名"], ["emotion", "感情", "名"], ["demonstration", "デモ", "名"], ["forecast", "予報", "名"], ["childhood", "子どもの頃", "名"], ["cattle", "牛", "名"], ["horror", "恐怖", "名"], ["clinic", "診療所", "名"], ["shortage", "不足", "名"], ["chemistry", "化学", "名"], ["amateur", "素人", "名"], ["receipt", "レシート", "名"], ["spray", "スプレー", "名"], ["photographer", "写真家", "名"], ["harvest", "収穫", "名"], ["ballet", "バレエ", "名"], ["rug", "敷物", "名"], ["bacteria", "バクテリア", "名"], ["ancestor", "祖先", "名"], ["calcium", "カルシウム", "名"], ["sailor", "船乗り", "名"], ["convenience", "便利", "名"], ["aquiarium", "水族館", "名"], ["attendant", "サービス係", "名"], ["voyage", "船旅", "名"], ["ahelete", "アスリート", "名"], ["blossom", "花", "名"], ["housework", "家事", "名"], ["microwave", "電子レンジ", "名"], ["carpenter", "大工", "名"], ["euro", "ユーロ", "名"], ["explorer", "探検家", "名"], ["crocodile", "ワニ", "名"], ["dormitory", "寮", "名"], ["backyard", "裏庭", "名"], ["therefore", "それ故", "副"], ["rather", "むしろ", "副"], ["indeed", "実は", "副"], ["obviously", "明らかに", "副"], ["immediately", "すぐに", "副"], ["slightly", "わずかに", "副"], ["hardly", "ほとんど〜ない", "副"], ["normally", "通常は", "副"], ["nevertheless", "それにもかかわらず", "副"], ["mainly", "主に", "副"], ["currently", "現在のところ", "副"], ["extremely", "極端に", "副"], ["increasingly", "ますます", "副"], ["totally", "全く", "副"], ["necessarily", "必ずしも", "副"], ["properly", "適切に", "副"], ["widely", "広く", "副"], ["unfortunately", "残念ながら", "副"], ["strongly", "強く", "副"], ["rapidly", "急速に", "副"], ["originally", "最初は", "副"], ["naturally", "自然に", "副"], ["rarely", "めったに〜ない", "副"], ["mostly", "大部分は", "副"], ["shortly", "間もなく", "副"], ["apart", "〜から離れて", "副"], ["greatly", "非常に", "副"], ["besides", "その上", "副"], ["wherever", "〜する所はどこでも", "副"], ["downstairs", "下の階へ", "副"], ["forever", "永遠に", "副"], ["fortunately", "幸運にも", "副"], ["seldom", "めったに〜ない", "副"], ["frankly", "率直に", "副"], ["whenever", "〜するときはいつでも", "接"], ["till", "〜までずっと", "前"]],
@@ -416,15 +470,33 @@ function nextVocabItem(g){
   s.pos++;
   return VOCAB[g][idx];
 }
-function getRandMeanings(g,exclude,n){
+// 誤答の選択肢：正解と同じ品詞からえらぶ（品詞がバラバラだと消去法で分かってしまうため）
+var POS_FUNC={'代名':1,'疑':1,'冠':1,'前':1,'接':1,'助動':1};
+function posOf(g,word,meaning){
+  var list=VOCAB[g]||[];
+  for(var i=0;i<list.length;i++){ if(list[i][0]===word&&(!meaning||list[i][1]===meaning)) return list[i][2]||''; }
+  return '';
+}
+function getRandMeanings(g,exclude,n,pos){
   n=n||3;
-  var pool=VOCAB[g].map(function(w){return w[1];}).filter(function(m){return m!==exclude;});
-  var res=[],used={},tries=0;
-  while(res.length<n&&tries<200){
-    var m=pool[Math.floor(Math.random()*pool.length)];
-    if(!used[m]){used[m]=true;res.push(m);}
-    tries++;
+  var res=[],used={}; used[exclude]=true;
+  function grab(list){
+    list=list.slice();
+    for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=list[i];list[i]=list[j];list[j]=t;}
+    for(var k=0;k<list.length&&res.length<n;k++){ var m=list[k][1]; if(!m||used[m]) continue; used[m]=true; res.push(m); }
   }
+  var others=Object.keys(VOCAB).filter(function(k){return k!==g;});
+  if(pos){
+    var same=function(w){return w[2]===pos;};
+    grab((VOCAB[g]||[]).filter(same));
+    others.forEach(function(k){ if(res.length<n) grab(VOCAB[k].filter(same)); });
+    if(res.length<n&&POS_FUNC[pos]){
+      var fn=function(w){return POS_FUNC[w[2]];};
+      grab((VOCAB[g]||[]).filter(fn));
+      others.forEach(function(k){ if(res.length<n) grab(VOCAB[k].filter(fn)); });
+    }
+  }
+  if(res.length<n) grab(VOCAB[g]||[]);
   return res;
 }
 // ヘッダーの級ボタン（ログイン後は変更不可・表示のみ）
@@ -432,7 +504,7 @@ document.querySelectorAll('.grade-btn').forEach(function(btn){
   btn.addEventListener('click',function(){
     // ログイン済みの場合は変更不可
     if(currentUser){
-      alert('級を変更するにはログアウトが必要です');
+      if(typeof openGradeChooser==='function') openGradeChooser({}); else alert('級を変更するにはログアウトが必要です');
       return;
     }
     grade=this.dataset.grade;
@@ -468,6 +540,7 @@ document.querySelectorAll('.mode-card').forEach(function(card){
 function updateScore(){
   document.getElementById('session-score').textContent=currentUser?('正解 '+score.correct+'/'+score.total):'ログインしてください';
   if(typeof updateUserBar==='function') updateUserBar();
+  updateHeroProgress();
 }
 
 // 級を確定して画面を描き直す（ログイン直後・セッション復元時に必ず呼ぶ）
@@ -487,6 +560,7 @@ function applyGrade(g){
 
 function renderContent(){
   if(typeof voiceStop==='function' && voice) voiceStop();
+  updateHeroProgress();
   var el=document.getElementById('content-area');
   if(mode==='vocab') renderVocab(el);
   else if(mode==='test100') renderTest100Start(el);
@@ -546,6 +620,23 @@ function getVocabPool(){
   return VOCAB[grade].slice(range[0],range[1]);
 }
 
+// その級で「出題が一周した単語数」（レベル別の進み＋全レベルまとめての進みの大きい方）
+function vocabProgress(g){
+  var total=VOCAB[g]?VOCAB[g].length:0, sum=0, lv=[];
+  (LEVEL_MAP[g]||[]).forEach(function(r,i){
+    var c=r[1]-r[0], st=shuffledIdx[g+'-'+(i+1)], d=st?Math.min(st.pos,c):0;
+    sum+=d; lv.push({lv:i+1,done:d,count:c});
+  });
+  var all=shuffledIdx[g]?Math.min(shuffledIdx[g].pos,total):0;
+  var done=Math.min(total,Math.max(sum,all));
+  return {done:done,total:total,pct:total?Math.round(done/total*100):0,levels:lv};
+}
+function updateHeroProgress(){
+  var el=document.getElementById('hero-prog'); if(!el) return;
+  if(typeof currentUser==='undefined'||!currentUser){ el.innerHTML=''; return; }
+  var gn={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'}, p=vocabProgress(grade);
+  el.innerHTML='<div style="display:flex;justify-content:space-between;gap:6px;white-space:nowrap"><span>'+gn[grade]+'</span><span>'+p.done+'/'+p.total+'語 '+p.pct+'%</span></div><div class="hp-bar"><div style="width:'+Math.max(2,p.pct)+'%"></div></div>';
+}
 function getLevelKey(){
   return grade+(currentLevel===0?'':'-'+currentLevel);
 }
@@ -579,7 +670,7 @@ function buildVocabSet(){
   var questions = [];
   for(var i = 0; i < SET_SIZE; i++){
     var item = nextVocabItemLevel();
-    var wrongs = getRandMeanings(grade, item[1], 3);
+    var wrongs = getRandMeanings(grade, item[1], 3, item[2]);
     var choices = [item[1]].concat(wrongs).sort(function(){return Math.random()-0.5;});
     questions.push({word:item[0], meaning:item[1], item:item, choices:choices});
   }
@@ -643,6 +734,7 @@ function renderVocabQuestion(el){
   html += '<button class="next-btn" id="vnext" style="display:none">'+(setNo<SET_SIZE?'次の問題へ →':'結果を見る 🎉')+'</button>';
 
   el.innerHTML = html;
+  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
 
   // 問題表示時に自動発音
   setTimeout(function(){ speakWord(q.word); }, 300);
@@ -982,7 +1074,7 @@ function renderTest(){
   var el=document.getElementById('content-area');
   var q=testState.questions[testState.current];
   var correct=q[1];
-  var wrongs=getRandMeanings(testState.grade,correct,3);
+  var wrongs=getRandMeanings(testState.grade,correct,3,q[2]);
   var choices=[correct].concat(wrongs).sort(function(){return Math.random()-0.5;});
   var pct=Math.round(testState.current/100*100);
   var m=Math.floor(testState.timeLeft/60),s=testState.timeLeft%60;
@@ -1405,14 +1497,8 @@ function startMistakeReview(el, pool){
   var correct = item.meaning;
   var g = item.grade;
 
-  // 同一級から誤答候補を引く（なければ全体から）
-  var sameGrade = VOCAB[g] ? VOCAB[g].map(function(w){return w[1];}).filter(function(m){return m!==correct;}) : [];
-  var wrongPool = sameGrade.length>=3 ? sameGrade : Object.keys(VOCAB).reduce(function(acc,key){return acc.concat(VOCAB[key].map(function(w){return w[1];}));}, []).filter(function(m){return m!==correct;});
-  var wrongs=[], used={};
-  while(wrongs.length<3&&wrongPool.length>0){
-    var pick=wrongPool[Math.floor(Math.random()*wrongPool.length)];
-    if(!used[pick]){used[pick]=true;wrongs.push(pick);}
-  }
+  // 同じ品詞から誤答候補を引く
+  var wrongs=getRandMeanings(VOCAB[g]?g:'3', correct, 3, posOf(g,item.word,correct));
   var choices=[correct].concat(wrongs).sort(function(){return Math.random()-0.5;});
 
   var weak = item.weak||1;
@@ -1437,7 +1523,7 @@ function startMistakeReview(el, pool){
   html+='</div><div style="font-size:10px;color:#aaa;margin-top:2px">あと'+(3-corr)+'回正解で卒業</div>';
   html+='</div></div>';
 
-  var rvPos=item&&item[2]?item[2]:'';
+  var rvPos=posOf(g,item.word,correct);
   var rvPosBadge=rvPos?('<span class="pos-badge '+posClass(rvPos)+'" style="font-size:12px;vertical-align:middle">'+rvPos+'</span> '):'';
   html+='<div class="word-display" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px">'
        +rvPosBadge+item.word
@@ -1752,365 +1838,45 @@ function renderRanking(el){
 
 function renderStats(el){
   var pct=score.total?Math.round(score.correct/score.total*100):0;
-  var gradeNames={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'};
-  var counts={'5':VOCAB['5'].length,'4':VOCAB['4'].length,'3':VOCAB['3'].length,'p2':VOCAB['p2'].length,'2':VOCAB['2'].length,'p1':VOCAB['p1'].length};
-  var s=getShuffled(grade);
-  var done=Math.min(s.pos,counts[grade]);
-  var progPct=Math.round(done/counts[grade]*100);
-  // 10%単位に丸める（アニメーション用）
-  var animPct=Math.floor(progPct/10)*10;
-  var stageLabels=["つるつる…","うぶ毛がぴょっと！","芽が育ってきた！","草原が広がった！","低木が育ってる！","花畑が咲き誇る🦋","高い木と白い鳥🕊","小さな家が建った🏠","滝ができた💧","虹が架かった🌈","オーロラが輝く✨"];
+  var gn={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'};
+  var p=vocabProgress(grade);
   var html='<div style="font-size:14px;font-weight:600;margin-bottom:12px">📊 進捗確認</div>';
   html+='<div class="stats-row">';
-  html+='<div class="stat-card"><div class="stat-num">'+score.correct+'</div><div class="stat-label">正解数</div></div>';
-  html+='<div class="stat-card"><div class="stat-num">'+score.total+'</div><div class="stat-label">挑戦数</div></div>';
+  html+='<div class="stat-card"><div class="stat-num">'+score.correct+'</div><div class="stat-label">今日の正解数</div></div>';
+  html+='<div class="stat-card"><div class="stat-num">'+score.total+'</div><div class="stat-label">今日の挑戦数</div></div>';
   html+='<div class="stat-card"><div class="stat-num">'+pct+'%</div><div class="stat-label">正解率</div></div>';
   html+='</div>';
-  html+='<div style="font-size:13px;font-weight:600;color:#888;margin-bottom:6px">'+gradeNames[grade]+'の単語進捗</div>';
-  html+='<div class="cat-row" style="margin-bottom:14px">';
-  html+='<div style="display:flex;justify-content:space-between;margin-bottom:4px">';
-  html+='<span style="font-size:13px;font-weight:500">'+done+' / '+counts[grade]+'語</span>';
-  html+='<span style="font-size:13px;color:#185FA5;font-weight:600">'+progPct+'%</span></div>';
-  html+='<div class="progress-bar-wrap"><div class="progress-bar" style="width:'+progPct+'%"></div></div>';
+  // 級全体
+  html+='<div style="font-size:13px;font-weight:600;color:#888;margin-bottom:6px">'+gn[grade]+'の単語進捗（4択）</div>';
+  html+='<div class="cat-row" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:4px">';
+  html+='<span style="font-size:13px;font-weight:500">'+p.done+' / '+p.total+'語</span><span style="font-size:13px;color:#185FA5;font-weight:600">'+p.pct+'%</span></div>';
+  html+='<div class="progress-bar-wrap"><div class="progress-bar" style="width:'+p.pct+'%"></div></div></div>';
+  // レベル別
+  html+='<div style="display:grid;grid-template-columns:repeat('+Math.min(p.levels.length,4)+',1fr);gap:6px;margin-bottom:14px">';
+  p.levels.forEach(function(l){
+    var lp=Math.round(l.done/l.count*100), fin=l.done>=l.count;
+    html+='<div style="background:'+(fin?'#EAF3DE':'#F4F7FB')+';border-radius:10px;padding:8px 4px;text-align:center">';
+    html+='<div style="font-size:12px;font-weight:800;color:'+(fin?'#2B6A0E':'#185FA5')+'">Lv.'+l.lv+(fin?' ✓':'')+'</div>';
+    html+='<div style="font-size:16px;font-weight:900;color:#333">'+lp+'%</div>';
+    html+='<div style="font-size:10px;color:#999">'+l.done+'/'+l.count+'語</div></div>';
+  });
   html+='</div>';
   if(typeof voiceCleared==='function'){
-    var vDone=voiceCleared(grade,VOCAB[grade]), vPct=Math.round(vDone/counts[grade]*100);
+    var vDone=voiceCleared(grade,VOCAB[grade]), vPct=Math.round(vDone/p.total*100);
+    html+='<div style="font-size:13px;font-weight:600;color:#888;margin-bottom:6px">音声モード</div>';
     html+='<div class="cat-row" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;margin-bottom:4px">';
-    html+='<span style="font-size:13px;font-weight:500">🎤 音声モードで正解 '+vDone+' / '+counts[grade]+'語</span>';
+    html+='<span style="font-size:13px;font-weight:500">🎤 正解した単語 '+vDone+' / '+p.total+'語</span>';
     html+='<span style="font-size:13px;color:#E8590C;font-weight:600">'+vPct+'%</span></div>';
     html+='<div class="progress-bar-wrap"><div class="progress-bar" style="width:'+vPct+'%;background:#E8590C"></div></div></div>';
   }
-  // 塾長アニメーション
-  html+='<div style="text-align:center;font-size:13px;color:#BA7517;font-weight:600;margin-bottom:6px">'+stageLabels[Math.floor(animPct/10)]+'</div>';
-  html+='<div id="ojisan-svg-wrap" style="width:100%;display:flex;justify-content:center"></div>';
+  // まちがいノート
+  try{
+    var mis=JSON.parse(store().getItem('eiken_mistakes')||'[]').filter(function(m){return m.grade===grade;}).length;
+    html+='<div class="cat-row" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px">📕 まちがいノートに残っている単語</span><b style="font-size:15px;color:#A32D2D">'+mis+'語</b></div>';
+  }catch(e){}
+  if(typeof gradeCheckButtonHTML==='function') html+=gradeCheckButtonHTML();
   el.innerHTML=html;
-  // SVG描画
-  renderOjisan(document.getElementById('ojisan-svg-wrap'), animPct);
-}
-
-function renderOjisan(container, pct){
-  var HX=180,HY=310,HRX=88,HRY=100;
-  function el(tag,a){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in a)e.setAttribute(k,a[k]);return e;}
-  function grow(deg,len){
-    var r=deg*Math.PI/180;
-    var bx=HX+HRX*Math.cos(r),by=HY+HRY*Math.sin(r);
-    var nx=Math.cos(r)/HRX,ny=Math.sin(r)/HRY;
-    var nl=Math.sqrt(nx*nx+ny*ny);nx/=nl;ny/=nl;
-    return{bx:bx,by:by,tx:bx+nx*len,ty:by+ny*len,nx:nx,ny:ny};
-  }
-  var s=Math.floor(pct/10);
-  // SVG作成
-  var svg=el('svg',{width:'360',viewBox:'0 0 360 460',style:'max-width:100%'});
-  // 空背景
-  var skyColors=['','#e8f5fc','#d0ecf7','#bce5f0','#aadfe8','#d0f0c0','#a8d8f0','#88c8e8','#78b8e0','#c8e8ff','#ddf4ff'];
-  var skyRect=el('rect',{x:0,y:0,width:360,height:460,fill:s>=1?(skyColors[s]||'#e8f5fc'):'#f5f5f5'});
-  svg.appendChild(skyRect);
-
-  var nb=el('g',{}); // 背面自然
-  svg.appendChild(nb);
-
-  // 首・頭・耳（固定）
-  var neck=el('path',{d:'M156,388 Q156,408 180,411 Q204,408 204,388 L198,379 Q185,387 180,388 Q175,387 162,379 Z',fill:'#f0b860'});
-  svg.appendChild(neck);
-  var head=el('ellipse',{cx:HX,cy:HY,rx:HRX,ry:HRY});
-  head.setAttribute('fill','url(#faceGS)');
-  // defs
-  var defs=el('defs',{});
-  var fg=el('radialGradient',{id:'faceGS',cx:'38%',cy:'40%',r:'62%'});
-  [['0%','#fce8c0'],['50%','#f5c878'],['100%','#e0a040']].forEach(function(s2){var stop=el('stop',{'offset':s2[0],'stop-color':s2[1]});fg.appendChild(stop);});
-  var sg=el('radialGradient',{id:'shineGS',cx:'50%',cy:'50%',r:'50%'});
-  [['0%','rgba(255,255,255,0.6)'],['100%','rgba(255,255,255,0)']].forEach(function(s2){var stop=el('stop',{'offset':s2[0],'stop-color':s2[1]});sg.appendChild(stop);});
-  defs.appendChild(fg);defs.appendChild(sg);
-  svg.insertBefore(defs,svg.firstChild);
-
-  // 耳左
-  svg.appendChild(el('path',{d:'M93,296 Q78,294 75,312 Q71,330 83,344 Q91,352 102,346 Q109,340 107,315 Z',fill:'#f5c060'}));
-  svg.appendChild(el('path',{d:'M95,303 Q86,306 83,318 Q80,331 88,339 Q92,342 95,333 Q94,317 97,305 Z',fill:'#c88020',opacity:'.4'}));
-  // 耳右
-  svg.appendChild(el('path',{d:'M267,296 Q282,294 285,312 Q289,330 277,344 Q269,352 258,346 Q251,340 253,315 Z',fill:'#f5c060'}));
-  svg.appendChild(el('path',{d:'M265,303 Q274,306 277,318 Q280,331 272,339 Q268,342 265,333 Q266,317 263,305 Z',fill:'#c88020',opacity:'.4'}));
-  svg.appendChild(head);
-  // 光沢
-  var shineG=el('g',{opacity:Math.max(0,1-s*.14)});
-  shineG.appendChild(el('ellipse',{cx:154,cy:264,rx:30,ry:19,fill:'url(#shineGS)',transform:'rotate(-28,154,264)'}));
-  shineG.appendChild(el('ellipse',{cx:165,cy:253,rx:13,ry:8,fill:'white',opacity:'.26',transform:'rotate(-22,165,253)'}));
-  svg.appendChild(shineG);
-
-  // 自然（背面）
-  function drawNature(){
-    // 0%: じょうろ
-    if(s===0){
-      var jx=242,jy=158;
-      nb.appendChild(el('rect',{x:jx,y:jy,width:42,height:30,rx:5,fill:'#42a5f5',stroke:'#1976d2','stroke-width':1}));
-      nb.appendChild(el('path',{d:'M'+(jx+42)+','+(jy+6)+' Q'+(jx+58)+','+(jy+2)+' '+(jx+60)+','+(jy+16)+' Q'+(jx+60)+','+(jy+30)+' '+(jx+42)+','+(jy+28),stroke:'#1976d2','stroke-width':2.8,fill:'none','stroke-linecap':'round'}));
-      nb.appendChild(el('path',{d:'M'+jx+','+(jy+22)+' Q'+(jx-18)+','+(jy+18)+' '+(jx-22)+','+(jy+26)+' L'+(jx-17)+','+(jy+40),stroke:'#1976d2','stroke-width':4,fill:'none','stroke-linecap':'round'}));
-      nb.appendChild(el('rect',{x:jx+11,y:jy-7,width:10,height:8,rx:2,fill:'#1976d2'}));
-      [{x:204,y:202},{x:200,y:218},{x:205,y:236},{x:199,y:254},{x:204,y:272}].forEach(function(d){
-        nb.appendChild(el('ellipse',{cx:d.x,cy:d.y,rx:2.2,ry:3.6,fill:'#90caf9',opacity:.82}));
-      });
-    }
-    // 10% うぶ毛
-    if(s>=1){
-      for(var d=-158;d<=-22;d+=8){
-        var v=grow(d,6+Math.sin(d*.3)*2.5);
-        var wave=Math.sin(d*.15)*3;
-        var mx=v.bx+v.nx*4+v.ny*wave,my=v.by+v.ny*4+v.nx*wave;
-        nb.appendChild(el('path',{d:'M'+v.bx+','+v.by+' Q'+mx+','+my+' '+v.tx+','+v.ty,stroke:d%16===0?'#81c784':'#a5d6a7','stroke-width':1.4,fill:'none','stroke-linecap':'round'}));
-      }
-    }
-    // 20% 芽
-    if(s>=2){
-      for(var d=-155;d<=-25;d+=12){
-        var len=14+Math.sin(d*.25)*4;
-        var v=grow(d,len);
-        var mx=v.bx+v.nx*len*.55+v.ny*Math.sin(d*.2)*3,my=v.by+v.ny*len*.55+v.nx*Math.sin(d*.2)*3;
-        nb.appendChild(el('path',{d:'M'+v.bx+','+v.by+' Q'+mx+','+my+' '+v.tx+','+v.ty,stroke:d%24===0?'#388e3c':'#43a047','stroke-width':1.8,fill:'none','stroke-linecap':'round'}));
-        var lx=v.tx-v.ny*7,ly=v.ty+v.nx*7,rx=v.tx+v.ny*7,ry=v.ty-v.nx*7;
-        nb.appendChild(el('path',{d:'M'+v.tx+','+v.ty+' Q'+lx+','+(ly-4)+' '+(lx-v.nx*2)+','+(ly+3),fill:'#66bb6a',opacity:.9}));
-        nb.appendChild(el('path',{d:'M'+v.tx+','+v.ty+' Q'+rx+','+(ry-4)+' '+(rx-v.nx*2)+','+(ry+3),fill:'#4caf50',opacity:.9}));
-      }
-    }
-    // 30% 草原
-    if(s>=3){
-      for(var d=-165;d<=-15;d+=5){var len=10+Math.sin(d*.4+1)*4;var v=grow(d,len);var wave=Math.sin(d*.18)*4;nb.appendChild(el('path',{d:'M'+v.bx+','+v.by+' Q'+(v.bx+v.nx*len*.5+v.ny*wave)+','+(v.by+v.ny*len*.5+v.nx*wave)+' '+v.tx+','+v.ty,stroke:'#558b2f','stroke-width':1.5,fill:'none','stroke-linecap':'round'}));}
-      for(var d=-160;d<=-20;d+=9){var len=18+Math.sin(d*.3)*5;var v=grow(d,len);var wave=Math.sin(d*.22+2)*5;nb.appendChild(el('path',{d:'M'+v.bx+','+v.by+' Q'+(v.bx+v.nx*len*.5+v.ny*wave)+','+(v.by+v.ny*len*.5+v.nx*wave)+' '+v.tx+','+v.ty,stroke:d%18===0?'#2e7d32':'#388e3c','stroke-width':2,fill:'none','stroke-linecap':'round'}));}
-      for(var d=-150;d<=-30;d+=18){
-        var len=24+Math.sin(d*.2)*6;var v=grow(d,len);
-        var mx=v.bx+v.nx*len*.5+v.ny*Math.sin(d*.25)*5,my=v.by+v.ny*len*.5+v.nx*Math.sin(d*.25)*5;
-        nb.appendChild(el('path',{d:'M'+v.bx+','+v.by+' Q'+mx+','+my+' '+v.tx+','+v.ty,stroke:'#1b5e20','stroke-width':2.2,fill:'none','stroke-linecap':'round'}));
-        nb.appendChild(el('path',{d:'M'+v.tx+','+v.ty+' Q'+(v.tx-v.ny*9)+','+(v.ty+v.nx*9-3)+' '+(v.tx-v.ny*10)+','+(v.ty+v.nx*9+3),fill:'#66bb6a',opacity:.85}));
-        nb.appendChild(el('path',{d:'M'+v.tx+','+v.ty+' Q'+(v.tx+v.ny*9)+','+(v.ty-v.nx*9-3)+' '+(v.tx+v.ny*10)+','+(v.ty-v.nx*9+3),fill:'#4caf50',opacity:.85}));
-        nb.appendChild(el('ellipse',{cx:v.tx,cy:v.ty-3,rx:2.4,ry:4.8,fill:'#8d6e63',opacity:.65,transform:'rotate('+(d*.2)+','+v.tx+','+v.ty+')'}));
-      }
-    }
-    // 40% 低木
-    if(s>=4){
-      [{d:-90,h:26,r:26},{d:-68,h:20,r:20},{d:-112,h:20,r:20},{d:-48,h:16,r:16},{d:-132,h:16,r:16},{d:-30,h:13,r:13},{d:-150,h:13,r:13}].forEach(function(t){
-        var v=grow(t.d,t.h);
-        nb.appendChild(el('line',{x1:v.bx,y1:v.by,x2:v.tx,y2:v.ty,stroke:'#5d4037','stroke-width':6,'stroke-linecap':'round'}));
-        nb.appendChild(el('line',{x1:v.bx,y1:v.by,x2:v.tx,y2:v.ty,stroke:'#795548','stroke-width':2.8,'stroke-linecap':'round',opacity:.5}));
-        nb.appendChild(el('line',{x1:v.tx,y1:v.ty,x2:v.bx+v.nx*t.h*.7-v.ny*14,y2:v.by+v.ny*t.h*.7+v.nx*14,stroke:'#5d4037','stroke-width':3,'stroke-linecap':'round'}));
-        nb.appendChild(el('line',{x1:v.tx,y1:v.ty,x2:v.bx+v.nx*t.h*.7+v.ny*14,y2:v.by+v.ny*t.h*.7-v.nx*14,stroke:'#5d4037','stroke-width':3,'stroke-linecap':'round'}));
-        var r=t.r,cx=v.tx,cy=v.ty;
-        nb.appendChild(el('circle',{cx:cx,cy:cy,r:r,fill:'#1a4d10'}));
-        nb.appendChild(el('circle',{cx:cx-r*.32,cy:cy-r*.32,r:r*.7,fill:'#2e7d32'}));
-        nb.appendChild(el('circle',{cx:cx+r*.28,cy:cy-r*.25,r:r*.6,fill:'#388e3c'}));
-        nb.appendChild(el('circle',{cx:cx-r*.1,cy:cy-r*.52,r:r*.42,fill:'#43a047'}));
-        nb.appendChild(el('circle',{cx:cx-r*.18,cy:cy-r*.58,r:r*.16,fill:'#a5d6a7',opacity:.6}));
-      });
-    }
-    // 50% 花＋ちょうちょ
-    if(s>=5){
-      [[-79,'#e91e63'],[-57,'#ffd600'],[-100,'#ff5722'],[-40,'#9c27b0'],[-121,'#00bcd4'],[-160,'#ff80ab'],[-20,'#ffee58'],[-170,'#ce93d8'],[-10,'#80deea']].forEach(function(t,i){
-        var len=20+i%3*5;var v=grow(t[0],len);
-        nb.appendChild(el('path',{d:'M'+v.bx+','+v.by+' Q'+(v.bx+v.nx*len*.5+v.ny*3)+','+(v.by+v.ny*len*.5+v.nx*3)+' '+v.tx+','+v.ty,stroke:'#2e7d32','stroke-width':1.6,fill:'none'}));
-        for(var a=0;a<6;a++){var ang=a/6*Math.PI*2;var pe=el('ellipse',{cx:v.tx+Math.cos(ang)*8,cy:v.ty+Math.sin(ang)*8,rx:7,ry:4,fill:t[1],opacity:.9});pe.setAttribute('transform','rotate('+(a*60)+','+v.tx+','+v.ty+')');nb.appendChild(pe);}
-        nb.appendChild(el('circle',{cx:v.tx,cy:v.ty,r:4,fill:'#fff9c4'}));
-      });
-      [{x:134,y:218,c:'#e91e63'},{x:232,y:228,c:'#9c27b0'},{x:184,y:200,c:'#ff9800'}].forEach(function(bt){
-        var g2=el('g',{transform:'translate('+bt.x+','+bt.y+') scale(0.8)'});
-        g2.appendChild(el('path',{d:'M0,0 Q-20,-25 -11,3',fill:bt.c,opacity:.88}));g2.appendChild(el('path',{d:'M0,0 Q20,-25 11,3',fill:bt.c,opacity:.88}));
-        g2.appendChild(el('path',{d:'M0,2 Q-15,17 -7,4',fill:bt.c,opacity:.72}));g2.appendChild(el('path',{d:'M0,2 Q15,17 7,4',fill:bt.c,opacity:.72}));
-        g2.appendChild(el('circle',{cx:-9,cy:-7,r:3.5,fill:'white',opacity:.4}));g2.appendChild(el('circle',{cx:9,cy:-7,r:3.5,fill:'white',opacity:.4}));
-        g2.appendChild(el('ellipse',{cx:0,cy:2,rx:1.8,ry:6,fill:'#4a148c'}));
-        nb.appendChild(g2);
-      });
-    }
-    // 60% 高い木＋雲＋鳥
-    if(s>=6){
-      [{cx:60,cy:80,rx:35,ry:16},{cx:296,cy:68,rx:32,ry:15},{cx:180,cy:58,rx:38,ry:18}].forEach(function(c){
-        var cg=el('g',{});
-        cg.appendChild(el('ellipse',{cx:c.cx,cy:c.cy,rx:c.rx,ry:c.ry,fill:'white'}));
-        cg.appendChild(el('ellipse',{cx:c.cx-c.rx*.42,cy:c.cy+c.ry*.42,rx:c.rx*.66,ry:c.ry*.72,fill:'white'}));
-        cg.appendChild(el('ellipse',{cx:c.cx+c.rx*.42,cy:c.cy+c.ry*.42,rx:c.rx*.6,ry:c.ry*.68,fill:'white'}));
-        cg.appendChild(el('ellipse',{cx:c.cx+2,cy:c.cy+c.ry*.5,rx:c.rx*.86,ry:c.ry*.38,fill:'#cce8f8',opacity:.4}));
-        nb.appendChild(cg);
-      });
-      [{d:-90,h:156,r:42},{d:-55,h:132,r:34},{d:-125,h:132,r:34},{d:-32,h:104,r:26},{d:-148,h:104,r:26}].forEach(function(t){
-        var v=grow(t.d,t.h);
-        nb.appendChild(el('path',{d:'M'+v.bx+','+v.by+' Q'+(v.bx+v.nx*t.h*.5+v.ny*6)+','+(v.by+v.ny*t.h*.5+v.nx*6)+' '+v.tx+','+v.ty,stroke:'#4e342e','stroke-width':10,fill:'none','stroke-linecap':'round'}));
-        nb.appendChild(el('path',{d:'M'+v.bx+','+v.by+' Q'+(v.bx+v.nx*t.h*.5+v.ny*6)+','+(v.by+v.ny*t.h*.5+v.nx*6)+' '+v.tx+','+v.ty,stroke:'#795548','stroke-width':4,fill:'none','stroke-linecap':'round',opacity:.4}));
-        nb.appendChild(el('line',{x1:v.tx,y1:v.ty,x2:v.tx-v.ny*26+v.nx*8,y2:v.ty+v.nx*26+v.ny*8,stroke:'#4e342e','stroke-width':5,'stroke-linecap':'round'}));
-        nb.appendChild(el('line',{x1:v.tx,y1:v.ty,x2:v.tx+v.ny*20+v.nx*6,y2:v.ty-v.nx*20+v.ny*6,stroke:'#4e342e','stroke-width':4,'stroke-linecap':'round'}));
-        var cx=v.tx,cy=v.ty,r=t.r;
-        nb.appendChild(el('circle',{cx:cx,cy:cy,r:r,fill:'#1b4020'}));nb.appendChild(el('circle',{cx:cx-r*.3,cy:cy-r*.28,r:r*.74,fill:'#2e7d32'}));nb.appendChild(el('circle',{cx:cx+r*.25,cy:cy-r*.22,r:r*.64,fill:'#388e3c'}));nb.appendChild(el('circle',{cx:cx-r*.08,cy:cy-r*.52,r:r*.47,fill:'#43a047'}));nb.appendChild(el('circle',{cx:cx+r*.12,cy:cy-r*.58,r:r*.3,fill:'#66bb6a'}));nb.appendChild(el('circle',{cx:cx-r*.15,cy:cy-r*.63,r:r*.14,fill:'#a5d6a7',opacity:.65}));
-        [{dx:-r*.2,dy:-r*.1},{dx:r*.24,dy:-r*.05},{dx:0,dy:r*.14}].forEach(function(b){nb.appendChild(el('circle',{cx:cx+b.dx,cy:cy+b.dy,r:3.2,fill:'#e53935'}));});
-      });
-      [{x:82,y:128,sc:.8},{x:278,y:118,sc:.72},{x:136,y:98,sc:.68},{x:224,y:106,sc:.7}].forEach(function(b){
-        var g2=el('g',{transform:'translate('+b.x+','+b.y+') scale('+b.sc+')'});
-        g2.appendChild(el('ellipse',{cx:4,cy:0,rx:12,ry:5,fill:'white',transform:'rotate(-18,4,0)'}));
-        g2.appendChild(el('path',{d:'M10,-3 Q16,-10 18,-5',stroke:'white','stroke-width':4,fill:'none','stroke-linecap':'round'}));
-        g2.appendChild(el('circle',{cx:18,cy:-6,r:4.5,fill:'white'}));
-        g2.appendChild(el('path',{d:'M22,-6 L30,-5',stroke:'#ffb300','stroke-width':2,'stroke-linecap':'round',fill:'none'}));
-        g2.appendChild(el('circle',{cx:19,cy:-8,r:1.2,fill:'#37474f'}));
-        g2.appendChild(el('path',{d:'M0,-2 Q-16,-20 -24,-10 Q-16,-7 0,-2',fill:'white',stroke:'#e0e0e0','stroke-width':.7}));
-        g2.appendChild(el('path',{d:'M0,-2 Q10,-16 20,-8 Q10,-5 0,-2',fill:'#f5f5f5',stroke:'#e0e0e0','stroke-width':.7}));
-        nb.appendChild(g2);
-      });
-    }
-    // 70% 家
-    if(s>=7){
-      [{d:-22,rc:'#d32f2f'},{d:-158,rc:'#1565c0'}].forEach(function(t){
-        var v=grow(t.d,10);var w=44,h=30,hx=v.tx-w/2,hy=v.ty-h;
-        nb.appendChild(el('rect',{x:hx+w,y:hy+3,width:9,height:h,rx:2,fill:'#37474f',opacity:.1}));
-        nb.appendChild(el('rect',{x:hx,y:hy,width:w,height:h,rx:2,fill:'#fafafa',stroke:'#e0e0e0','stroke-width':.6}));
-        nb.appendChild(el('polygon',{points:(hx+w)+','+hy+' '+(hx+w+8)+','+(hy+5)+' '+(hx+w+8)+','+(hy+h+5)+' '+(hx+w)+','+(hy+h),fill:'#e0e0e0'}));
-        nb.appendChild(el('polygon',{points:hx+','+hy+' '+(hx+w/2)+','+(hy-20)+' '+(hx+w)+','+hy,fill:t.rc}));
-        nb.appendChild(el('polygon',{points:(hx+w)+','+hy+' '+(hx+w/2)+','+(hy-20)+' '+(hx+w/2+7)+','+(hy-17)+' '+(hx+w+8)+','+(hy+5),fill:t.rc,opacity:.7}));
-        nb.appendChild(el('rect',{x:hx+w*.62,y:hy-26,width:6,height:11,rx:1,fill:'#78909c'}));
-        [{dy:-4,r:5,op:.35},{dy:-12,r:6,op:.2},{dy:-21,r:8,op:.1}].forEach(function(sm){nb.appendChild(el('circle',{cx:hx+w*.62+3,cy:hy-26+sm.dy,r:sm.r,fill:'#cfd8dc',opacity:sm.op}));});
-        nb.appendChild(el('rect',{x:hx+w*.37,y:hy+h-15,width:9,height:15,rx:2,fill:'#8d6e63'}));
-        nb.appendChild(el('rect',{x:hx+5,y:hy+6,width:12,height:10,rx:1,fill:'#fff9c4',stroke:'#bdbdbd','stroke-width':.7}));
-        nb.appendChild(el('line',{x1:hx+11,y1:hy+6,x2:hx+11,y2:hy+16,stroke:'#bdbdbd','stroke-width':.6}));
-        nb.appendChild(el('line',{x1:hx+5,y1:hy+11,x2:hx+17,y2:hy+11,stroke:'#bdbdbd','stroke-width':.6}));
-        // 人
-        var px=hx+w*.76,py=hy+h;
-        nb.appendChild(el('circle',{cx:px,cy:py-17,r:5.5,fill:'#fce8c0',stroke:'#c8884a','stroke-width':.7}));
-        nb.appendChild(el('path',{d:'M'+(px-5.5)+','+(py-20)+' Q'+px+','+(py-24)+' '+(px+5.5)+','+(py-20),fill:'#3e2723'}));
-        nb.appendChild(el('circle',{cx:px-2,cy:py-18,r:1.1,fill:'#212121'}));nb.appendChild(el('circle',{cx:px+2,cy:py-18,r:1.1,fill:'#212121'}));
-        nb.appendChild(el('circle',{cx:px-1.5,cy:py-18.5,r:.5,fill:'white'}));nb.appendChild(el('circle',{cx:px+2.5,cy:py-18.5,r:.5,fill:'white'}));
-        nb.appendChild(el('path',{d:'M'+(px-2.5)+','+(py-14.5)+' Q'+px+','+(py-12.5)+' '+(px+2.5)+','+(py-14.5),stroke:'#8d6e63','stroke-width':1,fill:'none','stroke-linecap':'round'}));
-        nb.appendChild(el('line',{x1:px,y1:py-11,x2:px,y2:py-2,stroke:'#1565c0','stroke-width':3.2,'stroke-linecap':'round'}));
-        nb.appendChild(el('line',{x1:px-5.5,y1:py-8.5,x2:px+5.5,y2:py-7,stroke:'#1565c0','stroke-width':2.5,'stroke-linecap':'round'}));
-        nb.appendChild(el('line',{x1:px,y1:py-2,x2:px-3.5,y2:py+6,stroke:'#455a64','stroke-width':2.5,'stroke-linecap':'round'}));
-        nb.appendChild(el('line',{x1:px,y1:py-2,x2:px+3.5,y2:py+6,stroke:'#455a64','stroke-width':2.5,'stroke-linecap':'round'}));
-      });
-    }
-    // 80% 滝（両側）
-    if(s>=8){
-      function wf(deg,fl){
-        var v=grow(deg,14);var wbx=v.tx+(fl?11:-11),wby=v.ty-7;
-        nb.appendChild(el('ellipse',{cx:wbx,cy:wby,rx:16,ry:8,fill:'#546e7a'}));nb.appendChild(el('ellipse',{cx:wbx+(fl?-3:3),cy:wby-3,rx:10,ry:5.5,fill:'#78909c'}));
-        nb.appendChild(el('rect',{x:wbx-8,y:wby,width:16,height:50,rx:3,fill:'#546e7a'}));nb.appendChild(el('rect',{x:wbx+(fl?2:-8),y:wby,width:6,height:50,rx:3,fill:'#607d8b'}));
-        for(var wi=0;wi<5;wi++){nb.appendChild(el('line',{x1:wbx-7+wi*2.8,y1:wby+2,x2:wbx-7.5+wi*2.8,y2:wby+50,stroke:'#80d8ff','stroke-width':wi===2?2.5:1.6,'stroke-linecap':'round',opacity:.48+wi*.06}));}
-        nb.appendChild(el('line',{x1:wbx-4,y1:wby+4,x2:wbx-5,y2:wby+46,stroke:'white','stroke-width':1.2,opacity:.3,'stroke-linecap':'round'}));
-        for(var di=0;di<10;di++){nb.appendChild(el('circle',{cx:wbx-8+di*1.6,cy:wby+50+Math.sin(di*.8)*2.5,r:1.8,fill:'#80d8ff',opacity:.62}));}
-        nb.appendChild(el('ellipse',{cx:wbx,cy:wby+53,rx:19,ry:6,fill:'#29b6f6',opacity:.65}));nb.appendChild(el('ellipse',{cx:wbx+(fl?-2:2),cy:wby+50,rx:11,ry:3.5,fill:'#81d4fa',opacity:.5}));
-      }
-      wf(-18,true);wf(-162,false);
-    }
-    // 90% 虹＋太陽
-    if(s>=9){
-      nb.appendChild(el('circle',{cx:316,cy:80,r:20,fill:'#FFD700',opacity:.92}));nb.appendChild(el('circle',{cx:314,cy:78,r:11,fill:'#FFF59D',opacity:.65}));
-      for(var ra=0;ra<12;ra++){var sang=ra/12*Math.PI*2;nb.appendChild(el('line',{x1:316+Math.cos(sang)*24,y1:80+Math.sin(sang)*24,x2:316+Math.cos(sang)*32,y2:80+Math.sin(sang)*32,stroke:'#FFD700','stroke-width':1.8,'stroke-linecap':'round',opacity:.7}));}
-      var rbCX=180,rbCY=450;
-      [[180,'#FF4040',.48],[168,'#FF8800',.45],[156,'#FFE000',.45],[144,'#40CC40',.42],[132,'#4488FF',.40],[120,'#8844BB',.38]].forEach(function(rb){
-        nb.appendChild(el('path',{d:'M '+(rbCX-rb[0])+','+rbCY+' A '+rb[0]+','+rb[0]+' 0 0,1 '+(rbCX+rb[0])+','+rbCY,stroke:rb[1],'stroke-width':4.5,fill:'none',opacity:rb[2],'stroke-linecap':'round'}));
-      });
-    }
-    // 100% オーロラ
-    if(s>=10){
-      nb.appendChild(el('rect',{x:0,y:0,width:360,height:250,fill:'#f3e5f5',opacity:.5}));
-      [{c:'#69f0ae',op:.35,pts:[[0,148],[58,112],[124,132],[192,108],[260,128],[360,116]]},
-       {c:'#b39ddb',op:.28,pts:[[0,168],[68,132],[144,150],[220,126],[296,145],[360,134]]},
-       {c:'#80deea',op:.3,pts:[[0,184],[80,150],[160,168],[240,142],[320,160],[360,152]]},
-       {c:'#f48fb1',op:.2,pts:[[0,160],[72,124],[148,143],[224,118],[300,136],[360,126]]},
-      ].forEach(function(a){
-        var pts=a.pts,d='M'+pts[0][0]+','+pts[0][1];
-        for(var pi=1;pi<pts.length;pi++){var p0=pts[pi-1],p1=pts[pi];d+=' Q'+p0[0]+','+p0[1]+' '+((p0[0]+p1[0])/2)+','+((p0[1]+p1[1])/2);}
-        d+=' L'+pts[pts.length-1][0]+','+pts[pts.length-1][1];
-        nb.appendChild(el('path',{d:d,stroke:a.c,'stroke-width':26,fill:'none',opacity:a.op,'stroke-linecap':'round'}));
-        nb.appendChild(el('path',{d:d,stroke:a.c,'stroke-width':7,fill:'none',opacity:a.op*1.7,'stroke-linecap':'round'}));
-        nb.appendChild(el('path',{d:d,stroke:'white','stroke-width':1.8,fill:'none',opacity:a.op*.8,'stroke-linecap':'round'}));
-      });
-      for(var ci=0;ci<14;ci++){var cx2=12+ci*24;nb.appendChild(el('line',{x1:cx2,y1:75,x2:cx2+(ci%2?6:-6),y2:182,stroke:['#69f0ae','#b39ddb','#80deea','#f48fb1'][ci%4],'stroke-width':1.8,opacity:.16}));}
-      [{x:28,y:30},{x:78,y:18},{x:136,y:12},{x:196,y:22},{x:254,y:14},{x:310,y:28}].forEach(function(st){
-        nb.appendChild(el('circle',{cx:st.x,cy:st.y,r:2.8,fill:'white',opacity:.95}));
-        nb.appendChild(el('line',{x1:st.x-5.5,y1:st.y,x2:st.x+5.5,y2:st.y,stroke:'white','stroke-width':1,opacity:.5}));
-        nb.appendChild(el('line',{x1:st.x,y1:st.y-5.5,x2:st.x,y2:st.y+5.5,stroke:'white','stroke-width':1,opacity:.5}));
-      });
-      [{x:40,y:42,ex:76,ey:22},{x:212,y:36,ex:246,ey:18}].forEach(function(st){
-        nb.appendChild(el('line',{x1:st.x,y1:st.y,x2:st.ex,y2:st.ey,stroke:'white','stroke-width':2.2,opacity:.9}));
-        nb.appendChild(el('circle',{cx:st.x,cy:st.y,r:3.2,fill:'white',opacity:.95}));
-      });
-    }
-  }
-  drawNature();
-
-  // 眉毛・目・鼻・口・ほっぺ（表情）
-  var browPaths=[
-    ['M126,296 Q142,291 158,294','M202,294 Q218,291 234,296'], // 0-1 悲しい
-    ['M126,289 Q142,282 158,287','M202,287 Q218,282 234,289'], // 2 気づき
-    ['M126,290 Q142,284 158,288','M202,288 Q218,284 234,290'], // 3
-    ['M126,288 Q142,282 158,287','M202,287 Q218,282 234,288'], // 4-5
-    ['M126,287 Q142,281 158,286','M202,286 Q218,281 234,287'], // 6-7
-    ['M126,287 Q142,281 158,286','M202,286 Q218,281 234,287'], // 8
-    ['M126,286 Q142,280 158,285','M202,285 Q218,280 234,286'], // 9-10
-  ];
-  var bi=s<=1?0:s<=2?1:s<=3?2:s<=5?3:s<=7?4:s<=8?5:6;
-  svg.appendChild(el('path',{d:browPaths[bi][0],stroke:'#1e0e04','stroke-width':2.4,fill:'none','stroke-linecap':'round'}));
-  svg.appendChild(el('path',{d:browPaths[bi][1],stroke:'#1e0e04','stroke-width':2.4,fill:'none','stroke-linecap':'round'}));
-
-  // 白目
-  var eyeShapes=[
-    ['M124,306 Q142,300 160,306 Q142,315 124,306 Z','M200,306 Q218,300 236,306 Q218,315 200,306 Z','M124,306 Q142,301 160,306','M200,306 Q218,301 236,306',140,308,218,308],
-    ['M124,304 Q142,297 160,304 Q142,313 124,304 Z','M200,304 Q218,297 236,304 Q218,313 200,304 Z','M124,304 Q142,299 160,304','M200,304 Q218,299 236,304',140,302,218,302],
-  ];
-  var ei=s<=1?0:1;
-  // 白目
-  svg.appendChild(el('path',{d:'M124,'+( s<=1?308:306)+' Q142,'+(s<=1?301:299)+' 160,'+(s<=1?308:306)+' Q142,'+(s<=1?317:315)+' 124,'+(s<=1?308:306)+' Z',fill:'white'}));
-  svg.appendChild(el('path',{d:'M200,'+(s<=1?308:306)+' Q218,'+(s<=1?301:299)+' 236,'+(s<=1?308:306)+' Q218,'+(s<=1?317:315)+' 200,'+(s<=1?308:306)+' Z',fill:'white'}));
-  // まぶた
-  svg.appendChild(el('path',{d:'M124,'+(s<=1?308:306)+' Q142,'+(s<=1?303:301)+' 160,'+(s<=1?308:306),stroke:'#110805','stroke-width':2,fill:'none'}));
-  svg.appendChild(el('path',{d:'M200,'+(s<=1?308:306)+' Q218,'+(s<=1?303:301)+' 236,'+(s<=1?308:306),stroke:'#110805','stroke-width':2,fill:'none'}));
-  // 瞳
-  var pcy=s<=1?310:s<=2?303:s<=3?307:306;
-  var pry=s>=9?3.5:5.5;
-  svg.appendChild(el('ellipse',{cx:142,cy:pcy,rx:7.2,ry:pry,fill:'#1a0c04'}));
-  svg.appendChild(el('ellipse',{cx:218,cy:pcy,rx:7.2,ry:pry,fill:'#1a0c04'}));
-  svg.appendChild(el('circle',{cx:145,cy:pcy-2,r:2,fill:'white'}));
-  svg.appendChild(el('circle',{cx:221,cy:pcy-2,r:2,fill:'white'}));
-
-  // 涙（0-1%: ぼろぼろ泣く、90-100%: うれし泣き）
-  if(s<=1){
-    svg.appendChild(el('ellipse',{cx:128,cy:320,rx:3.2,ry:4.8,fill:'#87ceeb',opacity:.9,transform:'rotate(-10,128,320)'}));
-    svg.appendChild(el('ellipse',{cx:128,cy:332,rx:2.4,ry:3.6,fill:'#64b5f6',opacity:.8,transform:'rotate(-8,128,332)'}));
-    svg.appendChild(el('ellipse',{cx:232,cy:320,rx:3.2,ry:4.8,fill:'#87ceeb',opacity:.9,transform:'rotate(10,232,320)'}));
-    svg.appendChild(el('ellipse',{cx:232,cy:332,rx:2.4,ry:3.6,fill:'#64b5f6',opacity:.8,transform:'rotate(8,232,332)'}));
-  }
-  if(s>=8){
-    svg.appendChild(el('ellipse',{cx:128,cy:322,rx:3.2,ry:4.8,fill:'#87ceeb',opacity:.88,transform:'rotate(-10,128,322)'}));
-    svg.appendChild(el('ellipse',{cx:232,cy:322,rx:3.2,ry:4.8,fill:'#87ceeb',opacity:.88,transform:'rotate(10,232,322)'}));
-  }
-  // うるうる（70-80%）
-  if(s>=6&&s<=7){
-    svg.appendChild(el('ellipse',{cx:132,cy:312,rx:4.8,ry:3.2,fill:'#b3e5fc',opacity:.72}));
-    svg.appendChild(el('ellipse',{cx:228,cy:312,rx:4.8,ry:3.2,fill:'#b3e5fc',opacity:.72}));
-  }
-
-  // 鼻
-  svg.appendChild(el('ellipse',{cx:167,cy:332,rx:8,ry:6.4,fill:'#c07030'}));
-  svg.appendChild(el('ellipse',{cx:185,cy:332,rx:8,ry:6.4,fill:'#c07030'}));
-  svg.appendChild(el('ellipse',{cx:167,cy:333,rx:4.4,ry:3.6,fill:'#8b4820',opacity:.5}));
-  svg.appendChild(el('ellipse',{cx:185,cy:333,rx:4.4,ry:3.6,fill:'#8b4820',opacity:.5}));
-
-  // 口
-  var mouthD=[
-    'M158,352 Q180,346 202,352', // 0-1 へ字
-    'M160,350 Q180,354 200,350', // 2 平らめ
-    'M156,348 Q180,358 204,348', // 3 微笑み
-    'M152,346 Q180,362 208,346', // 4-5 口開け笑い
-    'M152,346 Q180,362 208,346', // 6-7 うるうる笑い
-    'M152,346 Q180,362 208,346', // 8 うれし泣き
-    'M150,344 Q180,364 210,344', // 9-10 天に昇る
-  ];
-  var mi=s<=1?0:s<=2?1:s<=3?2:s<=5?3:s<=7?4:s<=8?5:6;
-  if(s>=4){
-    // 口の中（塗りつぶし）
-    svg.appendChild(el('path',{d:mouthD[mi],fill:'#5a1e08',stroke:'none'}));
-    // 歯
-    svg.appendChild(el('rect',{x:'158',y:'347',width:'44',height:'7',rx:'3.2',fill:'white'}));
-  } else {
-    svg.appendChild(el('path',{d:mouthD[mi],stroke:'#8b4820','stroke-width':2.4,fill:'none','stroke-linecap':'round'}));
-  }
-  // ほっぺ
-  var chkOp=[.1,.1,.18,.28,.38,.42,.42,.5,.56,.56,.56];
-  svg.appendChild(el('ellipse',{cx:108,cy:322,rx:19,ry:13.6,fill:'#f0a060',opacity:chkOp[s]||.1}));
-  svg.appendChild(el('ellipse',{cx:252,cy:322,rx:19,ry:13.6,fill:'#f0a060',opacity:chkOp[s]||.1}));
-  // 頭輪郭
-  svg.appendChild(el('ellipse',{cx:HX,cy:HY,rx:HRX,ry:HRY,fill:'none',stroke:'#c89040','stroke-width':1.5}));
-
-  container.appendChild(svg);
+  if(typeof bindGradeCheckButton==='function') bindGradeCheckButton(el);
 }
 
 window._vocabShowLevelSelect=true;
@@ -2163,13 +1929,14 @@ document.getElementById('login-btn').addEventListener('click', function(){
   var sid=st.sid, name=st.name;
   err.style.display='none';
   db.collection('users').doc(sid).get().then(function(snap){
-    if(!snap.exists){ db.collection('users').doc(sid).set({name:name,grade:loginGrade,createdAt:firebase.firestore.FieldValue.serverTimestamp()}); }
-    else { db.collection('users').doc(sid).set({grade:loginGrade},{merge:true}).catch(function(){}); }
     var data=snap.data()||{};
+    var g=(data.grade&&VOCAB[data.grade])?data.grade:loginGrade;   // 前に決めた級で始める
+    if(!snap.exists){ db.collection('users').doc(sid).set({name:name,grade:g,createdAt:firebase.firestore.FieldValue.serverTimestamp()}); }
     localStorage.setItem('eiken_user',JSON.stringify({uid:sid,name:name,ts:Date.now()}));
-    onLoginComplete({uid:sid,name:name}, loginGrade);  // ← ログイン画面で選んだ級を確実に反映
+    onLoginComplete({uid:sid,name:name}, g);
     restoreProgressFromCloud(data);
     econInit(data);
+    if(!data.gradeCheck) openGradeChooser({first:true});   // はじめての人は級えらび・実力チェックへ
   }).catch(function(e){ err.style.display='block'; err.textContent='エラーが発生しました'; console.error(e); });
 });
 document.getElementById('login-sid').addEventListener('keydown',function(e){
@@ -2179,6 +1946,7 @@ document.getElementById('guest-btn').addEventListener('click',function(){
   // ゲスト：Firestoreには一切書き込まない。データはsessionStorage（タブを閉じると消える）
   onLoginComplete({uid:'guest',name:'ゲスト',isGuest:true}, loginGrade);
   econInit(null);
+  openGradeChooser({first:true});
 });
 
 function saveVocabProgressToCloud(){
@@ -2643,7 +2411,7 @@ function townSrc(key,e){
   return '';
 }
 // 背景（CSS で使う画像）は先に形式を調べておく
-['bg_dirty','bg_slum'].forEach(function(key){
+['bg_day','bg_city','bg_dirty','bg_slum'].forEach(function(key){
   if(!TOWN_AUTO_IMAGES||TOWN_IMAGES[key]) return;
   var e=0;(function next(){ if(e>=TOWN_EXTS.length){ _townMissing[key]=true; return; }
     var im=new Image(), my=e; im.onload=function(){ _townExt[key]=my; }; im.onerror=function(){ e++; next(); }; im.src=TOWN_IMG_DIR+key+'.'+TOWN_EXTS[my]; })();
@@ -2663,24 +2431,25 @@ function townImgFail(img){
     if(src){ img.dataset.i=j; img.dataset.e=_townExt[keys[j]]||0; if(j>0&&img.dataset.ruinfb) img.classList.add('ruin-f'); img.src=src; return; }
   }
   var sp=document.createElement('span');
-  sp.className=img.className; sp.style.fontSize=img.style.width; sp.style.lineHeight='1';
+  sp.className=img.className; sp.style.fontSize=(img.dataset.fs?img.dataset.fs+'px':img.style.width); sp.style.lineHeight='1';
   sp.textContent=img.dataset.emoji||'';
   if(img.parentNode) img.parentNode.replaceChild(sp,img);
 }
-function townPic(keys,emoji,size,cls,ruinFallback){
+function townPic(keys,emoji,size,cls,ruinFallback,imgSize){
+  var isz=imgSize||size;
   for(var i=0;i<keys.length;i++){
     var src=townSrc(keys[i]);
     if(src){
-      return '<img src="'+src+'" alt="" class="'+(cls||'')+(ruinFallback&&i>0?' ruin-f':'')+'" data-keys="'+keys.join('|')+'" data-i="'+i+'" data-emoji="'+emoji+'"'
-        +(ruinFallback?' data-ruinfb="1"':'')+' data-e="'+(_townExt[keys[i]]||0)+'" onload="townImgOk(this)" onerror="townImgFail(this)" style="width:'+size+'px;height:'+size+'px;object-fit:contain">';
+      return '<img src="'+src+'" alt="" class="'+(cls||'')+(ruinFallback&&i>0?' ruin-f':'')+'" data-keys="'+keys.join('|')+'" data-i="'+i+'" data-emoji="'+emoji+'" data-fs="'+size+'"'
+        +(ruinFallback?' data-ruinfb="1"':'')+' data-e="'+(_townExt[keys[i]]||0)+'" onload="townImgOk(this)" onerror="townImgFail(this)" style="width:'+isz+'px;height:'+isz+'px;object-fit:contain">';
     }
   }
   return '<span class="'+(cls||'')+(ruinFallback?' ruin-f':'')+'" style="font-size:'+size+'px;line-height:1">'+emoji+'</span>';
 }
-function townImgOrIcon(b,size){
+function townImgOrIcon(b,size,imgSize){
   // 荒れ果て以上：「建物ID_ruin.png」→ 無ければふつうの絵をくすませて表示
-  if(townDecay()>=2&&bLevel(b.id)>0) return townPic([b.id+'_ruin',b.id],b.icon,size,'',true);
-  return townPic([b.id],b.icon,size,'',false);
+  if(townDecay()>=2&&bLevel(b.id)>0) return townPic([b.id+'_ruin',b.id],b.icon,size,'',true,imgSize);
+  return townPic([b.id],b.icon,size,'',false,imgSize);
 }
 
 // ---- サボると街が荒れる ----
@@ -2711,7 +2480,12 @@ function decayScatter(lv){
   for(var i=0;i<n;i++){
     var it=DECAY_ITEMS[i%DECAY_ITEMS.length];
     var x=(i*37+13)%92, y=(i*53+7)%90, sz=18+((i*7)%3)*6;
-    h+='<span class="decay-obj" style="left:'+x+'%;top:'+y+'%;animation-delay:'+(i*0.3)+'s">'+townPic([it[0]],it[1],sz,'',false)+'</span>';
+    h+='<span class="decay-obj" style="left:'+x+'%;top:'+y+'%;animation-delay:'+(i*0.3)+'s">'+townPic([it[0]],it[1],sz,'',false,Math.round(sz*1.9))+'</span>';
+  }
+  // 荒れ果て以上：どんよりスモッグが漂う（画像があるときだけ）
+  if(lv>=2&&townSrc('decay_smog')){
+    var sm=lv>=3?3:2;
+    for(var k=0;k<sm;k++) h+='<img class="decay-smog" src="'+townSrc('decay_smog')+'" alt="" onerror="this.remove()" style="top:'+(8+k*33)+'%;animation-delay:'+(k*2)+'s">';
   }
   return h;
 }
@@ -2732,7 +2506,8 @@ function renderTown(el){
   var built=BUILDINGS.filter(function(b){return bLevel(b.id)>0;});
   var dl=townDecay();
   var h='<div class="town-head decay'+dl+'">';
-  h+='<div class="town-sky2"'+(dl&&townSrc(dl>=3?'bg_slum':'bg_dirty')?' style="background-image:url('+townSrc(dl>=3?'bg_slum':'bg_dirty')+'),linear-gradient(160deg,#868E96,#5C5F66)"':'')+'>';
+  var bgKey=dl>=3?'bg_slum':dl?'bg_dirty':si>=4?'bg_city':'bg_day', bgSrc=townSrc(bgKey);
+  h+='<div class="town-sky2'+(bgSrc?' has-img':'')+'"'+(bgSrc?' style="background-image:linear-gradient(rgba(20,30,60,.30),rgba(20,30,60,.45)),url('+bgSrc+'),linear-gradient(160deg,#868E96,#5C5F66)"':'')+'>';
   if(dl) h+='<div class="decay-banner">'+DECAY_INFO[dl].icon+' 街が「'+DECAY_INFO[dl].name+'」状態です</div>';
   h+='<div style="display:flex;justify-content:space-between;align-items:flex-start">';
   h+='<div><div style="font-size:11px;opacity:.85">マイ街</div><div style="font-size:19px;font-weight:900">'+st.icon+' '+st.name+'</div>';
@@ -2740,7 +2515,7 @@ function renderTown(el){
   h+='<div class="town-rank"><div style="font-size:10px">総合</div><div style="font-size:26px;font-weight:900;line-height:1">'+townRank(stats)+'</div></div>';
   h+='</div>';
   h+='<div class="town-skyline">'+(built.length?built.slice().sort(function(a,b){return bLevel(b.id)-bLevel(a.id);}).slice(0,9)
-      .map(function(b,i){return '<span style="animation-delay:'+(i*0.05)+'s;font-size:'+(22+bLevel(b.id)*3)+'px">'+b.icon+'</span>';}).join('')
+      .map(function(b,i){var fs=22+bLevel(b.id)*3;return '<span style="animation-delay:'+(i*0.05)+'s;font-size:'+fs+'px">'+townImgOrIcon(b,fs,fs+18)+'</span>';}).join('')
       :'<span style="font-size:22px">🌱</span><span style="font-size:13px;opacity:.9">まだ何もない原っぱ…最初の建物を建てよう！</span>')+'</div>';
   h+='</div>';
   if(nx){
@@ -2773,9 +2548,9 @@ function renderTown(el){
     if(locked){
       h+='<span style="font-size:22px">🔒</span><span class="tm-name">'+b.name+'</span><span class="tm-sub">'+TOWN_STAGES[b.stage].name+'で解放</span>';
     } else if(!lv){
-      h+='<span style="opacity:.35">'+townImgOrIcon(b,28)+'</span><span class="tm-name">'+b.name+'</span><span class="tm-sub">'+pripoIcon(11)+b.cost+'</span>';
+      h+='<span style="opacity:.35">'+townImgOrIcon(b,28,64)+'</span><span class="tm-name">'+b.name+'</span><span class="tm-sub">'+pripoIcon(11)+b.cost+'</span>';
     } else {
-      h+=townImgOrIcon(b,30)+'<span class="tm-name">'+b.name+'</span><span class="tm-lv">'+'★'.repeat(lv)+'<span style="opacity:.25">'+'★'.repeat(TOWN_MAX_LV-lv)+'</span></span>';
+      h+=townImgOrIcon(b,30,68)+'<span class="tm-name">'+b.name+'</span><span class="tm-lv">'+'★'.repeat(lv)+'<span style="opacity:.25">'+'★'.repeat(TOWN_MAX_LV-lv)+'</span></span>';
     }
     h+='</button>';
   });
@@ -3450,6 +3225,7 @@ function voiceRender(phase){
       restoreProgressFromCloud(data);
       if(!lastGrade && data.grade && data.grade!==grade) applyGrade(data.grade);
       econInit(data);
+      if(snap.exists&&!data.gradeCheck) openGradeChooser({first:true});
     }).catch(function(){ econInit(null); });
   }
   // URLパラメータ ?sid=XXXXXXXX で自動ログイン
@@ -3639,6 +3415,148 @@ function uiStart(){
 }
 uiStart();
 
+
+// ===== 級えらび・実力チェック =====
+// はじめてログインした生徒：「受ける級が決まっている → その級を選ぶ」か「まだ → 実力チェックでおすすめの級を案内」
+var GC_ORDER=['5','4','3','p2','2','p1'];
+var GC_NAMES={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'};
+var GC_PER=5, GC_PASS=4;   // 1つの級で5問・4問以上正解で「その級の単語はOK」
+var gc=null;
+function gcEl(){
+  var o=document.getElementById('gc-overlay');
+  if(!o){ o=document.createElement('div'); o.id='gc-overlay'; o.className='overlay gc-overlay'; o.innerHTML='<div class="gc-card" id="gc-card"></div>'; document.body.appendChild(o); }
+  return o;
+}
+function openGradeChooser(opt){
+  if(!currentUser) return;
+  opt=opt||{};
+  gc={first:!!opt.first, step:'ask'};
+  gcEl().style.display='flex';
+  gcRender();
+}
+function closeGradeChooser(){ var o=document.getElementById('gc-overlay'); if(o) o.style.display='none'; gc=null; }
+function gcRender(){
+  var c=document.getElementById('gc-card'), h='';
+  if(gc.step==='ask'){
+    h+='<div class="gc-title">'+(gc.first?'はじめに、受ける級を決めよう！':'受ける級を変える')+'</div>';
+    h+='<div class="gc-sub">次に受ける英検の級は決まっていますか？</div>';
+    h+='<button class="gc-big gc-yes" data-go="pick"><span class="gc-ic">✅</span><span><b>決まっている</b><small>その級の単語からはじめる</small></span></button>';
+    h+='<button class="gc-big gc-no" data-go="intro"><span class="gc-ic">🔍</span><span><b>まだ決まっていない</b><small>実力チェック（約3分）でおすすめの級を案内</small></span></button>';
+    if(!gc.first) h+='<button class="gc-link" data-go="close">とじる</button>';
+  } else if(gc.step==='pick'){
+    h+='<div class="gc-title">受ける級をえらんでね</div>';
+    h+='<div class="gc-grades">';
+    GC_ORDER.forEach(function(g){ h+='<button class="gc-g'+(g===(gc.sel||grade)?' sel':'')+'" data-g="'+g+'">'+GC_NAMES[g]+'</button>'; });
+    h+='</div>';
+    h+='<button class="gc-main" data-go="decide">'+GC_NAMES[gc.sel||grade]+'ではじめる</button>';
+    h+='<button class="gc-link" data-go="ask">もどる</button>';
+  } else if(gc.step==='intro'){
+    h+='<div class="gc-title">🔍 実力チェック</div>';
+    h+='<div class="gc-sub">英単語の意味を4つからえらんでね。<br>正解するとむずかしい級へ、まちがえるとやさしい級へ進みます。<br><b>知らない単語は「わからない」</b>を押そう（当てずっぽうより正確に分かります）。</div>';
+    h+='<button class="gc-main" data-go="start">スタート！</button>';
+    h+='<button class="gc-link" data-go="ask">もどる</button>';
+  } else if(gc.step==='q'){
+    var q=gc.q, n=gc.count+1;
+    h+='<div class="gc-qhead"><span>実力チェック</span><span>'+n+'問目</span></div>';
+    h+='<div class="gc-dots">'+gc.trail.map(function(ok){return '<i class="'+(ok?'o':'x')+'"></i>';}).join('')+'</div>';
+    h+='<div class="gc-word">'+q.word+' <button class="gc-speak" data-go="speak">🔊</button></div>';
+    h+='<div class="gc-choices">'+q.choices.map(function(ch,i){return '<button class="gc-ch" data-i="'+i+'">'+ch+'</button>';}).join('')+'</div>';
+    h+='<button class="gc-ch gc-dunno" data-i="-1">わからない</button>';
+  } else if(gc.step==='result'){
+    var r=gc.rec;
+    h+='<div class="gc-title">あなたにおすすめの級は…</div>';
+    h+='<div class="gc-rec">'+GC_NAMES[r]+'</div>';
+    h+='<div class="gc-sub">'+gcComment(r)+'</div>';
+    h+='<div class="gc-table">';
+    GC_ORDER.forEach(function(g){ var x=gc.res[g]; if(!x) return;
+      h+='<div><span>'+GC_NAMES[g]+'の単語</span><b class="'+(x.ok>=GC_PASS?'ok':'ng')+'">'+x.ok+' / '+x.n+(x.ok>=GC_PASS?' ◎':'')+'</b></div>'; });
+    h+='</div>';
+    h+='<button class="gc-main" data-go="accept">'+GC_NAMES[r]+'ではじめる</button>';
+    h+='<button class="gc-link" data-go="pick">ほかの級をえらぶ</button>';
+  }
+  c.innerHTML=h;
+  c.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ gcGo(this.dataset.go); }; });
+  c.querySelectorAll('.gc-g').forEach(function(b){ b.onclick=function(){ gc.sel=this.dataset.g; gcRender(); }; });
+  c.querySelectorAll('.gc-ch').forEach(function(b){ b.onclick=function(){ gcAnswer(+this.dataset.i,this); }; });
+  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+}
+function gcComment(r){
+  var i=GC_ORDER.indexOf(r), below=GC_ORDER[i-1];
+  if(i===GC_ORDER.length-1&&gc.res[r]&&gc.res[r].ok>=GC_PASS) return 'すごい！準1級の単語まで分かっています。準1級に挑戦しよう！';
+  if(below&&gc.res[below]&&gc.res[below].ok>=GC_PASS) return GC_NAMES[below]+'の単語はバッチリ。'+GC_NAMES[r]+'の単語を覚えれば合格が見えてきます！';
+  return 'まずは'+GC_NAMES[r]+'の単語から、しっかり固めていこう！';
+}
+function gcGo(go){
+  if(go==='close') return closeGradeChooser();
+  if(go==='speak'){ if(typeof speakWord==='function') speakWord(gc.q.word); return; }
+  if(go==='decide') return gcSetGrade(gc.sel||grade,'chosen',null);
+  if(go==='accept') return gcSetGrade(gc.rec,'check',gc.res);
+  if(go==='start'){ gc.res={}; gc.trail=[]; gc.count=0; gc.used={}; gcStartGrade(1); return; }   // 4級からスタート
+  gc.step=go; gcRender();
+}
+function gcStartGrade(gi){
+  gc.gi=gi; gc.res[GC_ORDER[gi]]={ok:0,n:0}; gcNextQ();
+}
+function gcPickItem(g){
+  var list=VOCAB[g], it, tries=0;
+  do{ it=list[Math.floor(Math.random()*list.length)]; tries++; }
+  while(tries<200&&(gc.used[g+'|'+it[0]]||!/^(名|動|形|副)$/.test(it[2]||'')||/[0-9０-９]/.test(it[1])||it[0].length<2));
+  gc.used[g+'|'+it[0]]=1;
+  return it;
+}
+function gcNextQ(){
+  var g=GC_ORDER[gc.gi], it=gcPickItem(g);
+  var ch=[it[1]].concat(getRandMeanings(g,it[1],3,it[2])).sort(function(){return Math.random()-0.5;});
+  gc.q={word:it[0],answer:it[1],choices:ch};
+  gc.step='q'; gcRender();
+  setTimeout(function(){ if(gc&&gc.step==='q'&&typeof speakWord==='function') speakWord(it[0]); },250);
+}
+function gcAnswer(i,btn){
+  if(gc.lock) return; gc.lock=true;
+  var ok=i>=0&&gc.q.choices[i]===gc.q.answer, g=GC_ORDER[gc.gi], r=gc.res[g];
+  r.n++; if(ok) r.ok++; gc.count++; gc.trail.push(ok);
+  document.querySelectorAll('#gc-card .gc-ch').forEach(function(b){
+    var j=+b.dataset.i; if(j>=0&&gc.q.choices[j]===gc.q.answer) b.classList.add('correct'); else if(b===btn) b.classList.add('wrong');
+  });
+  if(typeof playCorrect==='function'&&ok) playCorrect(); else if(typeof playWrong==='function'&&!ok&&i>=0) playWrong();
+  setTimeout(function(){
+    gc.lock=false;
+    // 合否がはっきりしたら次の級へ（4問正解 or 2問まちがい）
+    var decided=r.ok>=GC_PASS||(r.n-r.ok)>GC_PER-GC_PASS||r.n>=GC_PER;
+    if(!decided) return gcNextQ();
+    var pass=r.ok>=GC_PASS, gi=gc.gi;
+    if(pass){
+      if(gi===GC_ORDER.length-1) return gcFinish(gi);
+      var up=gc.res[GC_ORDER[gi+1]];
+      if(up&&up.ok<GC_PASS) return gcFinish(gi+1);
+      return gcStartGrade(gi+1);
+    } else {
+      if(gi===0) return gcFinish(0);
+      var dn=gc.res[GC_ORDER[gi-1]];
+      if(dn&&dn.ok>=GC_PASS) return gcFinish(gi);
+      return gcStartGrade(gi-1);
+    }
+  }, ok?600:1100);
+}
+function gcFinish(gi){ gc.rec=GC_ORDER[gi]; gc.step='result'; gcRender(); if(typeof playCorrect==='function') playCorrect(); }
+function gcSetGrade(g,method,res){
+  closeGradeChooser();
+  applyGrade(g); updateScore();
+  try{ store().setItem('eiken_gradeCheck','1'); }catch(e){}
+  if(canSync()){
+    var detail={method:method,grade:g,at:firebase.firestore.FieldValue.serverTimestamp()};
+    if(res) detail.result=JSON.stringify(res);
+    db.collection('users').doc(currentUser.uid).set({grade:g,gradeCheck:detail},{merge:true}).catch(function(e){console.warn(e);});
+    if(method==='check') saveLog('placement',g,0,0,null);
+  }
+  if(typeof showToast==='function') showToast('📘 '+GC_NAMES[g]+'でスタート！');
+}
+function gradeCheckButtonHTML(){
+  return '<button class="gc-open" id="gc-open">🎯 受ける級を変える／実力チェック</button>';
+}
+function bindGradeCheckButton(el){
+  var b=el.querySelector('#gc-open'); if(b) b.onclick=function(){ openGradeChooser({}); };
+}
 </script>
 </body>
 </html>
