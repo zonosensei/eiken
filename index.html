@@ -342,6 +342,61 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
 .gc-table>div{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
 .gc-table b.ok{color:#2B8A3E}.gc-table b.ng{color:#C92A2A}
 .gc-open{width:100%;margin-top:6px;padding:14px;border:2px dashed #9775FA;border-radius:14px;background:#F8F4FF;color:#5B2DB3;font-size:14px;font-weight:800;cursor:pointer}
+
+.nisa{background:linear-gradient(135deg,#E6FCF5,#C3FAE8);border-radius:14px;padding:12px;margin:8px 0;color:#0B5345}
+.nisa-head{font-weight:900;font-size:14px}
+.nisa-bal{font-size:28px;font-weight:900;margin:4px 0 0}.nisa-bal small{font-size:12px;margin-left:4px}
+.nisa-sub{font-size:12px;margin-bottom:6px}
+.nisa-hist{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.nisa-hist span{font-size:11px;font-weight:800;padding:2px 6px;border-radius:8px;background:#fff}
+.nisa-hist .up{color:#2B8A3E}.nisa-hist .dn{color:#C92A2A}
+.nisa-row{display:flex;gap:6px;margin-bottom:6px}
+.nisa-btn{flex:1;padding:10px 2px;border:none;border-radius:10px;background:#12B886;color:#fff;font-weight:800;font-size:12px;cursor:pointer}
+.nisa-btn.out{background:#fff;color:#0B7285;border:2px solid #63E6BE}.nisa-btn:disabled{opacity:.4}
+.nisa-note{font-size:11px;line-height:1.6;opacity:.85}
+
+.ms-one{display:flex;align-items:center;gap:10px;margin:6px 0 4px}
+.ms-ic{font-size:30px;flex:none}
+.ms-body{flex:1;min-width:0}
+.ms-text{font-size:15px;font-weight:800;color:#333}
+.ms-bar{height:8px;border-radius:8px;background:#E9ECEF;overflow:hidden;margin-top:5px}.ms-bar>div{height:100%;background:linear-gradient(90deg,#FFD43B,#F08C00);border-radius:8px}
+.ms-cnt{font-size:11px;color:#888;text-align:right;margin-top:2px}
+.ms-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#E8590C;font-weight:700}
+.ms-swap{border:1px solid #ddd;background:#fff;border-radius:16px;font-size:11px;padding:4px 10px;color:#888;cursor:pointer}
+.lv-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.lv-row{display:block;width:100%;text-align:left;border:2px solid #E3EAF3;background:#fff;border-radius:14px;padding:10px 12px 8px;cursor:pointer;font:inherit;color:#222}
+.lv-row.rec{border-color:#185FA5;box-shadow:0 0 0 3px rgba(24,95,165,.15)}
+.lv-row.clear{background:#F2FBEF;border-color:#B2F2BB}
+.lv-top{display:flex;align-items:baseline;gap:8px}
+.lv-top b{font-size:17px;color:#185FA5}.lv-row.clear .lv-top b{color:#2B8A3E}
+.lv-tag{font-size:10px;font-weight:800;color:#fff;background:#185FA5;border-radius:8px;padding:2px 6px}
+.lv-row.clear .lv-tag{background:#2B8A3E}
+.lv-cnt{margin-left:auto;font-size:12px;color:#888}
+.lv-pct{font-size:18px;font-weight:900;color:#185FA5;min-width:48px;text-align:right}.lv-row.clear .lv-pct{color:#2B8A3E}
+.lv-bar{position:relative;height:14px;border-radius:10px;background:#EDF2F7;margin:8px 0 4px;overflow:visible}
+.lv-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#74C0FC,#185FA5);transition:width .6s}
+.lv-row.clear .lv-fill{background:linear-gradient(90deg,#8CE99A,#2B8A3E)}
+.lv-mk{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:900;background:#fff;border:2px solid #FFD43B;border-radius:10px;padding:0 4px;line-height:16px;white-space:nowrap;color:#A86400}
+.lv-mk.got{border-color:#2B8A3E;color:#2B8A3E;background:#EBFBEE}
+.lv-hint{font-size:11px;color:#E8590C;font-weight:700}
+.lv-row.clear .lv-hint{color:#2B8A3E}
+.ms-banner{background:linear-gradient(135deg,#FFF3BF,#FFE066);border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:900;color:#7A5200;animation:lbpop .5s cubic-bezier(.2,1.4,.4,1)}
+
+.vo-stage{border-radius:20px;transition:background .25s,box-shadow .25s}
+.vo-stage.vo-speak{background:#F8F9FA}
+.vo-stage.vo-listen{background:radial-gradient(circle at 50% 30%,#FFF4E6,#FFE8CC);box-shadow:0 0 0 4px #FF922B,0 0 24px rgba(255,146,43,.55);animation:recglow 1.2s ease-in-out infinite}
+.vo-stage.vo-listen.heard{background:radial-gradient(circle at 50% 30%,#EBFBEE,#D3F9D8);box-shadow:0 0 0 5px #40C057,0 0 30px rgba(64,192,87,.6);animation:none}
+.vo-stage.vo-listen.judging{box-shadow:0 0 0 4px #ADB5BD;animation:none}
+@keyframes recglow{0%,100%{box-shadow:0 0 0 4px #FF922B,0 0 14px rgba(255,146,43,.4)}50%{box-shadow:0 0 0 7px #FF6B00,0 0 32px rgba(255,107,0,.7)}}
+.vo-rec{display:inline-flex;align-items:center;gap:6px;background:#E03131;color:#fff;font-size:12px;font-weight:900;border-radius:20px;padding:4px 12px;margin-bottom:8px;letter-spacing:1px}
+.vo-listen.heard .vo-rec{background:#2B8A3E}
+.vo-dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:recdot .8s steps(2) infinite}
+@keyframes recdot{50%{opacity:0}}
+.vo-state{font-size:16px;font-weight:900;color:#D9480F;margin-top:10px}
+.vo-listen.heard .vo-state{color:#2B8A3E}
+.vo-meter{height:8px;border-radius:8px;background:rgba(0,0,0,.08);overflow:hidden;margin:10px 16px 4px}
+.vo-timer{height:100%;background:linear-gradient(90deg,#FF922B,#E03131);border-radius:8px;animation-name:votimer;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes votimer{from{width:100%}to{width:0}}
+.vo-live{min-height:22px;font-size:17px;font-weight:800;color:#2B8A3E;margin-top:6px}
 </style>
 </head>
 <body>
@@ -576,26 +631,29 @@ function renderVocabLevelSelect(el){
   var levels=LEVEL_MAP[grade];
   var gnames={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'};
   var html=(typeof vocabMethodTabs==='function'?vocabMethodTabs():'')+'<div style="font-size:14px;font-weight:600;color:#111;margin-bottom:4px">'+gnames[grade]+'　レベルを選んでください</div>';
-  html+='<div style="font-size:12px;color:#888;margin-bottom:12px">各レベル約200語</div>';
+  html+='<div style="font-size:12px;color:#888;margin-bottom:12px">各レベル約200語　50%と100%でプリポのボーナス！</div>';
   html+=(typeof renderSetSizePicker==='function')?renderSetSizePicker():'';
-  html+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">';
+  var ms=(typeof econ!=='undefined'&&econ&&econ.town&&econ.town.ms)||{}, recDone=false;
+  html+='<div class="lv-list">';
   levels.forEach(function(range,i){
-    var lv=i+1;
-    var count=range[1]-range[0];
+    var lv=i+1, count=range[1]-range[0];
     var done=shuffledIdx[grade+'-'+lv]?Math.min(shuffledIdx[grade+'-'+lv].pos,count):0;
-    var pct=Math.round(done/count*100);
-    html+='<button class="tg-btn" data-lv="'+lv+'" style="position:relative;overflow:hidden;">';
-    html+='<div style="position:absolute;bottom:0;left:0;height:3px;width:'+pct+'%;background:#185FA5;border-radius:0 0 0 0"></div>';
-    html+='<div style="font-weight:700;font-size:15px">Lv.'+lv+'</div>';
-    html+='<div style="font-size:11px;color:#aaa;margin-top:2px">'+count+'語</div>';
-    if(done>0) html+='<div style="font-size:10px;color:#185FA5;margin-top:1px">'+pct+'%</div>';
-    html+='</button>';
+    var pct=Math.round(done/count*100), clear=done>=count, rec=!clear&&!recDone;
+    if(rec) recDone=true;
+    var got50=ms[grade+'-'+lv+'-50'], got100=ms[grade+'-'+lv+'-100'];
+    var hint;
+    if(clear) hint='🏆 コンプリート！'+(got100?' ボーナスGET済み':'');
+    else if(pct<50) hint='🎁 あと'+(Math.ceil(count/2)-done)+'語で 50%ボーナス +'+LV_REWARDS[0].coins;
+    else hint=(got50?'✅ 50%ボーナスGET！ ':'')+'🏆 あと'+(count-done)+'語で コンプリート +'+LV_REWARDS[1].coins;
+    html+='<button class="lv-row'+(clear?' clear':'')+(rec?' rec':'')+'" data-lv="'+lv+'">';
+    html+='<div class="lv-top"><b>Lv.'+lv+'</b>'+(clear?'<span class="lv-tag">クリア</span>':rec?'<span class="lv-tag">おすすめ</span>':'')+'<span class="lv-cnt">'+done+' / '+count+'語</span><span class="lv-pct">'+pct+'%</span></div>';
+    html+='<div class="lv-bar"><div class="lv-fill" style="width:'+Math.max(pct,done?3:0)+'%"></div>';
+    html+='<span class="lv-mk'+(got50||pct>=50?' got':'')+'" style="left:50%">'+(got50||pct>=50?'✓':'🎁')+' +'+LV_REWARDS[0].coins+'</span>';
+    html+='<span class="lv-mk'+(got100||clear?' got':'')+'" style="left:calc(100% - 22px)">'+(got100||clear?'✓':'🏆')+' +'+LV_REWARDS[1].coins+'</span></div>';
+    html+='<div class="lv-hint">'+hint+'</div></button>';
   });
   html+='</div>';
-  html+='<button class="tg-btn" id="lv-all" style="width:100%;margin-top:4px">';
-  html+='<div style="font-weight:600">全レベルまとめて</div>';
-  html+='<div style="font-size:11px;color:#aaa;margin-top:2px">'+VOCAB[grade].length+'語</div>';
-  html+='</button>';
+  html+='<button class="lv-row" id="lv-all"><div class="lv-top"><b style="color:#555">全レベルまとめて</b><span class="lv-cnt">'+VOCAB[grade].length+'語</span></div><div class="lv-hint" style="color:#888">ランダムに出題（レベルのボーナスは対象外）</div></button>';
   el.innerHTML=html;
   if(typeof bindSetSizePicker==='function') bindSetSizePicker(el);
   if(typeof bindVocabMethodTabs==='function') bindVocabMethodTabs(el);
@@ -630,6 +688,23 @@ function vocabProgress(g){
   var all=shuffledIdx[g]?Math.min(shuffledIdx[g].pos,total):0;
   var done=Math.min(total,Math.max(sum,all));
   return {done:done,total:total,pct:total?Math.round(done/total*100):0,levels:lv};
+}
+// レベルの進み具合ごほうび：50%で+30、100%で+80（1回だけ）
+var LV_REWARDS=[{p:50,coins:30},{p:100,coins:80}];
+function grantLevelMilestones(g){
+  if(!econ||!currentUser||typeof townX!=='function') return [];
+  var t=townX(), items=[], gn={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'};
+  vocabProgress(g).levels.forEach(function(l){
+    LV_REWARDS.forEach(function(r){
+      var k=g+'-'+l.lv+'-'+r.p;
+      if(l.done/l.count*100>=r.p&&!t.ms[k]){ t.ms[k]=1; items.push({label:'🎁 '+gn[g]+' Lv.'+l.lv+' '+(r.p===100?'コンプリート！':r.p+'%達成！'),coins:r.coins}); }
+    });
+  });
+  if(items.length){
+    var sum=items.reduce(function(a,x){return a+x.coins;},0);
+    econ.coins+=sum; econ.total+=sum; econSave(true); updateUserBar(true);
+  }
+  return items;
 }
 function updateHeroProgress(){
   var el=document.getElementById('hero-prog'); if(!el) return;
@@ -674,7 +749,7 @@ function buildVocabSet(){
     var choices = [item[1]].concat(wrongs).sort(function(){return Math.random()-0.5;});
     questions.push({word:item[0], meaning:item[1], item:item, choices:choices});
   }
-  vocabSet = {questions:questions, current:0, correct:0, wrongList:[]};
+  vocabSet = {questions:questions, current:0, correct:0, wrongList:[], level:currentLevel, grade:grade};
 }
 
 function saveVocabProgress(){
@@ -696,7 +771,8 @@ function renderVocab(el){
   if(typeof currentLevel==='undefined'||currentLevel===null){currentLevel=1;}
   if(window._vocabShowLevelSelect){window._vocabShowLevelSelect=false;renderVocabLevelSelect(el);return;}
   // セット開始
-  if(vocabSet.current === 0 && vocabSet.questions.length === 0){
+  // セットが終わったまま（結果画面のあと別の画面から戻った時など）は新しいセットにする
+  if(vocabSet.questions.length===0 || vocabSet.current>=vocabSet.questions.length || vocabSet.level!==currentLevel || vocabSet.grade!==grade){
     buildVocabSet();
   }
   renderVocabQuestion(el);
@@ -766,8 +842,9 @@ function checkVocab(btn, correct, item, el){
   score.total++;
   var chosen = btn.dataset.choice;
   var ok = (chosen === correct);
-  if(ok){ score.correct++; vocabSet.correct++; removeMistake(item[0], grade); addCoins(1); }
-  else { vocabSet.wrongList.push({word:item[0], meaning:correct}); addMistake(item[0], correct, grade); }
+  if(ok){ score.correct++; vocabSet.correct++; removeMistake(item[0], grade); addCoins(1); window._vcombo=(window._vcombo||0)+1; }
+  else { vocabSet.wrongList.push({word:item[0], meaning:correct}); addMistake(item[0], correct, grade); window._vcombo=0; }
+  if(ok&&typeof missionEvent==='function'){ missionEvent('vok'); missionEvent('vcombo',window._vcombo); }
   updateScore();
   document.querySelectorAll('.choice-btn').forEach(function(b){
     b.classList.add('disabled');
@@ -802,9 +879,13 @@ function renderVocabResult(el){
 
   // 進捗保存
   saveVocabProgress();
-  completeTask('単語・熟語を1セットやりきった');
+  missionEvent('vset');
+  if(correct>=Math.ceil(SET_SIZE*0.9)) missionEvent('vhigh');
+  var lvGot=currentLevel?grantLevelMilestones(grade):[];
 
-  var html = '<div style="text-align:center;padding:8px 0 16px">';
+  var html = lvGot.map(function(x){ return '<div class="ms-banner">'+x.label+'<br><span style="font-size:22px">'+pripoIcon(22)+' +'+x.coins+'プリポ！</span></div>'; }).join('');
+  if(currentLevel){ var lp=vocabProgress(grade).levels[currentLevel-1]; if(lp) html+='<div style="font-size:12px;color:#185FA5;font-weight:700;text-align:center;margin-bottom:-4px">'+lname+'の進み具合 '+Math.round(lp.done/lp.count*100)+'%</div>'; }
+  html += '<div style="text-align:center;padding:8px 0 16px">';
   html += '<div style="font-size:13px;color:#888;margin-bottom:4px">'+gnames[grade]+' '+lname+' '+SET_SIZE+'問セット完了！</div>';
   html += '<div style="font-size:56px;font-weight:700;color:'+color+'">'+correct+'<span style="font-size:20px;font-weight:400;color:#888"> / '+SET_SIZE+'</span></div>';
   html += '<div style="font-size:18px;font-weight:600;color:'+color+';margin-bottom:12px">正答率 '+pct+'%</div>';
@@ -1163,7 +1244,7 @@ function finishTest(){
     }
   }
   renderTestResult();
-  completeTask('100問テストを受けた');
+  missionEvent('test');
 }
 
 function renderTestResult(){
@@ -1759,6 +1840,7 @@ function renderRanking(el){
           var weekCorrect=weekLogs.reduce(function(s,l){return s+(l.correct||0);},0);
           var weekTotal=weekLogs.reduce(function(s,l){return s+(l.total||0);},0);
           var weekRate=weekTotal>=10?Math.round(weekCorrect/weekTotal*100):null;
+          if(!weekLogs.length) return;   // 1週間やっていない人はランキングに出さない
           rankData.push({uid:uid,name:userData.name||'名無し',grade:userData.grade||'3',
             bestScore:bestScore,weekCount:weekLogs.length,weekRate:weekRate,
             isSelf:currentUser&&currentUser.uid===uid, title:userData.townTitle||''});
@@ -1802,7 +1884,7 @@ function renderRanking(el){
       {key:'rate',  label:'📈 正解率'},
     ];
 
-    var html='<div style="font-size:14px;font-weight:600;margin-bottom:12px">🏆 ランキング</div>';
+    var html='<div style="font-size:14px;font-weight:600;margin-bottom:4px">🏆 ランキング</div><div style="font-size:11px;color:#999;margin-bottom:10px">この1週間に勉強した人だけが表示されます（1週間お休みすると消えるよ）</div>';
     html+='<div class="tab-row" id="rank-tab-row">';
     tabs.forEach(function(t){
       html+='<button class="tab-btn'+(activeTab===t.key?' active':'')+'" data-tab="'+t.key+'" style="font-size:12px;padding:8px 10px">'+t.label+'</button>';
@@ -1996,6 +2078,9 @@ function doLogout(){
 
 // ---- お知らせ（新しいものを上に追加する） ----
 var NEWS=[
+  {date:'2026-12-16', title:'🎁 レベルごほうび＆新しいミッション', body:'単語・熟語の各レベルを50%進めると+30、コンプリートで+80プリポ！今日のミッションは毎日内容が変わります（1日1回チェンジOK）。続けるほど達成ごほうびがアップ。'},
+  {date:'2026-12-16', title:'🏦 銀行と「つみたてNISA」が登場', body:'マイ街に銀行・牛角・la ohana・蕎麦屋・ガソリンスタンド・エニタイムフィットネスが仲間入り。銀行を建てるとプリポを運用できます。'},
+  {date:'2026-12-16', title:'🎤 音声モードが聞き取りやすく', body:'聞き取り中は画面がオレンジに光り、声が届くと緑に変わります。話した言葉がその場で表示されるので、ちゃんと聞こえているか分かります。'},
   {date:'2026-12-13', title:'⚠️ サボると街が荒れる！？', body:'今日のミッションを2日やらないと街がよごれ、4日で建物がボロボロに、7日でスラム街に…！でも大丈夫、ミッションを1回やれば一気に元どおりになります。毎日コツコツやろう🔥'},
   {date:'2026-12-12', title:'🏙️ マイ街が「多摩境」になった！', body:'多摩境駅・プリンス進学院・コストコ・スシローなど、おなじみの建物を建ててアップグレードできるようになりました。建物によって街の「学力（偏差値）」「幸福度」「豊かさ」「健康」「安全」「自然」「便利さ」が変わります。どんな街にするかはあなた次第！'},
   {date:'2026-12-12', title:'🎤 音声モードを改良', body:'正解すると「Great!」などのほめ言葉、まちがえると「ブブー」と正しい英語が流れます。同じ意味の別の単語で答えても正解になるようにしました。日本語の声が出ない時は「声のテスト」ボタンで確認してください。'},
@@ -2083,14 +2168,18 @@ var GRADE_NAMES={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1'
 var econ=null, econSyncTimer=null;
 function pad2(n){return (n<10?'0':'')+n;}
 function dayStr(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
-function emptyEcon(owner){return {coins:0,total:0,lastTask:'',streak:0,town:{levels:{},eikenRewards:[]},ts:0,owner:owner};}
+function emptyEcon(owner){return {coins:0,total:0,lastTask:'',streak:0,town:normTown({}),ts:0,owner:owner};}
+function townX(){ if(!econ.town.ms) econ.town.ms={}; if(!econ.town.nisa) econ.town.nisa={bal:0,prin:0,last:'',hist:[]}; return econ.town; }
 function normTown(t){
   if(typeof t==='string'){ try{t=JSON.parse(t);}catch(e){t={};} }
   t=t||{};
   var levels=(t.levels&&typeof t.levels==='object')?t.levels:{};
   // 旧バージョン（建物リスト形式）からの引き継ぎ：学校 → プリンス進学院
   if(Array.isArray(t.buildings)) t.buildings.forEach(function(id){ var nid=id==='school'?'prince':id; if(!levels[nid]) levels[nid]=1; });
-  return {levels:levels, eikenRewards:Array.isArray(t.eikenRewards)?t.eikenRewards:[]};
+  var n=(t.nisa&&typeof t.nisa==='object')?t.nisa:{};
+  return {levels:levels, eikenRewards:Array.isArray(t.eikenRewards)?t.eikenRewards:[],
+    ms:(t.ms&&typeof t.ms==='object')?t.ms:{},                                   // レベル達成ボーナスの受け取り記録
+    nisa:{bal:+n.bal||0, prin:+n.prin||0, last:n.last||'', hist:Array.isArray(n.hist)?n.hist.slice(-7):[]}};
 }
 function econLoadLocal(){
   var st=store();
@@ -2165,13 +2254,64 @@ function econInit(cloud){
   if(items.length) showBonus(items,sum,false);
 }
 
-// ---- 今日のミッション（どれか1つで達成） ----
-// 達成：+10、連続3日：+30、7日ごと：+70、30日ごと：+300
+// ---- 今日のミッション（毎日1つ。日によって内容が変わる） ----
+// 達成：+10（連続日数に応じて毎日+1ずつ、最大+20）、連続3日：+30、7日ごと：+70、30日ごと：+300
 var REVIEW_GOAL=5;
+var MISSION_POOL=[
+  {id:'set1',   icon:'📖', text:'単語・熟語を1セットやりきる',       ev:'vset',   goal:1},
+  {id:'set2',   icon:'📚', text:'単語・熟語を2セットやりきる',       ev:'vset',   goal:2},
+  {id:'ok30',   icon:'✏️', text:'4択で30問正解する',                 ev:'vok',    goal:30},
+  {id:'high',   icon:'💯', text:'1セットを9割以上の正解でクリアする', ev:'vhigh',  goal:1},
+  {id:'combo',  icon:'🔥', text:'4択で10問連続正解する',             ev:'vcombo', goal:10, max:true},
+  {id:'voice20',icon:'🎤', text:'音声モードで20問答える',            ev:'voans',  goal:20, voice:true},
+  {id:'voice10',icon:'🗣️', text:'音声モードで10問正解する',          ev:'vook',   goal:10, voice:true},
+  {id:'rev5',   icon:'📕', text:'まちがいノートで5問復習する',       ev:'review', goal:5,  review:true},
+  {id:'rev10',  icon:'📕', text:'まちがいノートで10問復習する',      ev:'review', goal:10, review:true},
+  {id:'test',   icon:'⏱️', text:'100問テストを受ける',               ev:'test',   goal:1}
+];
 function yesterdayStr(){ var n=new Date(); return dayStr(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)); }
 function shownStreak(){
   if(!econ) return 0;
   return (econ.lastTask===dayStr(new Date())||econ.lastTask===yesterdayStr())?econ.streak:0;
+}
+function nextStreak(){ return (econ&&econ.lastTask===yesterdayStr())?econ.streak+1:1; }
+function missionReward(st){ return 10+Math.min(Math.max(st-1,0),10); }   // 続けるほど 1日+1ずつアップ（最大+20）
+function mistakeCount(){ try{ return JSON.parse(store().getItem('eiken_mistakes')||'[]').length; }catch(e){ return 0; } }
+function missionState(){
+  var today=dayStr(new Date()), st=null;
+  try{ st=JSON.parse(store().getItem('eiken_mission')||'null'); }catch(e){}
+  if(!st||st.day!==today||st.uid!==(currentUser&&currentUser.uid)){
+    st={day:today,uid:currentUser&&currentUser.uid,id:null,swapped:false,c:{}};
+  }
+  if(!st.id||!MISSION_POOL.some(function(m){return m.id===st.id;})) st.id=pickMission(st,'');
+  return st;
+}
+function missionSave(st){ store().setItem('eiken_mission',JSON.stringify(st)); }
+function pickMission(st,salt){
+  var cand=MISSION_POOL.filter(function(m){
+    if(m.voice&&!(window.SpeechRecognition||window.webkitSpeechRecognition)) return false;   // 音声が使えない端末
+    if(m.review&&mistakeCount()<m.goal) return false;                                         // 復習する単語が足りない
+    return m.id!==st.id;
+  });
+  var key=(st.uid||'')+st.day+salt, hsh=0;
+  for(var i=0;i<key.length;i++) hsh=(hsh*31+key.charCodeAt(i))>>>0;
+  return cand[hsh%cand.length].id;
+}
+function curMission(st){ st=st||missionState(); return MISSION_POOL.filter(function(m){return m.id===st.id;})[0]; }
+function missionEvent(ev,val,quiet){
+  if(!econ||!currentUser) return;
+  var st=missionState();
+  if(MISSION_POOL.some(function(m){return m.ev===ev&&m.max;})) st.c[ev]=Math.max(st.c[ev]||0,val||0);
+  else st.c[ev]=(st.c[ev]||0)+(val||1);
+  missionSave(st);
+  var m=curMission(st);
+  if(m&&m.ev===ev&&(st.c[ev]||0)>=m.goal&&econ.lastTask!==dayStr(new Date())){
+    completeTask(m.text,quiet||['vok','vcombo','voans','vook'].indexOf(ev)>=0);
+  } else renderMission();
+}
+function swapMission(){
+  var st=missionState(); if(st.swapped||econ.lastTask===dayStr(new Date())) return;
+  st.id=pickMission(st,'#swap'); st.swapped=true; missionSave(st); renderMission();
 }
 function completeTask(what,quiet){
   if(!econ||!currentUser) return;
@@ -2181,25 +2321,29 @@ function completeTask(what,quiet){
   econ.streak=(econ.lastTask===yesterdayStr())?econ.streak+1:1;
   econ.lastTask=today;
   var items=[{label:'🎯 今日のミッション達成',coins:10}];
+  if(econ.streak>=2) items.push({label:'📈 '+econ.streak+'日続けたボーナス',coins:missionReward(econ.streak)-10});
   if(econ.streak===3) items.push({label:'🔥 3日連続ボーナス',coins:30});
   if(econ.streak%7===0) items.push({label:'🔥 7日連続ボーナス',coins:70});
   if(econ.streak%30===0) items.push({label:'👑 30日連続ボーナス',coins:300});
   var sum=items.reduce(function(s,i){return s+i.coins;},0);
   var before=stageIndex(econ.total);
   econ.coins+=sum; econ.total+=sum;
+  var ng=nisaGrow();
   econSave(true);
   updateUserBar(true);
   renderMission();
-  var after=stageIndex(econ.total);
+  var after=stageIndex(econ.total), delay=0;
+  function later(t){ delay+=3600; setTimeout(function(){ showToast(t,3200); },delay); }
   if(quiet){
     showToast('🎯 ミッション達成！ '+pripoIcon(18)+' +'+sum+'プリポ（🔥'+econ.streak+'日連続）',3500);
-    if(revived) setTimeout(function(){ showToast('✨ 荒れていた街が元どおりになった！',3200); },3600);
-    if(after>before) setTimeout(function(){ showToast(TOWN_STAGES[after].icon+' 街が「'+TOWN_STAGES[after].name+'」に発展した！',3200); },3700);
-    return;
+    if(revived) later('✨ 荒れていた街が元どおりになった！');
+    if(after>before) later(TOWN_STAGES[after].icon+' 街が「'+TOWN_STAGES[after].name+'」に発展した！');
+  } else {
+    window._revived=revived;
+    showBonus(items,sum,true,what);
+    if(after>before) window._pendingStageUp=after;
   }
-  window._revived=revived;
-  showBonus(items,sum,true,what);
-  if(after>before) window._pendingStageUp=after;
+  if(ng) later('🏦 つみたてNISA '+(ng.r>=0?'📈 +':'📉 ')+ng.r.toFixed(1)+'%（'+(ng.diff>=0?'+':'')+ng.diff+'プリポ）');
 }
 function reviewCount(){
   var v=(store().getItem('eiken_review_day')||'').split(':');
@@ -2208,22 +2352,26 @@ function reviewCount(){
 function reviewProgress(){
   var n=reviewCount()+1;
   store().setItem('eiken_review_day',dayStr(new Date())+':'+n);
-  if(n>=REVIEW_GOAL) completeTask('まちがいノートで'+REVIEW_GOAL+'問復習した');
-  else renderMission();
+  if(n%5===0) saveLog('review',grade,0,0,null);   // ランキングの「最近やった人」に入るように
+  missionEvent('review');
 }
 function renderMission(){
   var box=document.getElementById('mission-box');
   if(!box) return;
   if(!currentUser||!econ){ box.innerHTML=''; return; }
   var done=econ.lastTask===dayStr(new Date()), st=shownStreak();
+  var ms=missionState(), m=curMission(ms), cnt=Math.min(ms.c[m.ev]||0,m.goal), rw=missionReward(done?econ.streak:nextStreak());
   var h='<div class="mission'+(done?' done':'')+'"><div class="ms-head"><span>🎯 今日のミッション</span>'
-    +'<span class="ms-reward">'+(done?'✅ 達成！':'達成で '+pripoIcon(16)+' +10')+'</span></div>';
+    +'<span class="ms-reward">'+(done?'✅ 達成！':'達成で '+pripoIcon(16)+' +'+rw)+'</span></div>';
   if(done){
-    h+='<div class="ms-done">🔥 '+st+'日連続達成中！また明日もやろう</div>';
+    h+='<div class="ms-done">🔥 '+st+'日連続達成中！明日は '+pripoIcon(14)+' +'+missionReward(econ.streak+1)+' にアップ</div>';
   } else {
-    h+='<div class="ms-list"><span>📖 単語・熟語を1セットやりきる</span><span>🎤 音声モードで20問答える</span><span>⏱️ 100問テストを受ける</span>'
-      +'<span>📕 まちがいノートで'+REVIEW_GOAL+'問復習する（'+Math.min(reviewCount(),REVIEW_GOAL)+'/'+REVIEW_GOAL+'）</span></div>';
-    h+='<div class="ms-note">どれか1つでOK！'+(st>0?'　🔥 今日もやれば'+(st+1)+'日連続':'')+'</div>';
+    h+='<div class="ms-one"><span class="ms-ic">'+m.icon+'</span><div class="ms-body"><div class="ms-text">'+m.text+'</div>';
+    h+='<div class="ms-bar"><div style="width:'+Math.round(cnt/m.goal*100)+'%"></div></div>';
+    h+='<div class="ms-cnt">'+cnt+' / '+m.goal+'</div></div></div>';
+    h+='<div class="ms-foot"><span>'+(st>0?'🔥 今日やれば'+(st+1)+'日連続！':'🔥 毎日続けるとごほうびがアップ')+'</span>';
+    if(!ms.swapped) h+='<button class="ms-swap" onclick="swapMission()">🔄 チェンジ</button>';
+    h+='</div>';
     var dl=townDecay();
     if(dl) h+='<div class="ms-decay">'+DECAY_INFO[dl].icon+' マイ街が「'+DECAY_INFO[dl].name+'」状態…！ミッションをやれば元どおりになるよ</div>';
   }
@@ -2366,9 +2514,16 @@ var BUILDINGS=[
   {id:'pachinko', name:'パチンコ',       icon:'🎰', cat:'遊ぶ',     cost:150, stage:3, eff:{hp:6,ri:-4,sa:-2,ac:-1}},
   {id:'costco',   name:'コストコ',       icon:'🛒', cat:'買い物',   cost:300, stage:4, eff:{ri:6,cv:3,hp:2,na:-2}},
   {id:'intl',     name:'国際センター',   icon:'🌐', cat:'学び',     cost:500, stage:4, eff:{ac:4,cv:2,hp:1},
-     perk:'ランキングとヘッダーに称号「🌍 国際人」が付く'}
+     perk:'ランキングとヘッダーに称号「🌍 国際人」が付く'},
+  {id:'soba',     name:'蕎麦屋',         icon:'🥢', cat:'食べる',   cost:60,  stage:1, eff:{hp:3,he:1}},
+  {id:'gas',      name:'ガソリンスタンド', icon:'⛽', cat:'交通',   cost:70,  stage:1, eff:{cv:4,ri:1,na:-1}},
+  {id:'laohana',  name:'la ohana',       icon:'🌺', cat:'食べる',   cost:80,  stage:1, eff:{hp:4,na:1,ri:-1}},
+  {id:'gyukaku',  name:'牛角',           icon:'🥩', cat:'食べる',   cost:110, stage:2, eff:{hp:5,he:-1,ri:-1}},
+  {id:'anytime',  name:'エニタイムフィットネス', icon:'🏋️', cat:'健康', cost:140, stage:2, eff:{he:6,hp:2,ri:-1}},
+  {id:'bank',     name:'銀行',           icon:'🏦', cat:'お金',     cost:200, stage:2, eff:{ri:5,sa:1},
+     perk:'「つみたてNISA」でプリポを運用できる（ミッション達成日に増えたり減ったり）'}
 ];
-var CAT_COLORS={'交通':'#E7F5FF','自然':'#EBFBEE','買い物':'#FFF4E6','学び':'#EDF2FF','食べる':'#FFF0F6','安心':'#F3F0FF','産業':'#F1F3F5','遊ぶ':'#FFF9DB'};
+var CAT_COLORS={'交通':'#E7F5FF','自然':'#EBFBEE','買い物':'#FFF4E6','学び':'#EDF2FF','食べる':'#FFF0F6','安心':'#F3F0FF','産業':'#F1F3F5','遊ぶ':'#FFF9DB','健康':'#FFF5F5','お金':'#E6FCF5'};
 function bDef(id){ return BUILDINGS.filter(function(b){return b.id===id;})[0]; }
 function bLevel(id){ return (econ&&econ.town.levels&&econ.town.levels[id])||0; }
 function upgradeCost(b,lv){ return b.cost*(lv+1); }   // 建設 = cost、Lv2 = cost×2 …
@@ -2449,7 +2604,10 @@ function townPic(keys,emoji,size,cls,ruinFallback,imgSize){
 function townImgOrIcon(b,size,imgSize){
   // 荒れ果て以上：「建物ID_ruin.png」→ 無ければふつうの絵をくすませて表示
   if(townDecay()>=2&&bLevel(b.id)>0) return townPic([b.id+'_ruin',b.id],b.icon,size,'',true,imgSize);
-  return townPic([b.id],b.icon,size,'',false,imgSize);
+  var lv=bLevel(b.id), keys=[];
+  for(var k=Math.min(lv,TOWN_MAX_LV);k>=2;k--) keys.push(b.id+'_lv'+k);   // アップグレード後の絵（station_lv5.png など）
+  keys.push(b.id);
+  return townPic(keys,b.icon,size,'',false,imgSize);
 }
 
 // ---- サボると街が荒れる ----
@@ -2556,7 +2714,7 @@ function renderTown(el){
   });
   h+='</div>';
   h+='<details style="margin-top:12px;font-size:12px;color:#666"><summary style="cursor:pointer;font-weight:700;padding:8px 0">'+pripoIcon(14)+' プリポのもらい方</summary>';
-  h+='<div style="line-height:1.9;padding:4px 2px"><b>🎯 今日のミッション</b>（単語・熟語1セット／音声モード20問／100問テスト／まちがいノート'+REVIEW_GOAL+'問復習 のどれか1つ）：+10<br>3日連続達成：+30<br>7日連続ごと：+70<br>30日連続ごと：+300<br>単語に1問正解：+1<br>100問テスト合格（95点以上）：+100<br>英検に合格：+500<br><span style="color:#999">※ 街のステージは「累計で獲得したプリポ」で決まるので、建物を建てても街は小さくなりません。</span></div></details>';
+  h+='<div style="line-height:1.9;padding:4px 2px"><b>🎯 今日のミッション</b>（毎日内容が変わる）：+10、続けた日数だけ+1ずつアップ（最大+20）<br><b>🎁 レベルごほうび</b>：各レベル50%で+30、コンプリートで+80<br>3日連続達成：+30<br>7日連続ごと：+70<br>30日連続ごと：+300<br>単語に1問正解：+1<br>100問テスト合格（95点以上）：+100<br>英検に合格：+500<br><span style="color:#999">※ 街のステージは「累計で獲得したプリポ」で決まるので、建物を建てても街は小さくなりません。</span></div></details>';
   if(currentUser.isGuest) h+='<div class="lock-hint" style="margin-top:10px">👤 ゲストモードではプリポや建物はタブを閉じると消えます</div>';
   el.innerHTML=h;
   el.querySelectorAll('[data-b]').forEach(function(btn){
@@ -2582,6 +2740,7 @@ function showBuildingSheet(id){
   if(lv) h+='<div style="font-size:12px;color:#555;margin-bottom:6px">いまの効果：'+effText(b.eff,lv)+'</div>';
   if(!maxed) h+='<div style="font-size:12px;color:#555;margin-bottom:6px">'+(lv?'Lv.'+(lv+1)+'にすると':'建てると')+'：'+effText(b.eff,1)+'</div>';
   if(b.perk) h+='<div class="lock-hint" style="background:#FFF9DB;color:#7A5200">✨ '+(lv?'':'建てると ')+b.perk+'</div>';
+  if(b.id==='bank'&&lv) h+=nisaHTML();
   if(locked){
     h+='<div class="lock-hint">🔒 街が「'+TOWN_STAGES[b.stage].icon+' '+TOWN_STAGES[b.stage].name+'」になると建てられます</div>';
   } else if(maxed){
@@ -2598,6 +2757,7 @@ function showBuildingSheet(id){
   document.getElementById('bs-close').onclick=function(){ ov.remove(); };
   var d=document.getElementById('bs-do');
   if(d) d.onclick=function(){ ov.remove(); buildOrUpgrade(id); };
+  ov.querySelectorAll('[data-nisa]').forEach(function(x){ x.onclick=function(){ nisaAction(this.dataset.nisa); showBuildingSheet(id); }; });
 }
 function buildOrUpgrade(id){
   var b=bDef(id); if(!b||!econ) return;
@@ -2612,6 +2772,40 @@ function buildOrUpgrade(id){
   try{ playCorrect(); }catch(e){}
   showToast(b.icon+' '+b.name+(lv?' が Lv.'+(lv+1)+' になりました！':' が完成しました！'),2600);
   renderContent();
+}
+
+// ---- 銀行：つみたてNISA ----
+// 入れたプリポは、ミッションを達成した日に1回だけ増えたり減ったりする（平均すると少しずつ増える）。
+// 銀行のレベルが高いほど増えやすい。勉強した日しか動かないので「続けるほど得」になる。
+var NISA_BASE=[0,0.4,0.6,0.8,1.0,1.2];   // 1日の平均の増え方（%）Lv.1〜5
+var NISA_SWING=1.5;                       // ふれ幅（±%）
+function nisaHTML(){
+  var n=townX().nisa, bal=Math.floor(n.bal), gain=Math.floor(n.bal-n.prin), lv=bLevel('bank');
+  var h='<div class="nisa"><div class="nisa-head">📈 つみたてNISA</div>';
+  h+='<div class="nisa-bal">'+pripoIcon(20)+' '+bal.toLocaleString()+'<small>プリポ</small></div>';
+  h+='<div class="nisa-sub">入れた分 '+Math.floor(n.prin).toLocaleString()+'　／　<b style="color:'+(gain>=0?'#2B8A3E':'#C92A2A')+'">'+(gain>=0?'+':'')+gain.toLocaleString()+'</b></div>';
+  if(n.hist.length) h+='<div class="nisa-hist">'+n.hist.map(function(x){ return '<span class="'+(x.r>=0?'up':'dn')+'">'+(x.r>=0?'+':'')+x.r.toFixed(1)+'%</span>'; }).join('')+'</div>';
+  h+='<div class="nisa-row">';
+  [10,50,100].forEach(function(v){ h+='<button class="nisa-btn" data-nisa="in'+v+'"'+(econ.coins<v?' disabled':'')+'>+'+v+'入れる</button>'; });
+  h+='</div><div class="nisa-row"><button class="nisa-btn out" data-nisa="out50"'+(bal<50?' disabled':'')+'>50引き出す</button><button class="nisa-btn out" data-nisa="outall"'+(bal<1?' disabled':'')+'>ぜんぶ引き出す</button></div>';
+  h+='<div class="nisa-note">ミッションを達成した日に、残高が増えたり減ったりします（今の銀行Lv.'+lv+'：平均 +'+NISA_BASE[lv]+'%／日）。減る日もあるけど、長く続けるほど増えやすい！銀行をアップグレードすると増え方がアップ。</div></div>';
+  return h;
+}
+function nisaAction(a){
+  var n=townX().nisa;
+  if(a.indexOf('in')===0){ var v=+a.slice(2); if(econ.coins<v) return; econ.coins-=v; n.bal+=v; n.prin+=v; }
+  else { var w=a==='outall'?Math.floor(n.bal):Math.min(50,Math.floor(n.bal)); if(w<1) return;
+    n.prin=Math.max(0,n.prin*(1-w/n.bal)); n.bal-=w; if(n.bal<1){ econ.coins+=Math.floor(n.bal); n.bal=0; n.prin=0; } econ.coins+=w; }
+  econSave(true); updateUserBar(true);
+}
+function nisaGrow(){            // completeTask から呼ぶ（1日1回）
+  if(!econ||!bLevel('bank')) return null;
+  var n=townX().nisa, today=dayStr(new Date());
+  if(n.bal<1||n.last===today) return null;
+  var r=NISA_BASE[bLevel('bank')]+(Math.random()*2-1)*NISA_SWING;
+  var before=n.bal; n.bal=Math.max(0,n.bal*(1+r/100)); n.last=today;
+  n.hist.push({d:today,r:Math.round(r*10)/10}); n.hist=n.hist.slice(-7);
+  return {r:r, diff:Math.floor(n.bal)-Math.floor(before)};
 }
 
 // ---- 建物の効果 ----
@@ -2703,7 +2897,7 @@ function renderTestAnalysis(){
 // 判定の甘さ：0〜1（低いほど甘い）。実機で試して調整してください
 var VOICE_LENIENCY=0.72;
 // 1問あたり聞き取りを待つ秒数
-var VOICE_LISTEN_SEC=7;
+var VOICE_LISTEN_SEC=8;      // 聞き取る時間（話している途中なら+2秒延長）
 // 何も聞こえない問題が何問続いたら一時停止するか
 var VOICE_NOSPEECH_PAUSE=3;
 var VOICE_SIZES=[[20,'20問'],[100,'100問'],[0,'∞ 無限']];
@@ -3017,21 +3211,54 @@ function voiceCue(){
   try{
     var ctx=getAudioCtx(); if(!ctx) return;
     var o=ctx.createOscillator(),g=ctx.createGain();
-    o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=1046;
-    g.gain.setValueAtTime(0.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.12);
-    o.start();o.stop(ctx.currentTime+0.12);
+    o.connect(g);g.connect(ctx.destination);o.type='sine';
+    var t=ctx.currentTime;
+    o.frequency.setValueAtTime(880,t); o.frequency.setValueAtTime(1320,t+0.09);   // ピポッ（いまから聞くよ）
+    g.gain.setValueAtTime(0.22,t);g.gain.setValueAtTime(0.22,t+0.17);g.gain.exponentialRampToValueAtTime(0.001,t+0.22);
+    o.start(t);o.stop(t+0.22);
   }catch(e){}
 }
+function voiceCueEnd(){
+  try{
+    var ctx=getAudioCtx(); if(!ctx) return;
+    var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+    o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.setValueAtTime(660,t);
+    g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.1);
+    o.start(t);o.stop(t+0.1);
+  }catch(e){}
+}
+// 聞き取り中の表示を、画面を描き直さずに切り替える
+function voiceLiveState(st,text){
+  var stg=document.getElementById('vo-stage'), lab=document.getElementById('vo-state'), live=document.getElementById('vo-live');
+  if(stg){ stg.classList.toggle('heard',st==='speech'||st==='text'); stg.classList.toggle('judging',st==='judge'); }
+  if(lab){
+    if(st==='mic') lab.textContent='🎙 いま聞いてるよ！英語で話して！';
+    if(st==='speech'||st==='text') lab.textContent='👂 声が聞こえてる…そのまま言いきろう！';
+    if(st==='judge') lab.textContent='⏳ 判定中…';
+  }
+  if(live&&text!=null) live.textContent='「'+text+'」';
+}
 function voiceListen(id){
-  var alts=[], handled=false, fatal=false, timer=null;
+  var alts=[], handled=false, fatal=false, timer=null, speechOn=false, extended=false;
   var r=new SpeechRec();
   voice.rec=r;
-  r.lang='en-US'; r.continuous=false; r.interimResults=false; r.maxAlternatives=5;
+  // 感度を上げる：話している途中の「途中結果」も拾い、正解と判定できた時点ですぐ止める
+  r.lang='en-US'; r.continuous=false; r.interimResults=true; r.maxAlternatives=5;
+  r.onaudiostart=function(){ voiceLiveState('mic'); };
+  r.onspeechstart=function(){ speechOn=true; voiceLiveState('speech'); };
+  r.onspeechend=function(){ voiceLiveState('judge'); };
   r.onresult=function(e){
-    for(var i=0;i<e.results.length;i++) for(var j=0;j<e.results[i].length;j++){
-      var tx=e.results[i][j].transcript; if(tx&&alts.indexOf(tx)<0) alts.push(tx);
+    var finalSeen=false, latest='';
+    for(var i=0;i<e.results.length;i++){
+      for(var j=0;j<e.results[i].length;j++){
+        var tx=(e.results[i][j].transcript||'').trim(); if(tx&&alts.indexOf(tx)<0) alts.push(tx);
+        if(j===0&&tx) latest=tx;
+      }
+      if(e.results[i].isFinal) finalSeen=true;
     }
-    try{ r.stop(); }catch(x){}
+    speechOn=true;
+    if(latest) voiceLiveState('text',latest);
+    if(finalSeen||(alts.length&&voiceJudge(alts,voice.g,voice.item))){ try{ r.stop(); }catch(x){} }
   };
   r.onerror=function(e){
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){ fatal=true; voiceFatal('マイクの使用が許可されていません。<br>ブラウザの設定でマイクを「許可」にしてください。'); }
@@ -3040,11 +3267,16 @@ function voiceListen(id){
   r.onend=function(){
     clearTimeout(timer);
     if(handled||fatal) return; handled=true;
+    voiceCueEnd();
     if(voiceAlive(id)) voiceAnswer(id,alts);
   };
   try{ r.start(); }catch(e){ setTimeout(function(){ if(!handled){ handled=true; if(voiceAlive(id)) voiceAnswer(id,[]); } },300); return; }
   voiceRender('listen');
-  timer=setTimeout(function(){ try{ r.stop(); }catch(e){} },VOICE_LISTEN_SEC*1000);
+  function stopNow(){
+    if(speechOn&&!extended){ extended=true; timer=setTimeout(stopNow,2000); return; }   // 話している最中なら少し待つ
+    try{ r.stop(); }catch(e){}
+  }
+  timer=setTimeout(stopNow,VOICE_LISTEN_SEC*1000);
 }
 function voiceAnswer(id,alts){
   var item=voice.item, g=voice.g;
@@ -3065,7 +3297,7 @@ function voiceAnswer(id,alts){
   }
   updateScore();
   if(voice.answered%20===0) voiceSyncCloud();
-  if(voice.answered>=20&&!voice.missionDone){ voice.missionDone=true; completeTask('音声モードで20問やりきった',true); }
+  missionEvent('voans',1,true); if(ok) missionEvent('vook',1,true);
   voiceRender('result');
   function goNext(){
     if(!voiceAlive(id)) return;
@@ -3186,7 +3418,8 @@ function voiceRender(phase){
     h+='<div style="background:#eee;border-radius:20px;height:5px;margin-bottom:10px"><div style="height:5px;border-radius:20px;background:#E8590C;width:'+Math.round(v.answered/v.size*100)+'%"></div></div>';
   }
   h+='<div style="font-size:12px;color:#3B6D11;text-align:right;margin-bottom:6px">✓ '+v.correct+'正解'+(v.answered?'（'+Math.round(v.correct/v.answered*100)+'%）':'')+'</div>';
-  h+='<div class="vo-stage">';
+  h+='<div class="vo-stage vo-'+phase+'" id="vo-stage">';
+  if(phase==='listen') h+='<div class="vo-rec"><span class="vo-dot"></span>REC　聞き取り中</div>';
   if(phase==='pause'||phase==='fatal'){
     h+='<div class="vo-icon">'+(phase==='fatal'?'⚠️':'⏸')+'</div><div style="font-size:14px;color:#555;line-height:1.8;margin-bottom:16px">'+(v.pausedMsg||'')+'</div>';
     if(phase==='pause') h+='<button class="next-btn" id="vo-resume" style="background:#E8590C">▶ 再開する</button>';
@@ -3197,7 +3430,11 @@ function voiceRender(phase){
     h+='<div class="vo-icon">'+ic+'</div>';
     h+='<div class="vo-ja">'+escHtml(cleanJa(v.item[1]))+'</div>';
     if(phase==='speak') h+='<div class="vo-sub">よく聞いてね</div>';
-    if(phase==='listen') h+='<div class="vo-sub" style="color:#E8590C;font-weight:700">英語で言ってみよう！</div>';
+    if(phase==='listen'){
+      h+='<div class="vo-state" id="vo-state">🎙 マイクを準備中…</div>';
+      h+='<div class="vo-meter"><div class="vo-timer" style="animation-duration:'+VOICE_LISTEN_SEC+'s"></div></div>';
+      h+='<div class="vo-live" id="vo-live"></div>';
+    }
     if(phase==='result'){
       if(v.last.ok&&v.last.praise) h+='<div class="vo-praise">'+escHtml(v.last.praise)+'</div>';
       h+='<div class="vo-en" style="color:'+(v.last.ok?'#2B8A3E':'#C92A2A')+'">'+escHtml(v.item[0])+'</div>';
