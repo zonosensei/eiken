@@ -918,7 +918,6 @@ function checkVocab(btn, correct, item, el){
   if(ok){ score.correct++; vocabSet.correct++; removeMistake(item[0], grade); addCoins(1); window._vcombo=(window._vcombo||0)+1; }
   else { vocabSet.wrongList.push({word:item[0], meaning:correct}); addMistake(item[0], correct, grade); window._vcombo=0; }
   if(ok&&typeof missionEvent==='function'){ missionEvent('vok'); missionEvent('vcombo',window._vcombo); }
-  if(ok&&typeof btOnCorrect==='function') btOnCorrect();
   updateScore();
   document.querySelectorAll('.choice-btn').forEach(function(b){
     b.classList.add('disabled');
@@ -954,6 +953,7 @@ function renderVocabResult(el){
   // 進捗保存
   saveVocabProgress();
   missionEvent('vset');
+  if(typeof btEarn==='function') btEarn(1);
   if(correct>=Math.ceil(SET_SIZE*0.9)) missionEvent('vhigh');
   var lvGot=currentLevel?grantLevelMilestones(grade):[];
 
@@ -1325,6 +1325,7 @@ function finishTest(){
   }
   renderTestResult();
   missionEvent('test');
+  if(typeof btEarn==='function') btEarn(1);
 }
 
 function renderTestResult(){
@@ -2161,7 +2162,7 @@ function doLogout(){
 // ---- お知らせ（新しいものを上に追加する） ----
 var NEWS=[
   {date:'2026-12-16', title:'🎁 レベルごほうび＆新しいミッション', body:'単語・熟語の各レベルを50%進めると+30、コンプリートで+80プリポ！今日のミッションは毎日内容が変わります（1日1回チェンジOK）。続けるほど達成ごほうびがアップ。'},
-  {date:'2026-12-17', title:'⚔️ 街バトルが始まりました', body:'ほかの生徒の街に攻め込めます。街のタイプには相性があり、3つの戦いのうち2勝すれば勝利。勝つと相手の街に旗が立ち、プリポを少しもらえます。出撃チケットは、今日のミッション達成と4択20問正解でもらえます（1日3枚まで）。サボって街が荒れると守りが弱くなるので注意！'},
+  {date:'2026-12-17', title:'⚔️ 街バトルが始まりました', body:'ほかの生徒の街に攻め込めます。街のタイプには相性があり、3つの戦いのうち2勝すれば勝利。勝つと相手の街に旗が立ち、プリポを少しもらえます。出撃チケットは、単語・熟語の1セット、音声モード、100問テストを最後までやると1枚もらえます（1日3枚まで）。サボって街が荒れると守りが弱くなるので注意！'},
   {date:'2026-12-17', title:'🏠 自分の家が建てられるように', body:'マイ街に「自分の家」が登場。建てた建物は街の景色に自動で並び、サボると景色が荒れていきます。100問テストとまちがいノートに「終了」ボタンも付きました。'},
   {date:'2026-12-16', title:'🏦 銀行と「つみたてNISA」が登場', body:'マイ街に銀行・牛角・la ohana・蕎麦屋・ガソリンスタンド・エニタイムフィットネスが仲間入り。銀行を建てるとプリポを運用できます。'},
   {date:'2026-12-16', title:'🎤 音声モードが聞き取りやすく', body:'聞き取り中は画面がオレンジに光り、声が届くと緑に変わります。話した言葉がその場で表示されるので、ちゃんと聞こえているか分かります。'},
@@ -2416,7 +2417,6 @@ function completeTask(what,quiet){
   var before=stageIndex(econ.total);
   econ.coins+=sum; econ.total+=sum;
   var ng=nisaGrow();
-  if(typeof btEarn==='function') btEarn(1,true);
   econSave(true);
   updateUserBar(true);
   renderMission();
@@ -3563,6 +3563,8 @@ document.addEventListener('visibilitychange',function(){
 function voiceFinish(){
   var v=voice, el=v.el;
   voiceStop();
+  // 出撃チケット：20問・100問を最後まで／無限モードは20問以上で1枚
+  if((v.size&&v.answered>=v.size)||(!v.size&&v.answered>=20)){ if(typeof btEarn==='function') setTimeout(function(){ btEarn(1); },600); }
   var total=v.answered, c=v.correct, pct=total?Math.round(c/total*100):0;
   var color=pct>=80?'#3B6D11':pct>=60?'#BA7517':'#A32D2D';
   var lname=v.lv===0?'全レベル':'Lv.'+v.lv;
@@ -3996,7 +3998,7 @@ var BT_CATS=[
   {k:'nat',  name:'自然戦',icon:'🌳',type:'midori',v:function(s){return s.na;}},
   {k:'def',  name:'防衛戦',icon:'🛡️',type:'jousai',v:function(s){return (s.sa+s.he)/2;}}
 ];
-var BT_TICKET_MAX=3, BT_VOK_PER_TICKET=20, BT_RECV_MAX=5, BT_LOOT_RATE=0.05, BT_LOOT_MAX=20;
+var BT_TICKET_MAX=3, BT_RECV_MAX=5, BT_LOOT_RATE=0.05, BT_LOOT_MAX=20;
 var BT_ATK=1.05, BT_REV=1.12, BT_AFF=1.25, BT_LUCK=[0.7,1.3], BT_DECAY_MUL=[1,0.9,0.8,0.7], BT_FLAG_MS=24*3600*1000;
 
 function btCat(k){ return BT_CATS.filter(function(c){return c.k===k;})[0]; }
@@ -4035,7 +4037,7 @@ function btFromDoc(uid,d){
 // ---- 出撃チケット ----
 function btState(){
   var t=townX(), today=dayStr(new Date());
-  if(!t.bt||t.bt.day!==today) t.bt={day:today,earn:0,used:0,vok:0};
+  if(!t.bt||t.bt.day!==today) t.bt={day:today,earn:0,used:0};
   return t.bt;
 }
 function btTickets(){ var b=btState(); return Math.max(0,b.earn-b.used); }
@@ -4044,11 +4046,6 @@ function btEarn(n,quiet){
   var b=btState(); if(b.earn>=BT_TICKET_MAX) return;
   b.earn=Math.min(BT_TICKET_MAX,b.earn+n); econSave();
   if(!quiet) showToast('⚔️ 出撃チケット +1（'+btTickets()+'枚）');
-}
-function btOnCorrect(){
-  if(!econ||!currentUser||currentUser.isGuest) return;
-  var b=btState(); b.vok++;
-  if(b.vok%BT_VOK_PER_TICKET===0) btEarn(1); else econSave();
 }
 // ---- 戦い ----
 function btFight(me,op,strat,revenge){
@@ -4160,7 +4157,7 @@ function renderBattle(el){
   h+='<div class="bt-head">'+btTypeBadge(me.type,56)+'<div class="bt-head-r"><div class="bt-pow">⚔️ '+me.power+'</div>'
     +'<div class="bt-tk">'+btPic('battle_ticket','🎫',22)+' ×'+tk+'</div></div></div>';
   if(me.decay) h+='<div class="bt-warn">'+DECAY_INFO[me.decay].icon+' 🛡️ ×'+BT_DECAY_MUL[me.decay]+'</div>';
-  if(!tk) h+='<div class="bt-hint">🎫 = 🎯 / ✏️×'+BT_VOK_PER_TICKET+'</div>';
+  h+='<div class="bt-hint">🎫 = 📖 / 🎤 / ⏱️ クリアで1枚（今日 '+btState().earn+' / '+BT_TICKET_MAX+'）</div>';
   h+='<details class="bt-det"><summary>🔁 相性</summary>'+btAffChart()+'</details>';
   // 攻められた記録
   var inc=bt.incoming.filter(function(b){return Date.now()-b.at<3*86400000;}).slice(0,5);
