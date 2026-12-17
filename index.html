@@ -2092,7 +2092,7 @@ function renderMistakes(el){
     // 復習クイズタブ
     // 苦手度が高いほど出やすい重み付き抽選
     var pool = mistakes.slice().sort(function(a,b){return (b.weak||1)-(a.weak||1);});
-    var top = pool.slice(0, Math.min(30, pool.length)); // 上位30語から出題
+    var top = pool; // 全部から出題（苦手度が高いほど出やすい）
     html += '<div style="text-align:center;font-size:13px;color:#185FA5;margin:6px 0 12px">📌 <strong>'+top.length+'</strong>語　✓×3 で卒業</div>';
     html += '<button class="next-btn" id="start-review-btn" style="margin-bottom:0">▶ スタート</button>';
     el.innerHTML=html;
@@ -2204,14 +2204,14 @@ function startMistakeReview(el, pool){
         if(grad){ fb.textContent='🎓 卒業！'; showGraduate(item.word); } else { fb.textContent='正解！'; playCorrect(); }
         addCoins(1);
         var updated = JSON.parse(store().getItem('eiken_mistakes')||'[]');
-        pool = updated.sort(function(a,b){return (b.weak||1)-(a.weak||1);}).slice(0,30);
+        pool = updated.sort(function(a,b){return (b.weak||1)-(a.weak||1);});
         score.correct++; score.total++;
         updateScore();
         // 正解時は自動で次へ
         setTimeout(function(){
           var latest = JSON.parse(store().getItem('eiken_mistakes')||'[]');
           if(latest.length===0){ window._mistakesTab='list'; renderMistakes(el); return; }
-          var newPool = latest.sort(function(a,b){return (b.weak||1)-(a.weak||1);}).slice(0,30);
+          var newPool = latest.sort(function(a,b){return (b.weak||1)-(a.weak||1);});
           startMistakeReview(el, newPool);
         }, grad?2300:900);
       } else {
@@ -2232,7 +2232,7 @@ function startMistakeReview(el, pool){
       renderMistakes(el);
       return;
     }
-    var newPool = latest.sort(function(a,b){return (b.weak||1)-(a.weak||1);}).slice(0,30);
+    var newPool = latest.sort(function(a,b){return (b.weak||1)-(a.weak||1);});
     startMistakeReview(el, newPool);
   });
   document.getElementById('review-exit-btn').addEventListener('click',function(){
@@ -2260,7 +2260,7 @@ function addMistake(word, meaning, g){
     found.weak = (found.weak||0) + 1;
     found.date = Date.now();
   }
-  if(mistakes.length>200) mistakes=mistakes.slice(-200);
+  if(mistakes.length>2000) mistakes=mistakes.slice(-2000);
   store().setItem('eiken_mistakes', JSON.stringify(mistakes));
   saveMistakesToCloud(mistakes);
   if(typeof updateMisBadge==='function') updateMisBadge();
@@ -2398,11 +2398,13 @@ function renderRanking(el){
       var uid=userDoc.id, userData=userDoc.data();
       // Tグループ（キーが00で始まる）とゲストはランキングから除外
       if(uid==='guest') return;
-      var p=db.collection('users').doc(uid).collection('logs')
-        .orderBy('timestamp','desc').limit(100).get()
-        .then(function(logsSnap){
-          var logs=logsSnap.docs.map(function(d){return d.data();});
-          var testLogs=logs.filter(function(l){return l.mode==='test100';});
+      var lc=db.collection('users').doc(uid).collection('logs');
+      var p=Promise.all([
+          lc.where('timestamp','>',firebase.firestore.Timestamp.fromMillis(weekAgo)).get(),
+          lc.where('mode','==','test100').get()
+        ]).then(function(r){
+          var logs=r[0].docs.map(function(d){return d.data();});
+          var testLogs=r[1].docs.map(function(d){return d.data();});
           var bestScore=testLogs.length?Math.max.apply(null,testLogs.map(function(l){return l.score||0;})):null;
           var weekLogs=logs.filter(function(l){return l.timestamp&&l.timestamp.toMillis&&l.timestamp.toMillis()>weekAgo;});
           var weekCorrect=weekLogs.reduce(function(s,l){return s+(l.correct||0);},0);
