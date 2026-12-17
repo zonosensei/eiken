@@ -4157,7 +4157,7 @@ function renderBattle(el){
   h+='<div class="bt-head">'+btTypeBadge(me.type,56)+'<div class="bt-head-r"><div class="bt-pow">⚔️ '+me.power+'</div>'
     +'<div class="bt-tk">'+btPic('battle_ticket','🎫',22)+' ×'+tk+'</div></div></div>';
   if(me.decay) h+='<div class="bt-warn">'+DECAY_INFO[me.decay].icon+' 🛡️ ×'+BT_DECAY_MUL[me.decay]+'</div>';
-  h+='<div class="bt-hint">🎫 = 📖 / 🎤 / ⏱️ クリアで1枚（今日 '+btState().earn+' / '+BT_TICKET_MAX+'）</div>';
+  h+='<div class="bt-hint">'+btPic('battle_ticket','🎫',18)+' = 📖 / 🎤 / ⏱️ クリアで1枚（今日 '+btState().earn+' / '+BT_TICKET_MAX+'）</div>';
   h+='<details class="bt-det"><summary>🔁 相性</summary>'+btAffChart()+'</details>';
   // 攻められた記録
   var inc=bt.incoming.filter(function(b){return Date.now()-b.at<3*86400000;}).slice(0,5);
@@ -4207,8 +4207,8 @@ function renderBattlePrep(el){
     h+='<button class="bt-st'+(bt.strat===c.k?' on':'')+'" data-st="'+c.k+'"><span>'+c.icon+'</span><b>'+c.name+'</b><small>'+Math.round(c.v(me.st))+' : '+Math.round(c.v(o.st))+'</small></button>';
   });
   h+='</div>';
-  var why=done?'今日はもう対決しました':full?'今日はもう守りでいっぱいです':!tk?'🎫 がありません':'';
-  h+='<button class="next-btn bt-go" id="bt-go"'+(why?' disabled':'')+'>'+(why||'出撃！ 🎫−1')+'</button>';
+  var why=done?'今日はもう対決しました':full?'今日はもう守りでいっぱいです':!tk?'チケットがありません':'';
+  h+='<button class="next-btn bt-go" id="bt-go"'+(why?' disabled':'')+'>'+(why||'出撃！ '+btPic('battle_ticket','🎫',22)+'−1')+'</button>';
   el.innerHTML=h;
   el.querySelectorAll('[data-st]').forEach(function(b){ b.addEventListener('click',function(){ bt.strat=this.dataset.st; renderBattle(el); }); });
   var go=document.getElementById('bt-go'); if(go&&!why) go.addEventListener('click',function(){ btAttack(o,el); });
@@ -4241,7 +4241,7 @@ function renderBattleResult(el){
   if(R.step>=3){
     h+='<div class="bt-final '+(r.win?'win':'lose')+'">'+btPic(r.win?'battle_win':'battle_lose',r.win?'🏆':'💥',72)
       +'<div class="bt-f-t">'+(r.win?'勝利！':'敗北…')+'</div>'
-      +(r.win?'<div class="bt-f-s">🚩 '+R.op.name+'　'+pripoIcon(16)+' +'+r.loot+'</div>':'<div class="bt-f-s">🎫 −1</div>')+'</div>';
+      +(r.win?'<div class="bt-f-s">🚩 '+R.op.name+'　'+pripoIcon(16)+' +'+r.loot+'</div>':'<div class="bt-f-s">'+btPic('battle_ticket','🎫',18)+' −1</div>')+'</div>';
     h+='<button class="next-btn" onclick="bt.res=null;renderContent()">◀ もどる</button>';
   }
   el.innerHTML=h;
