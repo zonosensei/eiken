@@ -244,19 +244,29 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 @keyframes smogdrift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 .town-sky2.has-img{text-shadow:0 1px 3px rgba(0,0,0,.45);background-size:cover!important;background-position:center 75%!important}
 .town-skyline img{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-.town-scene{position:relative;width:100%;padding-top:92%;margin:8px -6px 0;width:calc(100% + 12px);overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 22%,rgba(140,200,110,.55) 24%,rgba(120,185,95,.75) 100%)}
-.town-sky2.has-img .town-scene{background:none}
-.ts-b{position:absolute;transform:translate(-50%,-100%);background:none;border:none;padding:0;cursor:pointer;line-height:0;animation:tsrise .5s ease-out both;filter:drop-shadow(0 3px 2px rgba(0,0,0,.28))}
-@keyframes tsrise{0%{transform:translate(-50%,-90%);opacity:0}100%{transform:translate(-50%,-100%);opacity:1}}
-.ts-b img{width:100%!important;height:auto!important;max-width:none!important}
-.ts-b>span:not(.ts-lv):not(.ts-me){display:block;text-align:center;line-height:1}
-.ts-b:active{transform:translate(-50%,-100%) scale(.94)}
-.ts-lv{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:9px;line-height:1;color:#FFD43B;text-shadow:0 1px 2px rgba(0,0,0,.7);white-space:nowrap;letter-spacing:-1px}
-.ts-me{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);background:#fff;color:#E8590C;font-size:10px;font-weight:900;line-height:1;padding:3px 7px;border-radius:10px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.ts-empty{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);font-size:34px;opacity:.9}
-.town-scene.decay2 .ts-b,.town-scene.decay3 .ts-b{filter:grayscale(.55) sepia(.35) brightness(.85) drop-shadow(0 3px 2px rgba(0,0,0,.28))}
-.town-scene.decay3 .ts-b{filter:grayscale(.85) sepia(.5) brightness(.7) drop-shadow(0 3px 2px rgba(0,0,0,.28))}
-.town-scene .decay-obj{z-index:25}
+.map-box{position:relative;margin:8px -6px 0}
+.map-wrap{overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#CFE8FF,#EEF7FF)}
+.town-head.decay1 .map-wrap{background:linear-gradient(180deg,#C9D6E3,#E6ECF2)}
+.town-head.decay2 .map-wrap{background:linear-gradient(180deg,#A9AEB6,#CFCFD2)}
+.town-head.decay3 .map-wrap{background:linear-gradient(180deg,#6E6A72,#9A949A)}
+.map-wrap.zoom{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.town-scene{position:relative;width:100%;padding-top:61.59%}
+.map-wrap.zoom .town-scene{width:230%}
+.map-ground{position:absolute;inset:0;width:100%;height:100%}
+.map-zoom{position:absolute;right:6px;top:6px;z-index:40;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:16px;cursor:pointer}
+.ts-b{position:absolute;transform:translateY(-100%) scale(var(--s,1));transform-origin:50% 69%;background:none;border:none;padding:0;cursor:pointer;line-height:0;animation:tsrise .5s ease-out both}
+@keyframes tsrise{0%{transform:translateY(-92%) scale(var(--s,1));opacity:0}100%{transform:translateY(-100%) scale(var(--s,1));opacity:1}}
+.ts-b img{display:block;width:100%!important;height:auto!important;max-width:none!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.ts-b>span:not(.ts-lv):not(.ts-me){display:block;width:100%;padding-top:100%;position:relative;line-height:1}
+.ts-b>span:not(.ts-lv):not(.ts-me)>*{position:absolute;left:50%;top:62%;transform:translate(-50%,-70%)}
+.ts-lot{opacity:.8}
+.ts-lv{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-size:7px;line-height:1;color:#FFD43B;text-shadow:0 1px 2px rgba(0,0,0,.8);white-space:nowrap;letter-spacing:-1px}
+.ts-me{position:absolute;left:50%;top:10%;transform:translate(-50%,-100%);background:#fff;color:#E8590C;font-size:9px;font-weight:900;line-height:1;padding:2px 6px;border-radius:10px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:2}
+.town-scene.decay2 .ts-b img,.town-scene.decay3 .ts-b img{filter:grayscale(.55) sepia(.35) brightness(.85)}
+.town-scene.decay3 .ts-b img{filter:grayscale(.85) sepia(.5) brightness(.7)}
+.map-dec{width:7%;line-height:0;margin:-5% 0 0 -3.5%}
+.map-dec img{width:100%!important;height:auto!important}
+.map-dec>span{font-size:14px!important}
 .town-scene .decay-smog{z-index:30}
 
 .town-map.decay1{background:linear-gradient(#D8F0C8,#C2E0A8)}
@@ -2624,7 +2634,7 @@ function townImgOrIcon(b,size,imgSize){
   // 荒れ果て以上：「建物ID_ruin.png」→ 無ければふつうの絵をくすませて表示
   if(townDecay()>=2&&bLevel(b.id)>0) return townPic([b.id+'_ruin',b.id],b.icon,size,'',true,imgSize);
   var lv=bLevel(b.id), keys=[];
-  for(var k=Math.min(lv,TOWN_MAX_LV);k>=2;k--) keys.push(b.id+'_lv'+k);   // アップグレード後の絵（station_lv5.png など）
+  for(var k=Math.min(lv,TOWN_MAX_LV);k>=1;k--) keys.push(b.id+'_lv'+k);   // アップグレード後の絵（station_lv5.png など）
   keys.push(b.id);
   return townPic(keys,b.icon,size,'',false,imgSize);
 }
@@ -2737,47 +2747,97 @@ function renderTown(el){
     btn.addEventListener('click',function(){ showBuildingSheet(this.dataset.b); });
   });
 }
-// ---- 街の景色（建てた建物が自動で並ぶ） ----
-// 奥の列 → 手前の列。自分の家は手前の真ん中。
-var SCENE_ROWS=[
-  ['costco','station','cainz','oshibori'],
-  ['xebio','hospital','intl','kochu','temple'],
-  ['library','prince','kosho','fire','bank'],
-  ['aoyama','pachinko','anytime','koban','gas'],
-  ['sushiro','bamiyan','gyukaku','gatton','park'],
-  ['cafe','ramen','home','ministop','laohana'],
-  ['trees','soba','seven','bookstore']
+// ---- 街の景色（街づくりゲームのように、区画に建物が建つ） ----
+// 8×8 マスのアイソメトリック地図。3マスごとに道路、残りが区画（2×2 × 9ブロック＝36区画）。
+// どの建物がどの区画に建つかはゲーム側で決めている（ブロックごとにテーマ分け）。
+var MAP_N=8, MAP_HH=0.536, MAP_T=0.32;
+var MAP_VX0=-8.2, MAP_VW=16.4, MAP_VY0=-1.6, MAP_VH=10.1;
+var MAP_BLOCKS=[        // [bx,by, 4区画の建物]
+  [1,1,['station','bank','intl','hospital']],     // 駅前（街の中心）
+  [0,0,['temple','park','trees','kochu']],        // 緑と学校
+  [1,0,['costco','cainz','xebio','oshibori']],    // 大型店・工場
+  [2,0,['fire','koban','gas','aoyama']],          // 安心・幹線道路
+  [0,1,['kosho','library','prince','bookstore']], // 学びのエリア
+  [2,1,['pachinko','anytime','gyukaku','sushiro']],// 遊び・グルメ
+  [0,2,['soba','cafe','laohana','ministop']],     // 商店街
+  [1,2,['seven','ramen','gatton','home']],        // 住宅と自分の家
+  [2,2,['bamiyan',null,null,null]]                // 空き（今後の建物用）
 ];
-function sceneSlots(){
-  var slots={}, n=SCENE_ROWS.length;
-  SCENE_ROWS.forEach(function(row,r){
-    var y=30+r*(62/(n-1));                         // 足元の高さ（%）
-    var sc=0.72+r*(0.42/(n-1));                    // 手前ほど大きく
-    row.forEach(function(id,i){
-      var off=(r%2?0.5:0.25);
-      var x=(i+0.5)/row.length*100+(r%2?-2:2);
-      slots[id]={x:Math.max(9,Math.min(91,x)),y:y,sc:sc,z:10+r};
+function isRoad(gx,gy){ return gx%3===2||gy%3===2; }
+function mapLots(){
+  var lots={}, spare=[];
+  MAP_BLOCKS.forEach(function(bl){
+    [[0,0],[1,0],[0,1],[1,1]].forEach(function(o,k){
+      var c={gx:bl[0]*3+o[0], gy:bl[1]*3+o[1]}, id=bl[2][k];
+      if(id) lots[id]=c; else spare.push(c);
     });
   });
-  // SCENE_ROWS に無い建物（今後追加したもの）は空いた所へ
-  var extra=0;
-  BUILDINGS.forEach(function(b){ if(!slots[b.id]){ slots[b.id]={x:12+(extra*19)%80,y:95,sc:1.1,z:20}; extra++; } });
-  return slots;
+  BUILDINGS.forEach(function(b){ if(!lots[b.id]&&spare.length) lots[b.id]=spare.shift(); });
+  return lots;
+}
+function mapXY(gx,gy){ return {x:gx-gy, y:(gx+gy)*MAP_HH}; }
+function mapPct(x,y){ return {l:(x-MAP_VX0)/MAP_VW*100, t:(y-MAP_VY0)/MAP_VH*100}; }
+function mapGroundSVG(dl){
+  var G=[['#8FD16A','#7DBE5A','#8E959E','#C9CDD2'],['#A3C46C','#8FAE5C','#8A8F96','#B9BCC0'],
+         ['#A99F6C','#958B5C','#7A7470','#A39D97'],['#8A8064','#776E55','#5F5A58','#86807A']][dl||0];
+  var H=MAP_HH, h='<svg class="map-ground" viewBox="'+MAP_VX0+' '+MAP_VY0+' '+MAP_VW+' '+MAP_VH+'" preserveAspectRatio="none">';
+  var L=-MAP_N, R=MAP_N, B=MAP_N*2*H-H+H, M=(MAP_N-1)*H;
+  // 土台の側面
+  h+='<polygon points="'+L+','+M+' 0,'+(B)+' 0,'+(B+MAP_T)+' '+L+','+(M+MAP_T)+'" fill="#B07A4A"/>';
+  h+='<polygon points="0,'+B+' '+R+','+M+' '+R+','+(M+MAP_T)+' 0,'+(B+MAP_T)+'" fill="#8E5F36"/>';
+  for(var gy=0;gy<MAP_N;gy++) for(var gx=0;gx<MAP_N;gx++){
+    var c=mapXY(gx,gy), x=c.x, y=c.y, road=isRoad(gx,gy);
+    h+='<polygon points="'+x+','+(y-H)+' '+(x+1)+','+y+' '+x+','+(y+H)+' '+(x-1)+','+y+'" fill="'+(road?G[2]:G[0])+'" stroke="'+(road?G[3]:G[1])+'" stroke-width="0.04"/>';
+    if(road){
+      var ax=gx%3===2, ay=gy%3===2;
+      if(ax&&!ay) h+='<line x1="'+(x+0.5)+'" y1="'+(y-H/2)+'" x2="'+(x-0.5)+'" y2="'+(y+H/2)+'" stroke="#fff" stroke-width="0.05" stroke-dasharray="0.18 0.14" opacity=".85"/>';
+      if(ay&&!ax) h+='<line x1="'+(x-0.5)+'" y1="'+(y-H/2)+'" x2="'+(x+0.5)+'" y2="'+(y+H/2)+'" stroke="#fff" stroke-width="0.05" stroke-dasharray="0.18 0.14" opacity=".85"/>';
+    }
+  }
+  return h+'</svg>';
+}
+function mapPlace(gx,gy,scale){         // 区画の中心に、絵の土台がぴったり重なる位置
+  var c=mapXY(gx,gy), p=mapPct(c.x-1, c.y+0.62);
+  return 'left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;width:'+(2/MAP_VW*100).toFixed(2)+'%;z-index:'+(10+gx+gy)+(scale&&scale!==1?';--s:'+scale:'');
+}
+function mapDecay(dl){
+  var n=[0,6,10,16][dl]||0, roads=[], h='';
+  for(var gy=0;gy<MAP_N;gy++) for(var gx=0;gx<MAP_N;gx++) if(isRoad(gx,gy)) roads.push([gx,gy]);
+  for(var i=0;i<n;i++){
+    var it=DECAY_ITEMS[i%DECAY_ITEMS.length], r=roads[(i*7+3)%roads.length];
+    var c=mapXY(r[0],r[1]), p=mapPct(c.x+((i%3)-1)*0.35, c.y+((i%2)?0.15:-0.1));
+    h+='<span class="decay-obj map-dec" style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;z-index:'+(11+r[0]+r[1])+';animation-delay:'+(i*0.3)+'s">'+townPic([it[0]],it[1],18,'',false,40)+'</span>';
+  }
+  if(dl>=2&&townSrc('decay_smog')){
+    for(var k=0;k<(dl>=3?3:2);k++) h+='<img class="decay-smog" src="'+townSrc('decay_smog')+'" alt="" onerror="this.remove()" style="top:'+(5+k*30)+'%;animation-delay:'+(k*2)+'s">';
+  }
+  return h;
 }
 function townSceneHTML(dl){
-  var slots=sceneSlots(), h='<div class="town-scene decay'+dl+'">', any=false;
+  var lots=mapLots(), si=stageIndex(econ.total), zoom=!!window._townZoom;
+  var h='<div class="map-wrap'+(zoom?' zoom':'')+'" id="map-wrap"><div class="town-scene decay'+dl+'">'+mapGroundSVG(dl);
   BUILDINGS.forEach(function(b,i){
-    var lv=bLevel(b.id); if(!lv) return; any=true;
-    var sl=slots[b.id], w=Math.round(19*sl.sc*(1+0.07*(lv-1))*10)/10;
-    h+='<button class="ts-b" data-b="'+b.id+'" style="left:'+sl.x+'%;top:'+sl.y+'%;width:'+w+'%;z-index:'+sl.z+';animation-delay:'+(i*0.03)+'s">';
+    var c=lots[b.id]; if(!c) return;
+    var lv=bLevel(b.id);
+    if(!lv){
+      if(si<b.stage) return;                       // まだ解放されていない区画は芝生のまま
+      h+='<button class="ts-b ts-lot" data-b="'+b.id+'" style="'+mapPlace(c.gx,c.gy)+'">'+townPic(['empty'],'🚧',16,'',false,40)+'</button>';
+      return;
+    }
+    h+='<button class="ts-b" data-b="'+b.id+'" style="'+mapPlace(c.gx,c.gy,(1+0.05*(lv-1)).toFixed(2))+';animation-delay:'+(i*0.02)+'s">';
     if(b.id==='home'&&currentUser) h+='<span class="ts-me">'+currentUser.name+'</span>';
-    h+=townImgOrIcon(b,Math.round(34*sl.sc),Math.round(120*sl.sc));
+    h+=townImgOrIcon(b,20,60);
     if(lv>1) h+='<span class="ts-lv">'+'★'.repeat(lv)+'</span>';
     h+='</button>';
   });
-  if(!any) h+='<div class="ts-empty">🌱 → 🏠</div>';
-  h+=decayScatter(dl);
-  return h+'</div>';
+  h+=mapDecay(dl);
+  h+='</div></div><button class="map-zoom" onclick="townZoom()">'+(zoom?'➖':'🔍')+'</button>';
+  return '<div class="map-box">'+h+'</div>';
+}
+function townZoom(){
+  window._townZoom=!window._townZoom;
+  var ca=document.getElementById('content-area'); if(mode==='town'&&ca) renderTown(ca);
+  if(window._townZoom){ var w=document.getElementById('map-wrap'); if(w) w.scrollLeft=(w.scrollWidth-w.clientWidth)/2; }
 }
 function effText(eff,mult){
   return Object.keys(eff).map(function(k){
