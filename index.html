@@ -806,7 +806,7 @@ function renderContent(){
 }
 
 // ===== 効果音ファイル（sfx/フォルダの mp3。無ければ今までの合成音）=====
-var SFX_NAMES=['correct','wrong','graduate','count','go','bonus','build','clear','drum','round_win','round_lose','final_win','final_lose','attacked','defended'];
+var SFX_NAMES=['cd_3','cd_2','cd_1','cd_go','correct','wrong','graduate','count','go','bonus','build','clear','drum','round_win','round_lose','final_win','final_lose','attacked','defended'];
 var sfxBuf={}, _sfxLoading=false;
 function sfxPreload(){
   if(_sfxLoading||!window.fetch) return; _sfxLoading=true;
@@ -1440,7 +1440,8 @@ function showCountdown(cb){
     if(i>=counts.length){cb();return;}
     el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;min-height:260px">'
       +'<div style="font-size:96px;font-weight:700;color:'+colors[i]+';animation:cdbounce 0.4s ease-out;opacity:1" id="cd-num">'+counts[i]+'</div></div>';
-    playBeep(i===counts.length-1);
+    var cdv=['cd_3','cd_2','cd_1','cd_go'][i];
+    if(!(typeof sfxOn==='function'&&sfxOn()&&sfxFile(cdv))) playBeep(i===counts.length-1);
     i++;
     setTimeout(step,800);
   }
