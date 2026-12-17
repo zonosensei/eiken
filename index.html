@@ -806,7 +806,7 @@ function renderContent(){
 }
 
 // ===== 効果音ファイル（sfx/フォルダの mp3。無ければ今までの合成音）=====
-var SFX_NAMES=['cd_3','cd_2','cd_1','cd_go','correct','wrong','graduate','count','go','bonus','build','clear','drum','round_win','round_lose','final_win','final_lose','attacked','defended'];
+var SFX_NAMES=['countdown','correct','wrong','graduate','count','go','bonus','build','clear','drum','round_win','round_lose','final_win','final_lose','attacked','defended'];
 var sfxBuf={}, _sfxLoading=false;
 function sfxPreload(){
   if(_sfxLoading||!window.fetch) return; _sfxLoading=true;
@@ -1435,13 +1435,22 @@ function showCountdown(cb){
   var el=document.getElementById('content-area');
   var counts=['3','2','1','Go!'];
   var colors=['#185FA5','#e85d00','#A32D2D','#3B6D11'];
-  var i=0;
+  var i=0, voiced=false, VT=[0,1010,1990,2900];
+  function show(k){
+    el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;min-height:260px">'
+      +'<div style="font-size:96px;font-weight:700;color:'+colors[k]+';animation:cdbounce 0.4s ease-out;opacity:1" id="cd-num">'+counts[k]+'</div></div>';
+  }
+  // 声（3・2・1・GO を1つのファイルで鳴らし、数字を声の出だしに合わせて出す）
+  function voiceRun(){
+    VT.forEach(function(t,k){ setTimeout(function(){ show(k); },t); });
+    setTimeout(cb,VT[3]+700);
+  }
   function step(){
+    if(i===0&&typeof sfxOn==='function'&&sfxOn()&&sfxFile('countdown')){ voiced=true; voiceRun(); return; }
     if(i>=counts.length){cb();return;}
     el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;min-height:260px">'
       +'<div style="font-size:96px;font-weight:700;color:'+colors[i]+';animation:cdbounce 0.4s ease-out;opacity:1" id="cd-num">'+counts[i]+'</div></div>';
-    var cdv=['cd_3','cd_2','cd_1','cd_go'][i];
-    if(!(typeof sfxOn==='function'&&sfxOn()&&sfxFile(cdv))) playBeep(i===counts.length-1);
+    playBeep(i===counts.length-1);
     i++;
     setTimeout(step,800);
   }
