@@ -244,6 +244,21 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 @keyframes smogdrift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 .town-sky2.has-img{text-shadow:0 1px 3px rgba(0,0,0,.45);background-size:cover!important;background-position:center 75%!important}
 .town-skyline img{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.town-scene{position:relative;width:100%;padding-top:92%;margin:8px -6px 0;width:calc(100% + 12px);overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 22%,rgba(140,200,110,.55) 24%,rgba(120,185,95,.75) 100%)}
+.town-sky2.has-img .town-scene{background:none}
+.ts-b{position:absolute;transform:translate(-50%,-100%);background:none;border:none;padding:0;cursor:pointer;line-height:0;animation:tsrise .5s ease-out both;filter:drop-shadow(0 3px 2px rgba(0,0,0,.28))}
+@keyframes tsrise{0%{transform:translate(-50%,-90%);opacity:0}100%{transform:translate(-50%,-100%);opacity:1}}
+.ts-b img{width:100%!important;height:auto!important;max-width:none!important}
+.ts-b>span:not(.ts-lv):not(.ts-me){display:block;text-align:center;line-height:1}
+.ts-b:active{transform:translate(-50%,-100%) scale(.94)}
+.ts-lv{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:9px;line-height:1;color:#FFD43B;text-shadow:0 1px 2px rgba(0,0,0,.7);white-space:nowrap;letter-spacing:-1px}
+.ts-me{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);background:#fff;color:#E8590C;font-size:10px;font-weight:900;line-height:1;padding:3px 7px;border-radius:10px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ts-empty{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);font-size:34px;opacity:.9}
+.town-scene.decay2 .ts-b,.town-scene.decay3 .ts-b{filter:grayscale(.55) sepia(.35) brightness(.85) drop-shadow(0 3px 2px rgba(0,0,0,.28))}
+.town-scene.decay3 .ts-b{filter:grayscale(.85) sepia(.5) brightness(.7) drop-shadow(0 3px 2px rgba(0,0,0,.28))}
+.town-scene .decay-obj{z-index:25}
+.town-scene .decay-smog{z-index:30}
+
 .town-map.decay1{background:linear-gradient(#D8F0C8,#C2E0A8)}
 .town-map.decay2{background:linear-gradient(#D9D2B0,#BFB58C)}
 .town-map.decay3{background:linear-gradient(#A8A08A,#7E7663)}
@@ -259,7 +274,6 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .decay-banner{background:rgba(0,0,0,.35);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:800;margin-bottom:8px;display:inline-block}
 .ms-decay{margin-top:8px;font-size:12px;font-weight:700;color:#862E9C;background:#F8F0FC;border-radius:8px;padding:6px 8px}
 .revive{margin:10px 0 0;padding:8px;border-radius:12px;background:linear-gradient(90deg,#FFF9DB,#E6FCF5);font-size:13px;color:#2B8A3E;animation:lbpop .5s ease-out}
-.town-scene{position:relative;border-radius:16px;overflow:hidden;height:240px;margin-bottom:12px;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .town-sky{position:absolute;inset:0}
 .town-sun{position:absolute;top:10px;right:16px;font-size:34px}
 .town-cloud{position:absolute;font-size:26px;opacity:.9;animation:drift 18s linear infinite}
@@ -460,7 +474,6 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
       <div class="mode-icon">📖</div>
       <div class="hero-body">
         <div class="mode-title">単語・熟語</div>
-        <div class="mode-desc">4択・音声で覚えよう</div>
         <div class="hero-prog" id="hero-prog"></div>
       </div>
       <div class="hero-go">▶</div>
@@ -480,17 +493,15 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
     <div class="mode-card wide" data-mode="test100">
       <div class="mode-icon">⏱️</div>
       <div><div class="mode-title">100問テスト　8分間</div>
-      <div class="mode-desc">本番形式・95点以上で合格 → <span class="pp-slot"></span>+100</div></div>
+      <div class="mode-desc">🎯 95点〜 → <span class="pp-slot"></span>+100</div></div>
     </div>
     <div class="mode-card" data-mode="town">
       <div class="mode-icon">🏙️</div>
       <div class="mode-title">マイ街</div>
-      <div class="mode-desc">プリポで建物を<br>建てよう</div>
     </div>
     <div class="mode-card" data-mode="ranking">
       <div class="mode-icon">🏆</div>
       <div class="mode-title">ランキング</div>
-      <div class="mode-desc">みんなの成績を<br>確認</div>
     </div>
   </div>
   <div class="content-area" id="content-area"></div>
@@ -630,8 +641,7 @@ function renderVocabLevelSelect(el){
   if(window._vocabMethod==='voice' && typeof renderVoiceSelect==='function'){ renderVoiceSelect(el); return; }
   var levels=LEVEL_MAP[grade];
   var gnames={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'};
-  var html=(typeof vocabMethodTabs==='function'?vocabMethodTabs():'')+'<div style="font-size:14px;font-weight:600;color:#111;margin-bottom:4px">'+gnames[grade]+'　レベルを選んでください</div>';
-  html+='<div style="font-size:12px;color:#888;margin-bottom:12px">各レベル約200語　50%と100%でプリポのボーナス！</div>';
+  var html=(typeof vocabMethodTabs==='function'?vocabMethodTabs():'')+'<div style="font-size:14px;font-weight:600;color:#111;margin-bottom:4px">'+gnames[grade]+'</div>';
   html+=(typeof renderSetSizePicker==='function')?renderSetSizePicker():'';
   var ms=(typeof econ!=='undefined'&&econ&&econ.town&&econ.town.ms)||{}, recDone=false;
   html+='<div class="lv-list">';
@@ -650,10 +660,10 @@ function renderVocabLevelSelect(el){
     html+='<div class="lv-bar"><div class="lv-fill" style="width:'+Math.max(pct,done?3:0)+'%"></div>';
     html+='<span class="lv-mk'+(got50||pct>=50?' got':'')+'" style="left:50%">'+(got50||pct>=50?'✓':'🎁')+' +'+LV_REWARDS[0].coins+'</span>';
     html+='<span class="lv-mk'+(got100||clear?' got':'')+'" style="left:calc(100% - 22px)">'+(got100||clear?'✓':'🏆')+' +'+LV_REWARDS[1].coins+'</span></div>';
-    html+='<div class="lv-hint">'+hint+'</div></button>';
+    html+='</button>';
   });
   html+='</div>';
-  html+='<button class="lv-row" id="lv-all"><div class="lv-top"><b style="color:#555">全レベルまとめて</b><span class="lv-cnt">'+VOCAB[grade].length+'語</span></div><div class="lv-hint" style="color:#888">ランダムに出題（レベルのボーナスは対象外）</div></button>';
+  html+='<button class="lv-row" id="lv-all"><div class="lv-top"><b style="color:#555">ALL</b><span class="lv-cnt">🔀 '+VOCAB[grade].length+'語</span></div></button>';
   el.innerHTML=html;
   if(typeof bindSetSizePicker==='function') bindSetSizePicker(el);
   if(typeof bindVocabMethodTabs==='function') bindVocabMethodTabs(el);
@@ -1162,7 +1172,7 @@ function renderTest(){
   var html='<div class="timer-bar">';
   html+='<div><div style="font-size:11px;color:#888;margin-bottom:2px">残り時間</div>';
   html+='<div class="timer-num'+(testState.timeLeft<=60?' danger':'')+'" id="test-timer">'+m+':'+(s<10?'0':'')+s+'</div></div>';
-  html+='<div style="text-align:right"><div class="test-progress">'+(testState.current+1)+' / 100問</div>';
+  html+='<div style="text-align:right"><div class="test-progress">'+(testState.current+1)+' / 100問 <button id="test-exit-btn" style="font-size:12px;padding:3px 10px;margin-left:6px;border:1px solid #ddd;border-radius:20px;background:#fff;color:#888;cursor:pointer">終了</button></div>';
   html+='<div style="font-size:12px;color:#3B6D11;margin-top:2px">正解 '+testState.correct+'</div></div></div>';
   html+='<div class="test-prog-bar-wrap"><div class="test-prog-bar" style="width:'+pct+'%"></div></div>';
   var tPos=q[2]||'';
@@ -1178,6 +1188,12 @@ function renderTest(){
   el.innerHTML=html;
   // 問題表示時に自動発音
   setTimeout(function(){ speakWord(q[0]); }, 200);
+  document.getElementById('test-exit-btn').addEventListener('click',function(){
+    if(!confirm('テストを終了しますか？（記録は残りません）')) return;
+    if(testTimer) clearInterval(testTimer);
+    testState=null; window._test100Grade=null;
+    renderTest100Start(el);
+  });
   el.querySelectorAll('.test-choice').forEach(function(btn){
     btn.addEventListener('click',function(){answerTest(this,correct);});
   });
@@ -1492,7 +1508,7 @@ function renderMistakes(el){
   if(activeTab==='list'){
     // 苦手度順に並べる
     var sorted = mistakes.slice().sort(function(a,b){return (b.weak||1)-(a.weak||1);});
-    html += '<div style="font-size:12px;color:#888;margin-bottom:10px">苦手度の高い順　全'+mistakes.length+'語<br><span style="color:#3B6D11">✓ 3回正解で卒業</span></div>';
+    html += '<div style="font-size:12px;color:#888;margin-bottom:10px">'+mistakes.length+'語　<span style="color:#3B6D11">✓×3 で卒業</span></div>';
     html += '<div class="word-list-scroll">';
     var gnames={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'};
     sorted.forEach(function(m){
@@ -1507,6 +1523,7 @@ function renderMistakes(el){
       html += '<div class="mistake-item">';
       html += '<div style="flex:1"><div style="display:flex;align-items:center;gap:6px">';
       html += '<span class="word-list-en">'+m.word+'</span>';
+      html += '<button class="word-list-speak" onclick="speakWord(this.dataset.w)" data-w="'+m.word.replace(/"/g,'&quot;')+'">🔊</button>';
       html += '<span class="grade-badge" style="font-size:10px">'+( gnames[m.grade]||m.grade)+'</span>';
       html += '</div>';
       html += '<div style="color:#888;font-size:12px;margin-top:2px">'+m.meaning+'</div>';
@@ -1529,10 +1546,8 @@ function renderMistakes(el){
     // 苦手度が高いほど出やすい重み付き抽選
     var pool = mistakes.slice().sort(function(a,b){return (b.weak||1)-(a.weak||1);});
     var top = pool.slice(0, Math.min(30, pool.length)); // 上位30語から出題
-    html += '<div style="font-size:12px;color:#888;margin-bottom:12px">苦手度の高い単語を優先出題！正解3回で卒業します。</div>';
-    html += '<div style="background:#EBF4FF;border-radius:10px;padding:12px;margin-bottom:14px;font-size:12px;color:#185FA5">';
-    html += '📌 出題対象：<strong>'+top.length+'語</strong>（苦手度上位から選出）</div>';
-    html += '<button class="next-btn" id="start-review-btn" style="margin-bottom:0">復習クイズをはじめる ▶</button>';
+    html += '<div style="text-align:center;font-size:13px;color:#185FA5;margin:6px 0 12px">📌 <strong>'+top.length+'</strong>語　✓×3 で卒業</div>';
+    html += '<button class="next-btn" id="start-review-btn" style="margin-bottom:0">▶ スタート</button>';
     el.innerHTML=html;
     el.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){window._mistakesTab=this.dataset.tab;renderMistakes(el);});});
     document.getElementById('start-review-btn').addEventListener('click',function(){
@@ -1590,7 +1605,7 @@ function startMistakeReview(el, pool){
 
   var html='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">';
   html+='<span style="font-size:12px;color:#888">苦手単語復習 | 残り'+remaining+'語</span>';
-  html+='<button id="review-exit-btn" style="font-size:12px;padding:4px 12px;border:1px solid #ddd;border-radius:20px;background:#fff;color:#888;cursor:pointer">一覧に戻る</button>';
+  html+='<button id="review-exit-btn" style="font-size:12px;padding:4px 12px;border:1px solid #ddd;border-radius:20px;background:#fff;color:#888;cursor:pointer">終了</button>';
   html+='</div>';
   // 苦手度バッジ
   html+='<div style="background:#FFF5F5;border:1px solid #FCEBEB;border-radius:8px;padding:8px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between">';
@@ -1620,6 +1635,7 @@ function startMistakeReview(el, pool){
   html+='<button class="next-btn" id="rv-next" style="display:none">次の苦手単語へ →</button>';
 
   el.innerHTML=html;
+  setTimeout(function(){ speakWord(item.word); },300);
 
   var _answered=false;
   el.querySelectorAll('.choice-btn').forEach(function(btn){
@@ -1810,6 +1826,7 @@ function buildWordListHTML(words, query){
 }
 function speakWord(word){
   if(!window.speechSynthesis) return;
+  if(typeof voiceSay==='function'){ voiceSay(word,'en-US',null,{rate:0.85}); return; }
   var u=new SpeechSynthesisUtterance(word);
   u.lang='en-US'; u.rate=0.85;
   window.speechSynthesis.cancel();
@@ -1829,7 +1846,7 @@ function renderRanking(el){
     usersSnap.forEach(function(userDoc){
       var uid=userDoc.id, userData=userDoc.data();
       // Tグループ（キーが00で始まる）とゲストはランキングから除外
-      if(uid.indexOf('00')===0||uid==='guest') return;
+      if(uid==='guest') return;
       var p=db.collection('users').doc(uid).collection('logs')
         .orderBy('timestamp','desc').limit(100).get()
         .then(function(logsSnap){
@@ -2079,6 +2096,7 @@ function doLogout(){
 // ---- お知らせ（新しいものを上に追加する） ----
 var NEWS=[
   {date:'2026-12-16', title:'🎁 レベルごほうび＆新しいミッション', body:'単語・熟語の各レベルを50%進めると+30、コンプリートで+80プリポ！今日のミッションは毎日内容が変わります（1日1回チェンジOK）。続けるほど達成ごほうびがアップ。'},
+  {date:'2026-12-17', title:'🏠 自分の家が建てられるように', body:'マイ街に「自分の家」が登場。建てた建物は街の景色に自動で並び、サボると景色が荒れていきます。100問テストとまちがいノートに「終了」ボタンも付きました。'},
   {date:'2026-12-16', title:'🏦 銀行と「つみたてNISA」が登場', body:'マイ街に銀行・牛角・la ohana・蕎麦屋・ガソリンスタンド・エニタイムフィットネスが仲間入り。銀行を建てるとプリポを運用できます。'},
   {date:'2026-12-16', title:'🎤 音声モードが聞き取りやすく', body:'聞き取り中は画面がオレンジに光り、声が届くと緑に変わります。話した言葉がその場で表示されるので、ちゃんと聞こえているか分かります。'},
   {date:'2026-12-13', title:'⚠️ サボると街が荒れる！？', body:'今日のミッションを2日やらないと街がよごれ、4日で建物がボロボロに、7日でスラム街に…！でも大丈夫、ミッションを1回やれば一気に元どおりになります。毎日コツコツやろう🔥'},
@@ -2361,19 +2379,19 @@ function renderMission(){
   if(!currentUser||!econ){ box.innerHTML=''; return; }
   var done=econ.lastTask===dayStr(new Date()), st=shownStreak();
   var ms=missionState(), m=curMission(ms), cnt=Math.min(ms.c[m.ev]||0,m.goal), rw=missionReward(done?econ.streak:nextStreak());
-  var h='<div class="mission'+(done?' done':'')+'"><div class="ms-head"><span>🎯 今日のミッション</span>'
-    +'<span class="ms-reward">'+(done?'✅ 達成！':'達成で '+pripoIcon(16)+' +'+rw)+'</span></div>';
+  var h='<div class="mission'+(done?' done':'')+'"><div class="ms-head"><span>🎯 TODAY</span>'
+    +'<span class="ms-reward">'+(done?'✅':pripoIcon(16)+' +'+rw)+'</span></div>';
   if(done){
-    h+='<div class="ms-done">🔥 '+st+'日連続達成中！明日は '+pripoIcon(14)+' +'+missionReward(econ.streak+1)+' にアップ</div>';
+    h+='<div class="ms-done">🔥 '+st+'日　→　明日 '+pripoIcon(14)+' +'+missionReward(econ.streak+1)+'</div>';
   } else {
     h+='<div class="ms-one"><span class="ms-ic">'+m.icon+'</span><div class="ms-body"><div class="ms-text">'+m.text+'</div>';
     h+='<div class="ms-bar"><div style="width:'+Math.round(cnt/m.goal*100)+'%"></div></div>';
     h+='<div class="ms-cnt">'+cnt+' / '+m.goal+'</div></div></div>';
-    h+='<div class="ms-foot"><span>'+(st>0?'🔥 今日やれば'+(st+1)+'日連続！':'🔥 毎日続けるとごほうびがアップ')+'</span>';
-    if(!ms.swapped) h+='<button class="ms-swap" onclick="swapMission()">🔄 チェンジ</button>';
+    h+='<div class="ms-foot"><span>'+(st>0?'🔥 '+st+' → '+(st+1):'')+'</span>';
+    if(!ms.swapped) h+='<button class="ms-swap" onclick="swapMission()" title="チェンジ">🔄</button>';
     h+='</div>';
     var dl=townDecay();
-    if(dl) h+='<div class="ms-decay">'+DECAY_INFO[dl].icon+' マイ街が「'+DECAY_INFO[dl].name+'」状態…！ミッションをやれば元どおりになるよ</div>';
+    if(dl) h+='<div class="ms-decay">'+DECAY_INFO[dl].icon+' '+DECAY_INFO[dl].name+' → 🎯 で復活！</div>';
   }
   box.innerHTML=h+'</div>';
 }
@@ -2485,6 +2503,7 @@ var TOWN_BASE=30, TOWN_MAX_LV=5;
 var TOWN_IMAGES={};
 // stage：解放される街のステージ / eff：1レベルあたりの指標の変化
 var BUILDINGS=[
+  {id:'home',     name:'自分の家',       icon:'🏠', cat:'くらし',   cost:30,  stage:0, eff:{hp:3,sa:1}},
   {id:'station',  name:'多摩境駅',       icon:'🚉', cat:'交通',     cost:50,  stage:0, eff:{cv:5,ri:2}},
   {id:'trees',    name:'街路樹',         icon:'🌳', cat:'自然',     cost:20,  stage:0, eff:{na:4,hp:1}},
   {id:'seven',    name:'セブンイレブン', icon:'🏪', cat:'買い物',   cost:30,  stage:0, eff:{cv:4,he:-1}},
@@ -2523,7 +2542,7 @@ var BUILDINGS=[
   {id:'bank',     name:'銀行',           icon:'🏦', cat:'お金',     cost:200, stage:2, eff:{ri:5,sa:1},
      perk:'「つみたてNISA」でプリポを運用できる（ミッション達成日に増えたり減ったり）'}
 ];
-var CAT_COLORS={'交通':'#E7F5FF','自然':'#EBFBEE','買い物':'#FFF4E6','学び':'#EDF2FF','食べる':'#FFF0F6','安心':'#F3F0FF','産業':'#F1F3F5','遊ぶ':'#FFF9DB','健康':'#FFF5F5','お金':'#E6FCF5'};
+var CAT_COLORS={'くらし':'#FFF3BF','交通':'#E7F5FF','自然':'#EBFBEE','買い物':'#FFF4E6','学び':'#EDF2FF','食べる':'#FFF0F6','安心':'#F3F0FF','産業':'#F1F3F5','遊ぶ':'#FFF9DB','健康':'#FFF5F5','お金':'#E6FCF5'};
 function bDef(id){ return BUILDINGS.filter(function(b){return b.id===id;})[0]; }
 function bLevel(id){ return (econ&&econ.town.levels&&econ.town.levels[id])||0; }
 function upgradeCost(b,lv){ return b.cost*(lv+1); }   // 建設 = cost、Lv2 = cost×2 …
@@ -2672,14 +2691,12 @@ function renderTown(el){
   h+='<div style="font-size:11px;opacity:.9;margin-top:2px">👥 人口 '+townPopulation().toLocaleString()+'人</div></div>';
   h+='<div class="town-rank"><div style="font-size:10px">総合</div><div style="font-size:26px;font-weight:900;line-height:1">'+townRank(stats)+'</div></div>';
   h+='</div>';
-  h+='<div class="town-skyline">'+(built.length?built.slice().sort(function(a,b){return bLevel(b.id)-bLevel(a.id);}).slice(0,9)
-      .map(function(b,i){var fs=22+bLevel(b.id)*3;return '<span style="animation-delay:'+(i*0.05)+'s;font-size:'+fs+'px">'+townImgOrIcon(b,fs,fs+18)+'</span>';}).join('')
-      :'<span style="font-size:22px">🌱</span><span style="font-size:13px;opacity:.9">まだ何もない原っぱ…最初の建物を建てよう！</span>')+'</div>';
+  h+=townSceneHTML(dl);
   h+='</div>';
   if(nx){
     var pct=Math.round((econ.total-st.min)/(nx.min-st.min)*100);
     h+='<div style="padding:8px 12px 10px"><div class="progress-bar-wrap" style="height:8px;margin-bottom:4px"><div class="progress-bar" style="height:8px;width:'+pct+'%;background:linear-gradient(90deg,#20C997,#0CA678)"></div></div>';
-    h+='<div style="font-size:11px;color:#666">あと <b>'+(nx.min-econ.total)+'</b> プリポ獲得で「'+nx.icon+' '+nx.name+'」へ（新しい建物が解放）</div></div>';
+    h+='<div style="font-size:11px;color:#666;display:flex;justify-content:space-between"><span>'+st.icon+' '+st.name+'</span><span>'+nx.icon+' '+nx.name+'　'+pripoIcon(11)+(nx.min-econ.total)+'</span></div></div>';
   }
   h+='</div>';
   // 所持プリポ
@@ -2696,9 +2713,8 @@ function renderTown(el){
   // 街のニュース
   h+='<div class="town-news">'+townNews(stats).map(function(t){return '<div>'+t+'</div>';}).join('')+'</div>';
   // 地図（タイル）
-  h+='<div style="font-size:13px;font-weight:800;color:#333;margin:12px 2px 8px">🗺️ 多摩境マップ <span style="font-size:11px;color:#999;font-weight:400">タップで建設・アップグレード</span></div>';
+  h+='<div style="font-size:13px;font-weight:800;color:#333;margin:12px 2px 8px">🗺️ 多摩境マップ </div>';
   h+='<div class="town-map decay'+dl+'">';
-  h+=decayScatter(dl);
   BUILDINGS.forEach(function(b,i){
     var lv=bLevel(b.id), locked=si<b.stage;
     var cls='tm-tile'+(lv?' built':locked?' locked':' empty')+(lv&&dl>=2?' ruined':'');
@@ -2720,6 +2736,48 @@ function renderTown(el){
   el.querySelectorAll('[data-b]').forEach(function(btn){
     btn.addEventListener('click',function(){ showBuildingSheet(this.dataset.b); });
   });
+}
+// ---- 街の景色（建てた建物が自動で並ぶ） ----
+// 奥の列 → 手前の列。自分の家は手前の真ん中。
+var SCENE_ROWS=[
+  ['costco','station','cainz','oshibori'],
+  ['xebio','hospital','intl','kochu','temple'],
+  ['library','prince','kosho','fire','bank'],
+  ['aoyama','pachinko','anytime','koban','gas'],
+  ['sushiro','bamiyan','gyukaku','gatton','park'],
+  ['cafe','ramen','home','ministop','laohana'],
+  ['trees','soba','seven','bookstore']
+];
+function sceneSlots(){
+  var slots={}, n=SCENE_ROWS.length;
+  SCENE_ROWS.forEach(function(row,r){
+    var y=30+r*(62/(n-1));                         // 足元の高さ（%）
+    var sc=0.72+r*(0.42/(n-1));                    // 手前ほど大きく
+    row.forEach(function(id,i){
+      var off=(r%2?0.5:0.25);
+      var x=(i+0.5)/row.length*100+(r%2?-2:2);
+      slots[id]={x:Math.max(9,Math.min(91,x)),y:y,sc:sc,z:10+r};
+    });
+  });
+  // SCENE_ROWS に無い建物（今後追加したもの）は空いた所へ
+  var extra=0;
+  BUILDINGS.forEach(function(b){ if(!slots[b.id]){ slots[b.id]={x:12+(extra*19)%80,y:95,sc:1.1,z:20}; extra++; } });
+  return slots;
+}
+function townSceneHTML(dl){
+  var slots=sceneSlots(), h='<div class="town-scene decay'+dl+'">', any=false;
+  BUILDINGS.forEach(function(b,i){
+    var lv=bLevel(b.id); if(!lv) return; any=true;
+    var sl=slots[b.id], w=Math.round(19*sl.sc*(1+0.07*(lv-1))*10)/10;
+    h+='<button class="ts-b" data-b="'+b.id+'" style="left:'+sl.x+'%;top:'+sl.y+'%;width:'+w+'%;z-index:'+sl.z+';animation-delay:'+(i*0.03)+'s">';
+    if(b.id==='home'&&currentUser) h+='<span class="ts-me">'+currentUser.name+'</span>';
+    h+=townImgOrIcon(b,Math.round(34*sl.sc),Math.round(120*sl.sc));
+    if(lv>1) h+='<span class="ts-lv">'+'★'.repeat(lv)+'</span>';
+    h+='</button>';
+  });
+  if(!any) h+='<div class="ts-empty">🌱 → 🏠</div>';
+  h+=decayScatter(dl);
+  return h+'</div>';
 }
 function effText(eff,mult){
   return Object.keys(eff).map(function(k){
@@ -2786,9 +2844,9 @@ function nisaHTML(){
   h+='<div class="nisa-sub">入れた分 '+Math.floor(n.prin).toLocaleString()+'　／　<b style="color:'+(gain>=0?'#2B8A3E':'#C92A2A')+'">'+(gain>=0?'+':'')+gain.toLocaleString()+'</b></div>';
   if(n.hist.length) h+='<div class="nisa-hist">'+n.hist.map(function(x){ return '<span class="'+(x.r>=0?'up':'dn')+'">'+(x.r>=0?'+':'')+x.r.toFixed(1)+'%</span>'; }).join('')+'</div>';
   h+='<div class="nisa-row">';
-  [10,50,100].forEach(function(v){ h+='<button class="nisa-btn" data-nisa="in'+v+'"'+(econ.coins<v?' disabled':'')+'>+'+v+'入れる</button>'; });
-  h+='</div><div class="nisa-row"><button class="nisa-btn out" data-nisa="out50"'+(bal<50?' disabled':'')+'>50引き出す</button><button class="nisa-btn out" data-nisa="outall"'+(bal<1?' disabled':'')+'>ぜんぶ引き出す</button></div>';
-  h+='<div class="nisa-note">ミッションを達成した日に、残高が増えたり減ったりします（今の銀行Lv.'+lv+'：平均 +'+NISA_BASE[lv]+'%／日）。減る日もあるけど、長く続けるほど増えやすい！銀行をアップグレードすると増え方がアップ。</div></div>';
+  [10,50,100].forEach(function(v){ h+='<button class="nisa-btn" data-nisa="in'+v+'"'+(econ.coins<v?' disabled':'')+'>+'+v+'</button>'; });
+  h+='</div><div class="nisa-row"><button class="nisa-btn out" data-nisa="out50"'+(bal<50?' disabled':'')+'>−50</button><button class="nisa-btn out" data-nisa="outall"'+(bal<1?' disabled':'')+'>ぜんぶ出す</button></div>';
+  h+='<div class="nisa-note">🏦 Lv.'+lv+'　📈 平均 +'+NISA_BASE[lv]+'%／日（🎯達成日）</div></div>';
   return h;
 }
 function nisaAction(a){
@@ -2813,7 +2871,7 @@ function nisaGrow(){            // completeTask から呼ぶ（1日1回）
 function renderSetSizePicker(){
   if(!hasBuilding('library')){
     SET_SIZE=20;
-    return '<div class="lock-hint">🔒 マイ街に「図書館」を建てると、1セットを30問・50問に増やせます</div>';
+    return '<div class="lock-hint">🔒 🏛️ 図書館 → 30・50問</div>';
   }
   var cur=+localStorage.getItem('eiken_set_size')||20;
   if([20,30,50].indexOf(cur)<0) cur=20;
@@ -2836,7 +2894,7 @@ function bindSetSizePicker(el){
 var WL_POS=[['all','すべて'],['動','動詞'],['名','名詞'],['形','形容詞'],['副','副詞'],['熟語','熟語'],['other','その他']];
 function renderWordFilter(box,f,refresh){
   if(!hasBuilding('bookstore')){
-    box.innerHTML='<div class="lock-hint">🔒 マイ街に「本屋」を建てると、品詞やまちがいノートで絞り込めます</div>';
+    box.innerHTML='<div class="lock-hint">🔒 📚 本屋 → しぼりこみ</div>';
     return;
   }
   var h='<div class="chip-row">';
@@ -2868,7 +2926,7 @@ function applyWordFilter(pool,f){
 var POS_NAMES={'動':'動詞','名':'名詞','形':'形容詞','副':'副詞','熟語':'熟語','前':'前置詞','接':'接続詞','代名':'代名詞','助動':'助動詞','疑':'疑問詞','冠':'冠詞','他':'その他','':'その他'};
 function renderTestAnalysis(){
   if(!testState||!testState.log||!testState.log.length) return '';
-  if(!hasBuilding('prince')) return '<div class="lock-hint" style="margin-top:12px">🔒 マイ街に「プリンス進学院」を建てると、品詞別の詳しい分析が見られます</div>';
+  if(!hasBuilding('prince')) return '<div class="lock-hint" style="margin-top:12px">🔒 👑 プリンス進学院 → 品詞別分析</div>';
   var g={};
   testState.log.forEach(function(r){
     var k=POS_NAMES[r.pos]||'その他';
@@ -3292,7 +3350,6 @@ function voiceAnswer(id,alts){
   } else {
     score.total++;
     voice.wrong.push({word:item[0],meaning:item[1],heard:heard});
-    if(alts.length) addMistake(item[0],item[1],g);   // 聞き取れなかっただけの時はまちがいノートに入れない
     playWrong();
   }
   updateScore();
