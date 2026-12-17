@@ -245,6 +245,53 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .town-sky2.has-img{text-shadow:0 1px 3px rgba(0,0,0,.45);background-size:cover!important;background-position:center 75%!important}
 .town-skyline img{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .map-box{position:relative;margin:8px -6px 0}
+.rk-atk{border:none;background:#FFE3E3;border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer;flex-shrink:0}
+.map-flag{position:absolute;width:6%;transform:translate(-30%,-95%);line-height:0;pointer-events:none;animation:wobble 2.4s ease-in-out infinite}
+.map-flag img{width:100%!important;height:auto!important}
+.map-flag small{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:7px;line-height:1;background:#C92A2A;color:#fff;padding:1px 3px;border-radius:4px;white-space:nowrap}
+.mode-card[data-mode="battle"]{background:linear-gradient(135deg,#FFE3E3,#FFC9C9);color:#A61E1E}
+.bt-pic{display:inline-block;vertical-align:middle;object-fit:contain}
+.bt-empty{text-align:center;color:#aaa;padding:36px 0;font-size:14px}
+.bt-head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#FFF5F5,#FFE3E3);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.bt-type{display:flex;align-items:center;gap:8px}.bt-type b{font-size:17px;color:#333}
+.bt-head-r{text-align:right}.bt-pow{font-size:20px;font-weight:900;color:#C92A2A}.bt-tk{font-size:15px;font-weight:800;color:#555;margin-top:2px}
+.bt-warn{background:#F1F3F5;border-radius:10px;padding:6px 10px;font-size:12px;color:#555;margin-bottom:8px;text-align:center}
+.bt-hint{text-align:center;font-size:12px;color:#999;margin-bottom:8px}
+.bt-det{margin:6px 0 10px}.bt-det summary{cursor:pointer;font-weight:800;font-size:13px;color:#555;padding:6px 2px}
+.bt-chart{display:flex;flex-direction:column;gap:6px;padding:6px 0}.bt-chart.img{align-items:center}.bt-chart.img img{width:100%!important;max-width:340px;height:auto!important}
+.bt-ch-row{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#333;flex-wrap:wrap}.bt-ch-row small{width:100%;padding-left:36px;color:#888;font-weight:400;font-size:11px;margin-top:-4px}
+.bt-ch-arr{color:#E03131}
+.bt-sec{font-size:13px;font-weight:900;color:#333;margin:12px 2px 6px}
+.bt-inc{display:flex;align-items:center;justify-content:space-between;background:#EBFBEE;border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+.bt-inc.lost{background:#FFF5F5}
+.bt-rv{border:none;background:#E03131;color:#fff;font-weight:800;border-radius:16px;padding:6px 12px;font-size:12px;cursor:pointer}
+.bt-op{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid #f1f3f5;border-radius:14px;padding:8px 10px;margin-bottom:6px;cursor:pointer;text-align:left}
+.bt-op:disabled{opacity:.45}
+.bt-op-m{flex:1;min-width:0;display:flex;flex-direction:column}.bt-op-m b{font-size:14px;color:#222}.bt-op-m small{font-size:11px;color:#888}
+.bt-aff{font-size:11px;font-weight:900;border-radius:10px;padding:2px 7px}.bt-aff.up{background:#FFE8CC;color:#D9480F}.bt-aff.dn{background:#E7F5FF;color:#1864AB}
+.bt-op-go{font-size:20px}
+.bt-back{border:none;background:#f1f3f5;border-radius:16px;padding:4px 12px;font-size:13px;cursor:pointer;margin-bottom:6px}
+.bt-vs{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 10px}
+.bt-side{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}.bt-side b{font-size:14px;margin-top:2px}.bt-side small{font-size:11px;color:#888}
+.bt-vs-mid{font-size:30px}
+.bt-affline{text-align:center;font-size:12px;color:#555;margin:4px 0}.bt-affline.up{color:#D9480F;font-weight:800}.bt-affline.dn{color:#1864AB;font-weight:800}
+.bt-strats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.bt-st{border:2px solid #eee;background:#fff;border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+.bt-st span{font-size:20px}.bt-st b{font-size:11px}.bt-st small{font-size:10px;color:#888}
+.bt-st.on{border-color:#E03131;background:#FFF5F5}
+.bt-go{background:#E03131!important;margin-top:12px}.bt-go:disabled{background:#ccc!important}
+.bt-round{border-radius:12px;padding:8px 10px;margin-bottom:8px;animation:rise .4s ease-out both}
+.bt-round.win{background:#FFF4E6}.bt-round.lose{background:#F1F3F5}
+.bt-r-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:5px}
+.bt-round.win .bt-r-top b{color:#E8590C}.bt-round.lose .bt-r-top b{color:#868E96}
+.bt-r-bar{display:flex;height:22px;border-radius:11px;overflow:hidden;font-size:11px;font-weight:900;color:#fff}
+.bt-r-bar .a{background:#E03131;display:flex;align-items:center;padding-left:8px;min-width:30px}.bt-r-bar .d{flex:1;background:#1C7ED6;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.bt-final{text-align:center;padding:12px 0 6px;animation:rise .5s ease-out both}.bt-f-t{font-size:26px;font-weight:900}.bt-final.win .bt-f-t{color:#E8590C}.bt-final.lose .bt-f-t{color:#495057}
+.bt-f-s{font-size:14px;font-weight:700;color:#555;margin-top:4px}
+.bt-alert{display:flex;align-items:center;gap:8px;background:#EBFBEE;border:2px solid #B2F2BB;border-radius:14px;padding:10px 12px;margin:0 0 12px;cursor:pointer}
+.bt-alert.lost{background:#FFF5F5;border-color:#FFC9C9}
+.bt-al-ic{font-size:22px}.bt-al-tx{flex:1;font-size:13px}.bt-al-go{font-size:12px;font-weight:900;color:#E03131}
+
 .map-wrap{overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#CFE8FF,#EEF7FF)}
 .town-head.decay1 .map-wrap{background:linear-gradient(180deg,#C9D6E3,#E6ECF2)}
 .town-head.decay2 .map-wrap{background:linear-gradient(180deg,#A9AEB6,#CFCFD2)}
@@ -505,11 +552,15 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
       <div><div class="mode-title">100問テスト　8分間</div>
       <div class="mode-desc">🎯 95点〜 → <span class="pp-slot"></span>+100</div></div>
     </div>
-    <div class="mode-card" data-mode="town">
+    <div class="mode-card mini" data-mode="town">
       <div class="mode-icon">🏙️</div>
       <div class="mode-title">マイ街</div>
     </div>
-    <div class="mode-card" data-mode="ranking">
+    <div class="mode-card mini" data-mode="battle">
+      <div class="mode-icon">⚔️</div>
+      <div class="mode-title">街バトル</div>
+    </div>
+    <div class="mode-card mini" data-mode="ranking">
       <div class="mode-icon">🏆</div>
       <div class="mode-title">ランキング</div>
     </div>
@@ -607,6 +658,7 @@ document.querySelectorAll('.login-grade-btn').forEach(function(btn){
 document.querySelectorAll('.mode-card').forEach(function(card){
   card.addEventListener('click',function(){
     mode=this.dataset.mode;
+    if(mode==='battle'&&typeof bt!=='undefined'){ bt.list=null; bt.sel=null; bt.res=null; }
     document.querySelectorAll('.mode-card').forEach(function(c){c.classList.remove('active');});
     this.classList.add('active');
     qIdx=0;answered=false;renderContent();
@@ -644,6 +696,7 @@ function renderContent(){
   else if(mode==='wordlist') renderWordList(el);
   else if(mode==='ranking') renderRanking(el);
   else if(mode==='town') renderTown(el);
+  else if(mode==='battle') renderBattle(el);
   else renderStats(el);
 }
 
@@ -865,6 +918,7 @@ function checkVocab(btn, correct, item, el){
   if(ok){ score.correct++; vocabSet.correct++; removeMistake(item[0], grade); addCoins(1); window._vcombo=(window._vcombo||0)+1; }
   else { vocabSet.wrongList.push({word:item[0], meaning:correct}); addMistake(item[0], correct, grade); window._vcombo=0; }
   if(ok&&typeof missionEvent==='function'){ missionEvent('vok'); missionEvent('vcombo',window._vcombo); }
+  if(ok&&typeof btOnCorrect==='function') btOnCorrect();
   updateScore();
   document.querySelectorAll('.choice-btn').forEach(function(b){
     b.classList.add('disabled');
@@ -1900,6 +1954,7 @@ function renderRanking(el){
         html+='<div style="font-size:11px;color:#aaa;margin-top:1px">'+(gnames[d.grade]||d.grade)+'</div>';
         html+='</div>';
         html+='<div style="font-size:17px;font-weight:700;color:'+(rank===1?'#BA7517':rank<=3?'#555':'#185FA5')+'">'+valueLabel(d)+'</div>';
+        if(!isSelf&&currentUser&&!currentUser.isGuest) html+='<button class="rk-atk" onclick="btFromRanking(\''+d.uid+'\')" title="攻める">⚔️</button>';
         html+='</div>';
       });
       return html;
@@ -2106,6 +2161,7 @@ function doLogout(){
 // ---- お知らせ（新しいものを上に追加する） ----
 var NEWS=[
   {date:'2026-12-16', title:'🎁 レベルごほうび＆新しいミッション', body:'単語・熟語の各レベルを50%進めると+30、コンプリートで+80プリポ！今日のミッションは毎日内容が変わります（1日1回チェンジOK）。続けるほど達成ごほうびがアップ。'},
+  {date:'2026-12-17', title:'⚔️ 街バトルが始まりました', body:'ほかの生徒の街に攻め込めます。街のタイプには相性があり、3つの戦いのうち2勝すれば勝利。勝つと相手の街に旗が立ち、プリポを少しもらえます。出撃チケットは、今日のミッション達成と4択20問正解でもらえます（1日3枚まで）。サボって街が荒れると守りが弱くなるので注意！'},
   {date:'2026-12-17', title:'🏠 自分の家が建てられるように', body:'マイ街に「自分の家」が登場。建てた建物は街の景色に自動で並び、サボると景色が荒れていきます。100問テストとまちがいノートに「終了」ボタンも付きました。'},
   {date:'2026-12-16', title:'🏦 銀行と「つみたてNISA」が登場', body:'マイ街に銀行・牛角・la ohana・蕎麦屋・ガソリンスタンド・エニタイムフィットネスが仲間入り。銀行を建てるとプリポを運用できます。'},
   {date:'2026-12-16', title:'🎤 音声モードが聞き取りやすく', body:'聞き取り中は画面がオレンジに光り、声が届くと緑に変わります。話した言葉がその場で表示されるので、ちゃんと聞こえているか分かります。'},
@@ -2207,7 +2263,9 @@ function normTown(t){
   var n=(t.nisa&&typeof t.nisa==='object')?t.nisa:{};
   return {levels:levels, eikenRewards:Array.isArray(t.eikenRewards)?t.eikenRewards:[],
     ms:(t.ms&&typeof t.ms==='object')?t.ms:{},                                   // レベル達成ボーナスの受け取り記録
-    nisa:{bal:+n.bal||0, prin:+n.prin||0, last:n.last||'', hist:Array.isArray(n.hist)?n.hist.slice(-7):[]}};
+    nisa:{bal:+n.bal||0, prin:+n.prin||0, last:n.last||'', hist:Array.isArray(n.hist)?n.hist.slice(-7):[]},
+    bt:(t.bt&&typeof t.bt==='object')?t.bt:null,                                 // 街バトルの出撃チケット
+    bp:Array.isArray(t.bp)?t.bp.slice(-200):[]};                                // 差し引き済みの対戦記録
 }
 function econLoadLocal(){
   var st=store();
@@ -2280,6 +2338,7 @@ function econInit(cloud){
   renderMission();
   if(mode==='town') renderContent();
   if(items.length) showBonus(items,sum,false);
+  if(typeof btSyncIncoming==='function'&&!currentUser.isGuest) setTimeout(btSyncIncoming,800);
 }
 
 // ---- 今日のミッション（毎日1つ。日によって内容が変わる） ----
@@ -2357,6 +2416,7 @@ function completeTask(what,quiet){
   var before=stageIndex(econ.total);
   econ.coins+=sum; econ.total+=sum;
   var ng=nisaGrow();
+  if(typeof btEarn==='function') btEarn(1,true);
   econSave(true);
   updateUserBar(true);
   renderMission();
@@ -2831,6 +2891,10 @@ function townSceneHTML(dl){
     h+='</button>';
   });
   h+=mapDecay(dl);
+  (window._btFlags||[]).slice(0,6).forEach(function(f,k){
+    var r=[[2,1],[5,4],[1,5],[6,2],[4,2],[2,6]][k], c=mapXY(r[0],r[1]), p=mapPct(c.x,c.y);
+    h+='<span class="map-flag" style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;z-index:'+(12+r[0]+r[1])+'">'+townPic(['battle_flag'],'🚩',16,'',false,40)+'<small>'+f.name+'</small></span>';
+  });
   h+='</div></div><button class="map-zoom" onclick="townZoom()">'+(zoom?'➖':'🔍')+'</button>';
   return '<div class="map-box">'+h+'</div>';
 }
@@ -3911,6 +3975,286 @@ function gradeCheckButtonHTML(){
 function bindGradeCheckButton(el){
   var b=el.querySelector('#gc-open'); if(b) b.onclick=function(){ openGradeChooser({}); };
 }
+// ==== ⚔️ 街バトル ====
+// 街のタイプ（一番伸ばした指標で決まる）と相性、3ラウンド制。攻めた側が少し有利。
+// 対戦記録は battles コレクションに残し、他の生徒の users データは書き換えない。
+var BT_TYPES={
+  gakuen:{name:'学園都市',   icon:'🎓', img:'type_gakuen'},
+  shogyo:{name:'商業都市',   icon:'💰', img:'type_shogyo'},
+  enta:  {name:'エンタメ都市',icon:'🎉', img:'type_enta'},
+  midori:{name:'緑の都',     icon:'🌳', img:'type_midori'},
+  jousai:{name:'城塞都市',   icon:'🛡️', img:'type_jousai'},
+  none:  {name:'ふつうの街', icon:'🏘️', img:'type_none'}
+};
+var BT_BEATS={gakuen:'shogyo',shogyo:'enta',enta:'midori',midori:'jousai',jousai:'gakuen'};
+var BT_WHY={gakuen:'頭脳で取引を見抜く',shogyo:'お金で人気施設を買い取る',enta:'楽しさで住民を引き抜く',
+            midori:'森に入ると守りの兵が迷う',jousai:'頭脳だけでは守りを崩せない'};
+var BT_CATS=[
+  {k:'brain',name:'頭脳戦',icon:'🎓',type:'gakuen',v:function(s){return s.ac;}},
+  {k:'econ', name:'経済戦',icon:'💰',type:'shogyo',v:function(s){return (s.ri+s.cv)/2;}},
+  {k:'pop',  name:'人気戦',icon:'🎉',type:'enta',  v:function(s){return s.hp;}},
+  {k:'nat',  name:'自然戦',icon:'🌳',type:'midori',v:function(s){return s.na;}},
+  {k:'def',  name:'防衛戦',icon:'🛡️',type:'jousai',v:function(s){return (s.sa+s.he)/2;}}
+];
+var BT_TICKET_MAX=3, BT_VOK_PER_TICKET=20, BT_RECV_MAX=5, BT_LOOT_RATE=0.05, BT_LOOT_MAX=20;
+var BT_ATK=1.05, BT_REV=1.12, BT_AFF=1.25, BT_LUCK=[0.7,1.3], BT_DECAY_MUL=[1,0.9,0.8,0.7], BT_FLAG_MS=24*3600*1000;
+
+function btCat(k){ return BT_CATS.filter(function(c){return c.k===k;})[0]; }
+function btPic(key,emoji,px){ return townPic([key],emoji,Math.round(px*0.6),'bt-pic',false,px); }
+function btDecayFrom(last){
+  if(!last) return 0;
+  var d=parseDay(last); if(!d) return 0;
+  var n=new Date(), today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var miss=Math.max(0,Math.round((today-d)/86400000)-1), lv=0;
+  DECAY_DAYS.forEach(function(x,i){ if(miss>=x) lv=i+1; });
+  return lv;
+}
+function btStatsFrom(levels,decay){
+  var raw={}; TOWN_STATS.forEach(function(s){raw[s.k]=0;});
+  BUILDINGS.forEach(function(b){ var lv=(levels&&levels[b.id])||0; if(!lv) return; Object.keys(b.eff).forEach(function(k){ raw[k]+=b.eff[k]*lv; }); });
+  var pen=DECAY_PENALTY[decay]||0, out={};
+  TOWN_STATS.forEach(function(s){ out[s.k]=Math.max(0,Math.min(100,TOWN_BASE+raw[s.k]*2-pen)); });
+  return out;
+}
+function btType(st){
+  var vals=BT_CATS.map(function(c){return c.v(st);}), mx=Math.max.apply(null,vals), mn=Math.min.apply(null,vals);
+  if(mx-mn<6) return 'none';
+  return BT_CATS[vals.indexOf(mx)].type;
+}
+function btPower(st){ return Math.round(BT_CATS.reduce(function(a,c){return a+c.v(st);},0)/BT_CATS.length); }
+function btAff(a,b){ return BT_BEATS[a]===b?1:(BT_BEATS[b]===a?-1:0); }   // 1:有利 -1:不利
+function btMe(){
+  var st=townStats(), dl=townDecay();
+  return {uid:currentUser.uid,name:currentUser.name,st:st,type:btType(st),decay:dl,power:btPower(st),coins:econ.coins};
+}
+function btFromDoc(uid,d){
+  var t=normTown(d.town), dl=btDecayFrom(d.lastTaskDay||''), st=btStatsFrom(t.levels,dl);
+  return {uid:uid,name:d.name||'名無し',grade:d.grade||'',st:st,type:btType(st),decay:dl,power:btPower(st),
+          coins:+d.coins||0,active:+d.econUpdatedAt||0,built:Object.keys(t.levels).filter(function(k){return t.levels[k]>0;}).length};
+}
+// ---- 出撃チケット ----
+function btState(){
+  var t=townX(), today=dayStr(new Date());
+  if(!t.bt||t.bt.day!==today) t.bt={day:today,earn:0,used:0,vok:0};
+  return t.bt;
+}
+function btTickets(){ var b=btState(); return Math.max(0,b.earn-b.used); }
+function btEarn(n,quiet){
+  if(!econ||!currentUser||currentUser.isGuest) return;
+  var b=btState(); if(b.earn>=BT_TICKET_MAX) return;
+  b.earn=Math.min(BT_TICKET_MAX,b.earn+n); econSave();
+  if(!quiet) showToast('⚔️ 出撃チケット +1（'+btTickets()+'枚）');
+}
+function btOnCorrect(){
+  if(!econ||!currentUser||currentUser.isGuest) return;
+  var b=btState(); b.vok++;
+  if(b.vok%BT_VOK_PER_TICKET===0) btEarn(1); else econSave();
+}
+// ---- 戦い ----
+function btFight(me,op,strat,revenge){
+  var bonus=revenge?BT_REV:BT_ATK, aAff=btAff(me.type,op.type)>0?BT_AFF:1, dAff=btAff(op.type,me.type)>0?BT_AFF:1;
+  var used=[strat], dBest=BT_CATS.slice().sort(function(x,y){return y.v(op.st)-x.v(op.st);}).filter(function(c){return c.k!==strat;})[0].k;
+  used.push(dBest);
+  var rest=BT_CATS.filter(function(c){return used.indexOf(c.k)<0;}); used.push(rest[Math.floor(Math.random()*rest.length)].k);
+  var rounds=used.map(function(k,i){
+    var c=btCat(k), luck=function(){return BT_LUCK[0]+Math.random()*(BT_LUCK[1]-BT_LUCK[0]);};
+    var a=Math.max(5,c.v(me.st))*aAff*bonus*BT_DECAY_MUL[me.decay]*luck();
+    var d=Math.max(5,c.v(op.st))*dAff*BT_DECAY_MUL[op.decay]*luck();
+    return {c:k,a:Math.round(a),d:Math.round(d),w:a>=d?'a':'d',by:['atk','def','rnd'][i]};
+  });
+  var wins=rounds.filter(function(r){return r.w==='a';}).length, win=wins>=2;
+  return {rounds:rounds,win:win,loot:win?Math.min(BT_LOOT_MAX,Math.floor(op.coins*BT_LOOT_RATE)):0,aAff:aAff>1,dAff:dAff>1};
+}
+// ---- データ ----
+var bt={list:null,today:null,incoming:[],loading:false,sel:null,strat:null,rev:null};
+function btLoad(cb){
+  if(!window.db||!canSync()){ cb&&cb(false); return; }
+  bt.loading=true;
+  var today=dayStr(new Date()), weekAgo=Date.now()-7*86400000;
+  Promise.all([
+    db.collection('users').get(),
+    db.collection('battles').where('day','==',today).get(),
+    db.collection('battles').where('d','==',currentUser.uid).get()
+  ]).then(function(r){
+    var list=[]; r[0].forEach(function(doc){
+      var d=doc.data(); if(doc.id===currentUser.uid||doc.id==='guest'||!d) return;
+      var o=btFromDoc(doc.id,d); if(o.active<weekAgo) return;
+      list.push(o);
+    });
+    bt.list=list;
+    bt.today=r[1].docs.map(function(x){var v=x.data();v.id=x.id;return v;});
+    bt.incoming=r[2].docs.map(function(x){var v=x.data();v.id=x.id;return v;}).sort(function(a,b){return b.at-a.at;});
+    bt.loading=false; btApplyIncoming(); cb&&cb(true);
+  }).catch(function(e){ console.warn('バトル読み込みエラー',e); bt.loading=false; cb&&cb(false); });
+}
+// 攻められて負けた分のプリポは、守った側の端末で差し引く（他人のデータは書き換えない）
+function btApplyIncoming(){
+  if(!econ) return;
+  var t=townX(); if(!Array.isArray(t.bp)) t.bp=[];
+  var lost=0;
+  bt.incoming.forEach(function(b){
+    if(b.win&&b.loot>0&&t.bp.indexOf(b.id)<0){ var l=Math.min(b.loot,econ.coins); econ.coins-=l; lost+=l; t.bp.push(b.id); }
+  });
+  t.bp=t.bp.slice(-200);
+  if(lost){ econSave(true); updateUserBar(); }
+  window._btFlags=bt.incoming.filter(function(b){return b.win&&Date.now()-b.at<BT_FLAG_MS;}).map(function(b){return {name:b.an};});
+  btRenderAlert();
+}
+function btSyncIncoming(){
+  if(!window.db||!canSync()) return;
+  db.collection('battles').where('d','==',currentUser.uid).get().then(function(s){
+    bt.incoming=s.docs.map(function(x){var v=x.data();v.id=x.id;return v;}).sort(function(a,b){return b.at-a.at;});
+    btApplyIncoming();
+    if(mode==='town'||mode==='battle') renderContent();
+  }).catch(function(){});
+}
+function btSeen(){ try{return JSON.parse(store().getItem('eiken_bt_seen')||'[]');}catch(e){return [];} }
+function btRevengeTarget(b){ return Date.now()-b.at<BT_FLAG_MS && !btDoneToday(b.a); }
+function btDoneToday(uid){ return (bt.today||[]).some(function(x){return x.a===currentUser.uid&&x.d===uid;}); }
+function btRecvToday(uid){ return (bt.today||[]).filter(function(x){return x.d===uid;}).length; }
+function btRenderAlert(){
+  var box=document.getElementById('bt-alert');
+  if(!box){ var mb=document.getElementById('mission-box'); if(!mb) return; box=document.createElement('div'); box.id='bt-alert'; mb.parentNode.insertBefore(box,mb.nextSibling); }
+  if(!currentUser||currentUser.isGuest){ box.innerHTML=''; return; }
+  var seen=btSeen(), news=bt.incoming.filter(function(b){return seen.indexOf(b.id)<0&&Date.now()-b.at<3*86400000;});
+  if(!news.length){ box.innerHTML=''; return; }
+  var b=news[0];
+  box.innerHTML='<div class="bt-alert'+(b.win?' lost':'')+'" onclick="btOpenFromAlert()"><span class="bt-al-ic">'+(b.win?'🚩':'🛡️')+'</span>'
+    +'<span class="bt-al-tx"><b>'+b.an+'</b> ⚔️ '+(b.win?'負けた… −'+b.loot:'守りきった！')+(news.length>1?' <small>+'+(news.length-1)+'</small>':'')+'</span>'
+    +(b.win?'<span class="bt-al-go">リベンジ ▶</span>':'<span class="bt-al-go">▶</span>')+'</div>';
+}
+function btOpenFromAlert(){
+  var seen=btSeen(); bt.incoming.forEach(function(b){ if(seen.indexOf(b.id)<0) seen.push(b.id); });
+  try{ store().setItem('eiken_bt_seen',JSON.stringify(seen.slice(-300))); }catch(e){}
+  btRenderAlert(); openBattle();
+}
+function openBattle(uid){
+  mode='battle'; bt.sel=uid||null; bt.res=null;
+  document.querySelectorAll('.mode-card').forEach(function(c){ c.classList.toggle('active', c.dataset.mode==='battle'); });
+  renderContent();
+  var ca=document.getElementById('content-area'); if(ca&&ca.scrollIntoView) ca.scrollIntoView({behavior:'smooth',block:'start'});
+}
+// ---- 画面 ----
+function btTypeBadge(type,px){
+  var t=BT_TYPES[type]; return '<span class="bt-type">'+btPic(t.img,t.icon,px||40)+'<b>'+t.name+'</b></span>';
+}
+function btAffChart(){
+  var order=['gakuen','shogyo','enta','midori','jousai'], h='<div class="bt-chart">';
+  if(townSrc('type_chart')) return '<div class="bt-chart img">'+btPic('type_chart','',300)+'</div>';
+  order.forEach(function(k,i){
+    var t=BT_TYPES[k], n=BT_TYPES[order[(i+1)%5]];
+    h+='<div class="bt-ch-row">'+btPic(t.img,t.icon,30)+'<span>'+t.name+'</span><span class="bt-ch-arr">▶</span>'+btPic(n.img,n.icon,30)+'<span>'+n.name+'</span><small>'+BT_WHY[k]+'</small></div>';
+  });
+  return h+'</div>';
+}
+function renderBattle(el){
+  if(!currentUser||currentUser.isGuest||!econ){ el.innerHTML='<div class="bt-empty">🔒 ログインすると街バトルができます</div>'; return; }
+  if(bt.res){ renderBattleResult(el); return; }
+  if(!bt.list){
+    el.innerHTML='<div class="bt-empty">⚔️ …</div>';
+    if(!bt.loading) btLoad(function(ok){ if(mode==='battle'){ if(!ok){ el.innerHTML='<div class="bt-empty">読み込みに失敗しました</div>'; return;} renderBattle(el);} });
+    return;
+  }
+  if(bt.sel){ renderBattlePrep(el); return; }
+  var me=btMe(), tk=btTickets(), h='';
+  h+='<div class="bt-head">'+btTypeBadge(me.type,56)+'<div class="bt-head-r"><div class="bt-pow">⚔️ '+me.power+'</div>'
+    +'<div class="bt-tk">'+btPic('battle_ticket','🎫',22)+' ×'+tk+'</div></div></div>';
+  if(me.decay) h+='<div class="bt-warn">'+DECAY_INFO[me.decay].icon+' 🛡️ ×'+BT_DECAY_MUL[me.decay]+'</div>';
+  if(!tk) h+='<div class="bt-hint">🎫 = 🎯 / ✏️×'+BT_VOK_PER_TICKET+'</div>';
+  h+='<details class="bt-det"><summary>🔁 相性</summary>'+btAffChart()+'</details>';
+  // 攻められた記録
+  var inc=bt.incoming.filter(function(b){return Date.now()-b.at<3*86400000;}).slice(0,5);
+  if(inc.length){
+    h+='<div class="bt-sec">🛡️</div>';
+    inc.forEach(function(b){
+      var can=b.win&&btRevengeTarget(b)&&!b.rvDone;
+      h+='<div class="bt-inc'+(b.win?' lost':'')+'"><span>'+(b.win?'🚩':'🛡️')+' <b>'+b.an+'</b> '+(b.win?'−'+b.loot:'✓')+'</span>'
+        +(can?'<button class="bt-rv" data-rv="'+b.id+'" data-u="'+b.a+'">リベンジ</button>':'')+'</div>';
+    });
+  }
+  // 対戦相手
+  var list=bt.list.slice().sort(function(a,b){return Math.abs(a.power-me.power)-Math.abs(b.power-me.power);});
+  h+='<div class="bt-sec">⚔️</div>';
+  if(!list.length) h+='<div class="bt-empty" style="padding:16px">—</div>';
+  list.forEach(function(o,i){
+    if(i===3) h+='<details class="bt-det"><summary>👥 +'+(list.length-3)+'</summary>';
+    h+=btOpRow(o,me,tk);
+  });
+  if(list.length>3) h+='</details>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-op]').forEach(function(b){ b.addEventListener('click',function(){ bt.sel=this.dataset.op; bt.rev=null; bt.strat=null; renderBattle(el); }); });
+  el.querySelectorAll('[data-rv]').forEach(function(b){ b.addEventListener('click',function(){ bt.sel=this.dataset.u; bt.rev=this.dataset.rv; bt.strat=null; renderBattle(el); }); });
+}
+function btOpRow(o,me,tk){
+  var aff=btAff(me.type,o.type), done=btDoneToday(o.uid), full=btRecvToday(o.uid)>=BT_RECV_MAX;
+  return '<button class="bt-op" data-op="'+o.uid+'"'+(done||full?' disabled':'')+'>'
+    +btPic(BT_TYPES[o.type].img,BT_TYPES[o.type].icon,44)
+    +'<span class="bt-op-m"><b>'+o.name+'</b><small>'+BT_TYPES[o.type].name+'　⚔️ '+o.power+(o.decay?' '+DECAY_INFO[o.decay].icon:'')+'</small></span>'
+    +(aff>0?'<span class="bt-aff up">有利</span>':aff<0?'<span class="bt-aff dn">不利</span>':'')
+    +'<span class="bt-op-go">'+(done?'✓':full?'🛡️':'⚔️')+'</span></button>';
+}
+function renderBattlePrep(el){
+  var o=(bt.list||[]).filter(function(x){return x.uid===bt.sel;})[0];
+  if(!o){ bt.sel=null; el.innerHTML='<div class="bt-empty">この相手とは今は対決できません（1週間勉強していない人）</div><button class="next-btn" onclick="bt.sel=null;renderContent()">◀</button>'; return; }
+  var me=btMe(), tk=btTickets(), aff=btAff(me.type,o.type), done=btDoneToday(o.uid), full=btRecvToday(o.uid)>=BT_RECV_MAX;
+  if(!bt.strat) bt.strat=BT_CATS.slice().sort(function(a,b){return b.v(me.st)-a.v(me.st);})[0].k;
+  var h='<button class="bt-back" onclick="bt.sel=null;bt.rev=null;renderContent()">◀</button>';
+  h+='<div class="bt-vs"><div class="bt-side">'+btPic(BT_TYPES[me.type].img,BT_TYPES[me.type].icon,84)+'<b>'+me.name+'</b><small>'+BT_TYPES[me.type].name+'</small></div>'
+    +'<div class="bt-vs-mid">'+btPic('battle_vs','⚔️',56)+'</div>'
+    +'<div class="bt-side">'+btPic(BT_TYPES[o.type].img,BT_TYPES[o.type].icon,84)+'<b>'+o.name+'</b><small>'+BT_TYPES[o.type].name+'</small></div></div>';
+  if(aff>0) h+='<div class="bt-affline up">🔥 有利 ×'+BT_AFF+'　'+BT_WHY[me.type]+'</div>';
+  else if(aff<0) h+='<div class="bt-affline dn">💦 不利　相手は ×'+BT_AFF+'（'+BT_WHY[o.type]+'）</div>';
+  h+='<div class="bt-affline">⚔️ ×'+(bt.rev?BT_REV+'（リベンジ）':BT_ATK)+(me.decay?'　'+DECAY_INFO[me.decay].icon+' ×'+BT_DECAY_MUL[me.decay]:'')+(o.decay?'　相手 '+DECAY_INFO[o.decay].icon+' ×'+BT_DECAY_MUL[o.decay]:'')+'</div>';
+  h+='<div class="bt-sec">第1戦の作戦</div><div class="bt-strats">';
+  BT_CATS.forEach(function(c){
+    h+='<button class="bt-st'+(bt.strat===c.k?' on':'')+'" data-st="'+c.k+'"><span>'+c.icon+'</span><b>'+c.name+'</b><small>'+Math.round(c.v(me.st))+' : '+Math.round(c.v(o.st))+'</small></button>';
+  });
+  h+='</div>';
+  var why=done?'今日はもう対決しました':full?'今日はもう守りでいっぱいです':!tk?'🎫 がありません':'';
+  h+='<button class="next-btn bt-go" id="bt-go"'+(why?' disabled':'')+'>'+(why||'出撃！ 🎫−1')+'</button>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-st]').forEach(function(b){ b.addEventListener('click',function(){ bt.strat=this.dataset.st; renderBattle(el); }); });
+  var go=document.getElementById('bt-go'); if(go&&!why) go.addEventListener('click',function(){ btAttack(o,el); });
+}
+function btAttack(o,el){
+  var me=btMe(), b=btState();
+  if(btTickets()<1||btDoneToday(o.uid)) return;
+  var r=btFight(me,o,bt.strat,!!bt.rev);
+  b.used++;
+  if(r.loot) econ.coins+=r.loot;
+  var rec={a:me.uid,an:me.name,d:o.uid,dn:o.name,day:dayStr(new Date()),at:Date.now(),win:r.win,loot:r.loot,
+           rounds:r.rounds,at_t:me.type,dt:o.type,rv:bt.rev||''};
+  bt.today=(bt.today||[]).concat([rec]);
+  if(bt.rev) bt.incoming.forEach(function(x){ if(x.id===bt.rev) x.rvDone=true; });
+  econSave(true); updateUserBar(true);
+  if(canSync()) db.collection('battles').add(rec).catch(function(e){console.warn('対戦記録エラー',e);});
+  bt.res={me:me,op:o,r:r,step:0}; bt.sel=null; bt.rev=null;
+  renderBattle(el);
+}
+function renderBattleResult(el){
+  var R=bt.res, r=R.r, h='<div class="bt-vs small"><div class="bt-side">'+btPic(BT_TYPES[R.me.type].img,BT_TYPES[R.me.type].icon,56)+'<b>'+R.me.name+'</b></div>'
+    +'<div class="bt-vs-mid">'+btPic('battle_vs','⚔️',40)+'</div><div class="bt-side">'+btPic(BT_TYPES[R.op.type].img,BT_TYPES[R.op.type].icon,56)+'<b>'+R.op.name+'</b></div></div>';
+  var label={atk:'⚔️ 第1戦',def:'🛡️ 第2戦',rnd:'🎲 第3戦'};
+  r.rounds.forEach(function(x,i){
+    if(i>=R.step) return;
+    var c=btCat(x.c), tot=x.a+x.d, aw=x.w==='a';
+    h+='<div class="bt-round '+(aw?'win':'lose')+'"><div class="bt-r-top"><span>'+label[x.by]+'　'+c.icon+' '+c.name+'</span><b>'+(aw?'勝ち':'負け')+'</b></div>'
+      +'<div class="bt-r-bar"><div class="a" style="width:'+(x.a/tot*100)+'%">'+x.a+'</div><div class="d">'+x.d+'</div></div></div>';
+  });
+  if(R.step>=3){
+    h+='<div class="bt-final '+(r.win?'win':'lose')+'">'+btPic(r.win?'battle_win':'battle_lose',r.win?'🏆':'💥',72)
+      +'<div class="bt-f-t">'+(r.win?'勝利！':'敗北…')+'</div>'
+      +(r.win?'<div class="bt-f-s">🚩 '+R.op.name+'　'+pripoIcon(16)+' +'+r.loot+'</div>':'<div class="bt-f-s">🎫 −1</div>')+'</div>';
+    h+='<button class="next-btn" onclick="bt.res=null;renderContent()">◀ もどる</button>';
+  }
+  el.innerHTML=h;
+  if(R.step<3) setTimeout(function(){ if(bt.res===R&&mode==='battle'){ R.step++; renderBattleResult(el); if(R.step===3&&typeof (r.win?playCorrect:playWrong)==='function') (r.win?playCorrect:playWrong)(); } },R.step===0?400:900);
+}
+// ランキングから攻める
+function btFromRanking(uid){ bt.list=null; openBattle(uid); }
+// ログイン後に攻められた記録を確認
+setInterval(function(){ if(currentUser&&!currentUser.isGuest&&econ&&document.visibilityState==='visible') btSyncIncoming(); },5*60*1000);
+
 </script>
 </body>
 </html>
