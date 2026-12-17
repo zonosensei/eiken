@@ -290,6 +290,27 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 .bt-f-s{font-size:14px;font-weight:700;color:#555;margin-top:4px}
 .bt-alert{display:flex;align-items:center;gap:8px;background:#EBFBEE;border:2px solid #B2F2BB;border-radius:14px;padding:10px 12px;margin:0 0 12px;cursor:pointer}
 .bt-alert.lost{background:#FFF5F5;border-color:#FFC9C9}
+.btp-ov{z-index:450;background:rgba(20,10,30,.6);animation:btpfade .25s}
+.btp-card{position:relative;width:100%;max-width:340px;background:#fff;border-radius:22px;padding:18px 16px 16px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:btppop .45s cubic-bezier(.2,1.4,.4,1),btpshake .5s .45s}
+.btp-card.lost{border:4px solid #FF6B6B}.btp-card.won{border:4px solid #51CF66}
+.btp-head{font-size:13px;font-weight:800;color:#fff;background:#E03131;display:inline-block;padding:3px 12px;border-radius:99px;letter-spacing:.1em}
+.btp-card.won .btp-head{background:#2F9E44}
+.btp-vs{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 6px}
+.btp-vs .nm{font-size:12px;font-weight:700;color:#495057;margin-top:2px}
+.btp-vs .x{font-size:22px;font-weight:900;color:#E03131}
+.btp-title{font-size:19px;font-weight:900;margin:4px 0}
+.btp-res{display:flex;align-items:center;justify-content:center;gap:6px;font-size:22px;font-weight:900;margin:6px 0}
+.btp-card.lost .btp-res{color:#E03131}.btp-card.won .btp-res{color:#2F9E44}
+.btp-rds{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.btp-rd{font-size:12px;font-weight:800;padding:4px 8px;border-radius:10px;background:#F1F3F5}
+.btp-rd.w{background:#D3F9D8;color:#2B8A3E}.btp-rd.l{background:#FFE3E3;color:#C92A2A}
+.btp-more{font-size:12px;color:#868E96;margin-bottom:8px}
+.btp-btns{display:flex;gap:8px}
+.btp-btns button{flex:1;border:none;border-radius:14px;padding:12px;font-size:15px;font-weight:800;cursor:pointer}
+.btp-rv{background:#E03131;color:#fff}.btp-ok{background:#E9ECEF;color:#343A40}
+@keyframes btpfade{from{opacity:0}to{opacity:1}}
+@keyframes btppop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes btpshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .bt-al-ic{font-size:22px}.bt-al-tx{flex:1;font-size:13px}.bt-al-go{font-size:12px;font-weight:900;color:#E03131}
 
 .map-wrap{overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#CFE8FF,#EEF7FF)}
@@ -4095,7 +4116,7 @@ function btApplyIncoming(){
   t.bp=t.bp.slice(-200);
   if(lost){ econSave(true); updateUserBar(); }
   window._btFlags=bt.incoming.filter(function(b){return b.win&&Date.now()-b.at<BT_FLAG_MS;}).map(function(b){return {name:b.an};});
-  btRenderAlert();
+  btRenderAlert(); setTimeout(btPopup,400);
 }
 function btSyncIncoming(){
   if(!window.db||!canSync()) return;
@@ -4120,10 +4141,40 @@ function btRenderAlert(){
     +'<span class="bt-al-tx"><b>'+b.an+'</b> ⚔️ '+(b.win?'負けた… −'+b.loot:'守りきった！')+(news.length>1?' <small>+'+(news.length-1)+'</small>':'')+'</span>'
     +(b.win?'<span class="bt-al-go">リベンジ ▶</span>':'<span class="bt-al-go">▶</span>')+'</div>';
 }
+// 攻められたら画面中央にポップアップ（1回の攻撃につき1回だけ）
+function btPopShown(){ try{return JSON.parse(store().getItem('eiken_bt_pop')||'[]');}catch(e){return [];} }
+function btMarkSeen(){
+  var seen=btSeen(), pop=btPopShown(); bt.incoming.forEach(function(b){ if(seen.indexOf(b.id)<0) seen.push(b.id); if(pop.indexOf(b.id)<0) pop.push(b.id); });
+  try{ store().setItem('eiken_bt_seen',JSON.stringify(seen.slice(-300))); store().setItem('eiken_bt_pop',JSON.stringify(pop.slice(-300))); }catch(e){}
+}
+function btBusy(){
+  return (voice&&voice.running) || (testState&&!testState.finished&&mode==='test100') || (function(g){return !!g&&g.style.display!=='none';})(document.getElementById('gc-overlay')) || !!document.getElementById('bt-pop');
+}
+function btPopup(){
+  if(!currentUser||currentUser.isGuest||!bt.incoming) return;
+  var pop=btPopShown(), news=bt.incoming.filter(function(b){return pop.indexOf(b.id)<0&&Date.now()-b.at<3*86400000;});
+  if(!news.length) return;
+  if(btBusy()){ clearTimeout(window._btPopT); window._btPopT=setTimeout(btPopup,3000); return; }
+  var b=news[0], lost=!!b.win, me=btMe(), myName='あなた';
+  var rds=(b.rounds||[]).map(function(r){ var c=btCat(r.c)||{icon:'⚔️'}, w=r.w==='d'; return '<span class="btp-rd '+(w?'w':'l')+'">'+c.icon+' '+(w?'勝':'負')+'</span>'; }).join('');
+  var at=BT_TYPES[b.at_t]||BT_TYPES.none, dt=BT_TYPES[me.type]||BT_TYPES.none;
+  var h='<div class="btp-card '+(lost?'lost':'won')+'">'
+    +'<div class="btp-head">⚔️ ATTACK!</div>'
+    +'<div class="btp-vs"><div>'+btPic(at.img,at.icon,64)+'<div class="nm">'+b.an+'</div></div><div class="x">VS</div><div>'+btPic(dt.img,dt.icon,64)+'<div class="nm">'+myName+'</div></div></div>'
+    +'<div class="btp-title">'+b.an+'さんが攻めてきた！</div>'
+    +'<div class="btp-res">'+(lost?btPic('battle_lose','🚩',40)+'負けた… −'+b.loot:btPic('battle_win','🛡️',40)+'守りきった！')+'</div>'
+    +(rds?'<div class="btp-rds">'+rds+'</div>':'')
+    +(news.length>1?'<div class="btp-more">ほかに '+(news.length-1)+' 件</div>':'')
+    +'<div class="btp-btns">'+(lost&&btRevengeTarget(b)?'<button class="btp-rv" id="btp-rv">⚔️ リベンジ</button>':'')+'<button class="btp-ok" id="btp-ok">閉じる</button></div></div>';
+  var o=document.createElement('div'); o.id='bt-pop'; o.className='overlay btp-ov'; o.innerHTML=h; document.body.appendChild(o);
+  try{ lost?playWrong():playCorrect(); }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate(lost?[120,60,120]:80); }catch(e){}
+  function close(){ btMarkSeen(); o.remove(); btRenderAlert(); }
+  document.getElementById('btp-ok').onclick=close;
+  var rv=document.getElementById('btp-rv'); if(rv) rv.onclick=function(){ close(); bt.rev=b.id; bt.strat=null; openBattle(b.a); };
+}
 function btOpenFromAlert(){
-  var seen=btSeen(); bt.incoming.forEach(function(b){ if(seen.indexOf(b.id)<0) seen.push(b.id); });
-  try{ store().setItem('eiken_bt_seen',JSON.stringify(seen.slice(-300))); }catch(e){}
-  btRenderAlert(); openBattle();
+  btMarkSeen(); btRenderAlert(); openBattle();
 }
 function openBattle(uid){
   mode='battle'; bt.sel=uid||null; bt.res=null;
