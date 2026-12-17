@@ -381,10 +381,17 @@ body.th-mint{background:linear-gradient(160deg,#E6FCF5,#C3FAE8 60%,#96F2D7)!impo
 body.th-lav{background:linear-gradient(160deg,#F3F0FF,#E5DBFF 60%,#D0BFFF)!important}body.th-lav .app{background:#F9F7FF}
 body.th-lemon{background:linear-gradient(160deg,#FFF9DB,#FFF3BF 60%,#FFEC99)!important}body.th-lemon .app{background:#FFFDF2}
 body.th-white{background:#F1F3F5!important}
-html.th-dark{filter:invert(1) hue-rotate(180deg);background:#fff}
-html.th-dark img,html.th-dark .ui-ic,html.th-dark .map-ground,html.th-dark .town-sky2.has-img,html.th-dark video{filter:invert(1) hue-rotate(180deg)}
+html.th-dark{filter:invert(1) hue-rotate(180deg) contrast(.74);background:#fff}
+html.th-dark img,html.th-dark .ui-ic,html.th-dark .map-ground,html.th-dark .town-sky2.has-img,html.th-dark video{filter:invert(1) hue-rotate(180deg) contrast(1.351)}
 html.th-dark .map-ground img,html.th-dark .town-sky2.has-img img{filter:none}
 html.big .app{zoom:1.12}
+.grad-fx{position:fixed;inset:0;z-index:520;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,rgba(255,236,153,.55),rgba(255,255,255,0) 70%)}
+.grad-card{background:#fff;border:4px solid #FAB005;border-radius:24px;padding:18px 26px;text-align:center;box-shadow:0 10px 40px rgba(250,176,5,.45);animation:btbig .6s cubic-bezier(.2,1.6,.4,1) both}
+.grad-card .g1{font-size:54px;line-height:1;animation:btspin .9s ease-out}
+.grad-card .g2{font-size:26px;font-weight:900;color:#E67700;margin-top:4px}
+.grad-card .g3{font-size:18px;font-weight:800;color:#343A40;margin-top:2px}
+.grad-conf{position:absolute;top:-10px;font-size:22px;animation:gconf 1.8s ease-in forwards}
+@keyframes gconf{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
 .bt-al-ic{font-size:22px}.bt-al-tx{flex:1;font-size:13px}.bt-al-go{font-size:12px;font-weight:900;color:#E03131}
 
 .map-wrap{overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#CFE8FF,#EEF7FF)}
@@ -798,6 +805,68 @@ function renderContent(){
   else renderStats(el);
 }
 
+// ===== 効果音ファイル（sfx/フォルダの mp3。無ければ今までの合成音）=====
+var SFX_NAMES=['correct','wrong','graduate','count','go','bonus','build','clear','drum','round_win','round_lose','final_win','final_lose','attacked','defended'];
+var sfxBuf={}, _sfxLoading=false;
+function sfxPreload(){
+  if(_sfxLoading||!window.fetch) return; _sfxLoading=true;
+  var ctx=getAudioCtx(); if(!ctx) return;
+  SFX_NAMES.forEach(function(n){
+    fetch('sfx/'+n+'.mp3').then(function(r){ if(!r.ok||/html/.test(r.headers.get('content-type')||'')) throw 0; return r.arrayBuffer(); })
+      .then(function(ab){ return new Promise(function(ok,ng){ var pr=ctx.decodeAudioData(ab,ok,ng); if(pr&&pr.catch) pr.catch(function(){}); }); })
+      .then(function(buf){ sfxBuf[n]=buf; }).catch(function(){});
+  });
+}
+document.addEventListener('pointerdown',function(){ sfxPreload(); },{once:true,capture:true});
+var _sfxSrc={};
+function sfxFile(n){
+  var b=sfxBuf[n]; if(!b) return false;
+  try{ var ctx=getAudioCtx(); if(_sfxSrc[n]) try{_sfxSrc[n].stop();}catch(e){}
+    var s=ctx.createBufferSource(); s.buffer=b; s.connect(ctx.destination); s.start(); _sfxSrc[n]=s; }catch(e){ return false; }
+  return true;
+}
+function playSfx(n,fallback){ if(typeof sfxOn==='function'&&!sfxOn()) return; if(sfxFile(n)) return; if(fallback) fallback(); }
+// まちがいノート卒業（3回正解）
+function playGraduate(){
+  playSfx('graduate',function(){
+    btTone([[523,0,0.14],[659,0.12,0.14],[784,0.24,0.14],[1047,0.36,0.3],[880,0.62,0.12],[1047,0.74,0.12],[1319,0.86,0.9],[1568,0.86,0.9,'sine'],[2093,0.86,0.9,'sine'],[2637,1.0,0.3,'sine'],[3136,1.1,0.3,'sine'],[3951,1.2,0.4,'sine']],'triangle',0.2);
+  });
+}
+function showGraduate(word){
+  playGraduate();
+  var o=document.createElement('div'); o.className='grad-fx';
+  var conf=''; for(var i=0;i<14;i++) conf+='<span class="grad-conf" style="left:'+(4+i*7)+'%;animation-delay:'+(i%5*0.12)+'s">'+['🎉','✨','🎊','⭐'][i%4]+'</span>';
+  o.innerHTML=conf+'<div class="grad-card"><div class="g1">🎓</div><div class="g2">卒業！</div><div class="g3">'+word+'</div></div>';
+  document.body.appendChild(o); setTimeout(function(){ o.remove(); },2200);
+}
+// ===== 表示名チェック（下ネタ・悪口・他の人の名前などは使えない）=====
+function nickNorm(t){
+  t=(t||'').normalize?t.normalize('NFKC'):t;
+  t=t.toLowerCase().replace(/[ァ-ヶ]/g,function(c){ return String.fromCharCode(c.charCodeAt(0)-0x60); });
+  return t.replace(/[\s\-_.・ー〜~!！?？*＊@#$%^&()（）\[\]「」『』、。,'"`0-9０-９]/g,'');
+}
+var NICK_NG_PART=['ちんこ','ちんちん','ちんぽ','まんこ','うんこ','うんち','おしっこ','おっぱい','ちくび','きんたま','せっくす','えっち','へんたい','ぱんつ','ぱんてぃ','おなに','しこしこ','ぼっき','せいし','らんこう','ちかん','れいぷ','しね','ころす','ころされ','きもい','きもちわる','うざい','がいじ','かたわ','ちょん','にがー','あいしてる','すきです','つきあ','ばーか','あほー','のうなし','ぶさいく','くそ','糞','死ね','殺','馬鹿','阿呆','変態','乳首','金玉','陰毛','精子','強姦','痴漢','障害者','池沼','sex','fuck','shit','bitch','dick','penis','pussy','porn','nigg','kill','chinko','chinchin','manko','unko','unchi','oppai','ecchi','hentai','shine','korosu','kimoi','uzai','💩','🍆','🖕','🍑'];
+var NICK_NG_EXACT=['ばか','あほ','かす','くず','ぶす','でぶ','はげ','ごみ','ざこ','ぼけ','かす','えろ','ero','baka','aho','ass','kuso','boke','zako','gomi','debu','busu','hage','せんせい','先生','塾長','じゅくちょう','管理者','かんりしゃ','admin','ぞの','ゾノ','運営','うんえい'];
+function nickCheck(n){
+  var raw=(n||'').trim(); if(!raw) return '';
+  if(raw.length>10) return '10文字までにしてね';
+  if(/[<>"'&\\\/]/.test(raw)) return '使えない記号が入っています';
+  var t=nickNorm(raw); if(!t) return '文字を入れてね';
+  for(var i=0;i<NICK_NG_PART.length;i++) if(t.indexOf(nickNorm(NICK_NG_PART[i]))>=0) return 'その名前は使えません';
+  if(NICK_NG_EXACT.map(nickNorm).indexOf(t)>=0) return 'その名前は使えません';
+  if(/先生|せんせい|塾長|管理/.test(raw)) return '先生のような名前は使えません';
+  // ほかの生徒の名前（フルネーム・名字・名前）
+  var me=currentUser&&currentUser.name||'';
+  var keys=Object.keys(STUDENTS);
+  for(var k=0;k<keys.length;k++){
+    var nm=STUDENTS[keys[k]]; if(!nm||nm===me) continue;
+    var parts=[nm.replace(/\s/g,'')].concat(nm.split(/\s+/).filter(function(x){return x.length>=2;}));
+    var mine=me.split(/\s+/);
+    for(var j=0;j<parts.length;j++){ if(mine.indexOf(parts[j])>=0) continue; if(raw.replace(/\s/g,'').indexOf(parts[j])>=0) return 'ほかの人の名前は使えません'; }
+  }
+  return '';
+}
+
 // ===== 設定 =====
 var SET={theme:'default',mute:false,sfx:true,auto:true,rate:0.85,big:false};
 var THEMES=[['default','いつもの','linear-gradient(160deg,#FFF4E0,#E6F4FF,#F1E9FF)'],['white','白','#fff'],['dark','ダーク','#212529'],['blue','ブルー','linear-gradient(160deg,#D0EBFF,#74C0FC)'],['pink','ピンク','linear-gradient(160deg,#FFF0F6,#FCC2D7)'],['mint','ミント','linear-gradient(160deg,#E6FCF5,#96F2D7)'],['lav','ラベンダー','linear-gradient(160deg,#F3F0FF,#D0BFFF)'],['lemon','レモン','linear-gradient(160deg,#FFF9DB,#FFEC99)']];
@@ -820,21 +889,23 @@ function dispName(){ if(!currentUser) return ''; if(currentUser.isGuest) return 
 function nickLoad(){
   if(!window.db||!canSync()) return;
   db.collection('users').doc(currentUser.uid).get().then(function(d){
-    var n=d.exists&&d.data().nick; if(typeof n!=='string') return;
+    var n=d.exists&&d.data().nick; if(typeof n!=='string') return; if(n&&nickCheck(n)) n='';
     try{ if(n) localStorage.setItem(nickKey(),n); else localStorage.removeItem(nickKey()); }catch(e){}
     updateUserBar();
   }).catch(function(){});
 }
 function nickSave(n){
-  n=(n||'').replace(/[<>"'&\\]/g,'').replace(/\s+/g,' ').trim().slice(0,10);
+  n=(n||'').replace(/\s+/g,' ').trim();
+  var err=nickCheck(n); if(err) return err;
   try{ if(n&&n!==currentUser.name) localStorage.setItem(nickKey(),n); else localStorage.removeItem(nickKey()); }catch(e){}
   if(canSync()) db.collection('users').doc(currentUser.uid).set({nick:(n&&n!==currentUser.name)?n:''},{merge:true}).catch(function(e){console.warn(e);});
   updateUserBar();
+  return '';
 }
 function renderSettings(el){
   var h='';
   if(currentUser&&!currentUser.isGuest){
-    h+='<div class="st-sec"><div class="st-h">👤 表示名</div><div class="st-row"><input class="st-in" id="st-nick" maxlength="10" value="'+dispName().replace(/"/g,'&quot;')+'"><button class="st-btn" id="st-nick-ok">保存</button></div>'
+    h+='<div class="st-sec"><div class="st-h">👤 表示名</div><div class="st-row"><input class="st-in" id="st-nick" maxlength="10" value="'+dispName().replace(/"/g,'&quot;')+'"><button class="st-btn" id="st-nick-ok">保存</button></div><div id="st-nick-err" style="display:none;color:#E03131;font-size:13px;font-weight:800;margin-top:6px"></div>'
       +'<div class="st-note">ランキング・街バトルに出る名前（10文字まで）。先生には本名も見えます。</div>'
       +(dispName()!==currentUser.name?'<button class="st-btn sub" id="st-nick-rs" style="margin-top:8px;font-size:12px;padding:6px 10px">本名にもどす</button>':'')+'</div>';
   }
@@ -855,7 +926,11 @@ function renderSettings(el){
     +'<button data-big="0" class="'+(!SET.big?'on':'')+'">ふつう</button><button data-big="1" class="'+(SET.big?'on':'')+'">大きめ</button></div></div>';
   el.innerHTML=h;
   var ok=document.getElementById('st-nick-ok');
-  if(ok) ok.onclick=function(){ nickSave(document.getElementById('st-nick').value); ok.textContent='✓'; setTimeout(function(){ renderSettings(el); },700); };
+  if(ok) ok.onclick=function(){
+    var err=nickSave(document.getElementById('st-nick').value), msg=document.getElementById('st-nick-err');
+    if(err){ msg.textContent='⚠️ '+err; msg.style.display='block'; playWrong(); return; }
+    ok.textContent='✓'; setTimeout(function(){ renderSettings(el); },700);
+  };
   var rs=document.getElementById('st-nick-rs'); if(rs) rs.onclick=function(){ nickSave(''); renderSettings(el); };
   el.querySelectorAll('[data-th]').forEach(function(b){ b.onclick=function(){ SET.theme=this.dataset.th; setSave(); renderSettings(el); }; });
   el.querySelectorAll('.sw').forEach(function(b){ b.onclick=function(){ var k=this.dataset.k; SET[k]=(k==='mute')?!SET.mute:(SET[k]===false); setSave(); renderSettings(el); if(k==='sfx'&&SET.sfx) playCorrect(); }; });
@@ -1170,6 +1245,7 @@ function renderVocabResult(el){
   if(typeof btEarn==='function') btEarn(1);
   if(correct>=Math.ceil(SET_SIZE*0.9)) missionEvent('vhigh');
   var lvGot=currentLevel?grantLevelMilestones(grade):[];
+  if(lvGot.length) setTimeout(function(){ playSfx('clear',playGraduate); },200);
 
   var html = lvGot.map(function(x){ return '<div class="ms-banner">'+x.label+'<br><span style="font-size:22px">'+pripoIcon(22)+' +'+x.coins+'プリポ！</span></div>'; }).join('');
   if(currentLevel){ var lp=vocabProgress(grade).levels[currentLevel-1]; if(lp) html+='<div style="font-size:12px;color:#185FA5;font-weight:700;text-align:center;margin-bottom:-4px">'+lname+'の進み具合 '+Math.round(lp.done/lp.count*100)+'%</div>'; }
@@ -1382,6 +1458,7 @@ function getAudioCtx(){
 }
 function playBeep(isGo){
   if(typeof sfxOn==='function'&&!sfxOn()) return;
+  if(typeof sfxFile==='function'&&sfxFile(isGo?'go':'count')) return;
   try{
     var ctx=getAudioCtx(); if(!ctx) return;
     var osc=ctx.createOscillator();
@@ -1397,6 +1474,7 @@ function playBeep(isGo){
 
 function playCorrect(){
   if(typeof sfxOn==='function'&&!sfxOn()) return;
+  if(typeof sfxFile==='function'&&sfxFile('correct')) return;
   // キラリン♪（和音＋きらめき）
   try{
     var ctx=getAudioCtx(); if(!ctx) return;
@@ -1419,6 +1497,7 @@ function playCorrect(){
 
 function playWrong(){
   if(typeof sfxOn==='function'&&!sfxOn()) return;
+  if(typeof sfxFile==='function'&&sfxFile('wrong')) return;
   // ブブー（クイズ番組風）
   try{
     var ctx=getAudioCtx(); if(!ctx) return;
@@ -1528,6 +1607,7 @@ function finishTest(){
   if(canSync()) saveLog('test100',g,sc,100,sc);
   // 95点以上で合格記録を保存
   if(sc>=95){
+    setTimeout(function(){ if(typeof playSfx==='function') playSfx('clear',playGraduate); },300);
     var passKey='pass_'+g+'_'+lb.replace(/\s/g,'_');
     var passData={score:sc,grade:g,label:lb,date:Date.now()};
     // localStorage
@@ -1937,9 +2017,8 @@ function startMistakeReview(el, pool){
       fb.style.display='block';
       fb.className='feedback '+(ok?'correct':'wrong');
       if(ok){
-        fb.textContent='正解！';
-        playCorrect();
-        removeMistake(item.word, g);
+        var grad=removeMistake(item.word, g);
+        if(grad){ fb.textContent='🎓 卒業！'; showGraduate(item.word); } else { fb.textContent='正解！'; playCorrect(); }
         addCoins(1);
         var updated = JSON.parse(store().getItem('eiken_mistakes')||'[]');
         pool = updated.sort(function(a,b){return (b.weak||1)-(a.weak||1);}).slice(0,30);
@@ -1951,7 +2030,7 @@ function startMistakeReview(el, pool){
           if(latest.length===0){ window._mistakesTab='list'; renderMistakes(el); return; }
           var newPool = latest.sort(function(a,b){return (b.weak||1)-(a.weak||1);}).slice(0,30);
           startMistakeReview(el, newPool);
-        }, 900);
+        }, grad?2300:900);
       } else {
         fb.textContent='不正解… 正解は「'+correct+'」';
         playWrong();
@@ -2017,6 +2096,7 @@ function removeMistake(word, g){
   store().setItem('eiken_mistakes', JSON.stringify(mistakes));
   saveMistakesToCloud(mistakes);
   if(typeof updateMisBadge==='function') updateMisBadge();
+  return !!(found&&found.correct>=3);
 }
 
 function renderWordList(el){
@@ -2146,7 +2226,7 @@ function renderRanking(el){
           var weekTotal=weekLogs.reduce(function(s,l){return s+(l.total||0);},0);
           var weekRate=weekTotal>=10?Math.round(weekCorrect/weekTotal*100):null;
           if(!weekLogs.length) return;   // 1週間やっていない人はランキングに出さない
-          rankData.push({uid:uid,name:userData.nick||userData.name||'名無し',grade:userData.grade||'3',
+          rankData.push({uid:uid,name:(userData.nick&&!nickCheck(userData.nick)?userData.nick:userData.name)||'名無し',grade:userData.grade||'3',
             bestScore:bestScore,weekCount:weekLogs.length,weekRate:weekRate,
             isSelf:currentUser&&currentUser.uid===uid, title:userData.townTitle||''});
         });
@@ -2775,7 +2855,7 @@ function showBonus(items,sum,isMission,what){
     if(p<1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
-  try{ playCorrect(); }catch(e){}
+  try{ playSfx('bonus',playCorrect); }catch(e){}
   document.getElementById('lb-ok').onclick=function(){
     ov.remove(); updateUserBar(true);
     if(window._pendingStageUp){ var s2=TOWN_STAGES[window._pendingStageUp]; window._pendingStageUp=0; showToast(s2.icon+' 街が「'+s2.name+'」に発展した！',3200); }
@@ -3196,7 +3276,7 @@ function buildOrUpgrade(id){
   econ.town.levels[id]=lv+1;
   econSave(true);
   updateUserBar(true);
-  try{ playCorrect(); }catch(e){}
+  try{ playSfx('build',playCorrect); }catch(e){}
   showToast(b.icon+' '+b.name+(lv?' が Lv.'+(lv+1)+' になりました！':' が完成しました！'),2600);
   renderContent();
 }
@@ -4276,7 +4356,7 @@ function btMe(){
 }
 function btFromDoc(uid,d){
   var t=normTown(d.town), dl=btDecayFrom(d.lastTaskDay||''), st=btStatsFrom(t.levels,dl);
-  return {uid:uid,name:d.nick||d.name||'名無し',grade:d.grade||'',st:st,type:btType(st),decay:dl,power:btPower(st),
+  return {uid:uid,name:(d.nick&&!nickCheck(d.nick)?d.nick:d.name)||'名無し',grade:d.grade||'',st:st,type:btType(st),decay:dl,power:btPower(st),
           coins:+d.coins||0,active:+d.econUpdatedAt||0,built:Object.keys(t.levels).filter(function(k){return t.levels[k]>0;}).length};
 }
 // ---- 出撃チケット ----
@@ -4391,7 +4471,7 @@ function btPopup(){
     +(news.length>1?'<div class="btp-more">ほかに '+(news.length-1)+' 件</div>':'')
     +'<div class="btp-btns">'+(lost&&btRevengeTarget(b)?'<button class="btp-rv" id="btp-rv">⚔️ リベンジ</button>':'')+'<button class="btp-ok" id="btp-ok">閉じる</button></div></div>';
   var o=document.createElement('div'); o.id='bt-pop'; o.className='overlay btp-ov'; o.innerHTML=h; document.body.appendChild(o);
-  try{ lost?playWrong():playCorrect(); }catch(e){}
+  try{ playSfx(lost?'attacked':'defended',lost?playWrong:playCorrect); }catch(e){}
   try{ if(navigator.vibrate) navigator.vibrate(lost?[120,60,120]:80); }catch(e){}
   function close(){ btMarkSeen(); o.remove(); btRenderAlert(); }
   document.getElementById('btp-ok').onclick=close;
@@ -4510,11 +4590,11 @@ function btTone(list,type,vol){
       o.start(now+n[1]); o.stop(now+n[1]+n[2]+0.03); });
   }catch(e){}
 }
-function btSndDrum(){ var l=[],t=0,gap=0.16; for(var i=0;i<16;i++){ l.push([110+i*6,t,0.07,'square']); t+=gap; gap=Math.max(0.05,gap*0.88); } btTone(l,'square',0.07); }
-function btSndRoundWin(){ btTone([[784,0,0.12],[1047,0.1,0.12],[1319,0.2,0.35],[1568,0.2,0.35,'sine']],'triangle',0.22); }
-function btSndRoundLose(){ btTone([[392,0,0.22,'sawtooth'],[311,0.22,0.45,'sawtooth',260]],'sawtooth',0.09); }
-function btSndFinalWin(){ btTone([[523,0,0.15],[659,0.15,0.15],[784,0.3,0.15],[1047,0.45,0.25],[784,0.7,0.12],[1047,0.82,0.7],[1319,0.82,0.7],[1568,0.82,0.7]],'triangle',0.2); }
-function btSndFinalLose(){ btTone([[392,0,0.35,'sawtooth',380],[370,0.4,0.35,'sawtooth',356],[349,0.8,0.35,'sawtooth',336],[330,1.2,0.9,'sawtooth',290]],'sawtooth',0.08); }
+function btSndDrum(){ if(sfxOn()&&sfxFile('drum')) return; var l=[],t=0,gap=0.16; for(var i=0;i<16;i++){ l.push([110+i*6,t,0.07,'square']); t+=gap; gap=Math.max(0.05,gap*0.88); } btTone(l,'square',0.07); }
+function btSndRoundWin(){ if(sfxOn()&&sfxFile('round_win')) return; btTone([[784,0,0.12],[1047,0.1,0.12],[1319,0.2,0.35],[1568,0.2,0.35,'sine']],'triangle',0.22); }
+function btSndRoundLose(){ if(sfxOn()&&sfxFile('round_lose')) return; btTone([[392,0,0.22,'sawtooth'],[311,0.22,0.45,'sawtooth',260]],'sawtooth',0.09); }
+function btSndFinalWin(){ if(sfxOn()&&sfxFile('final_win')) return; btTone([[523,0,0.15],[659,0.15,0.15],[784,0.3,0.15],[1047,0.45,0.25],[784,0.7,0.12],[1047,0.82,0.7],[1319,0.82,0.7],[1568,0.82,0.7]],'triangle',0.2); }
+function btSndFinalLose(){ if(sfxOn()&&sfxFile('final_lose')) return; btTone([[392,0,0.35,'sawtooth',380],[370,0.4,0.35,'sawtooth',356],[349,0.8,0.35,'sawtooth',336],[330,1.2,0.9,'sawtooth',290]],'sawtooth',0.08); }
 // 結果画面：1戦ずつ「ため」→ 勝ち負け発表 → 最後に「結果は…」→ 勝利／敗北
 function renderBattleResult(el){
   var R=bt.res, r=R.r, ph=R.ph||'charge', h='<div class="bt-vs small"><div class="bt-side">'+btPic(BT_TYPES[R.me.type].img,BT_TYPES[R.me.type].icon,56)+'<b>'+R.me.name+'</b></div>'
