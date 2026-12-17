@@ -808,11 +808,13 @@ function renderContent(){
 // ===== 効果音ファイル（sfx/フォルダの mp3。無ければ今までの合成音）=====
 var SFX_NAMES=['countdown','correct','wrong','graduate','count','go','bonus','build','clear','drum','round_win','round_lose','final_win','final_lose','attacked','defended'];
 var sfxBuf={}, _sfxLoading=false;
+// 効果音を差し替えたらこの数字を変える（スマホに残った古い音を使わないように）
+var SFX_VER='20261217b';
 function sfxPreload(){
   if(_sfxLoading||!window.fetch) return; _sfxLoading=true;
   var ctx=getAudioCtx(); if(!ctx) return;
   SFX_NAMES.forEach(function(n){
-    fetch('sfx/'+n+'.mp3').then(function(r){ if(!r.ok||/html/.test(r.headers.get('content-type')||'')) throw 0; return r.arrayBuffer(); })
+    fetch('sfx/'+n+'.mp3?v='+SFX_VER,{cache:'no-cache'}).then(function(r){ if(!r.ok||/html/.test(r.headers.get('content-type')||'')) throw 0; return r.arrayBuffer(); })
       .then(function(ab){ return new Promise(function(ok,ng){ var pr=ctx.decodeAudioData(ab,ok,ng); if(pr&&pr.catch) pr.catch(function(){}); }); })
       .then(function(buf){ sfxBuf[n]=buf; }).catch(function(){});
   });
