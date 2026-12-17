@@ -392,6 +392,35 @@ html.big .app{zoom:1.12}
 .grad-card .g3{font-size:18px;font-weight:800;color:#343A40;margin-top:2px}
 .grad-conf{position:absolute;top:-10px;font-size:22px;animation:gconf 1.8s ease-in forwards}
 @keyframes gconf{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.gd-face{width:64px;height:64px;border-radius:50%;background:#FFF3BF;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none;overflow:hidden;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.gd-face img{width:100%;height:100%;object-fit:cover}
+.gd-face.ren{background:#FFE3E3}.gd-face.hana{background:#FFDEEB}
+#gd-bub{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;z-index:630;display:flex;gap:10px;align-items:flex-end;animation:gdin .3s ease-out;cursor:pointer}
+#gd-bub .gd-tx{flex:1;background:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5;color:#212529;box-shadow:0 4px 18px rgba(0,0,0,.22);position:relative}
+#gd-bub .gd-nm{font-size:11px;font-weight:800;color:#868E96;margin-bottom:2px}
+@keyframes gdin{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+#tut-ov{position:fixed;inset:0;z-index:600}
+#tut-ov.dim{background:rgba(0,0,0,.55)}
+.tut-hl{position:relative!important;z-index:605!important;box-shadow:0 0 0 4px #FCC419,0 0 0 9999px rgba(0,0,0,.55)!important;border-radius:16px;pointer-events:none}
+#tut-box{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;z-index:640}
+#tut-box .gd-row{display:flex;gap:10px;align-items:flex-end}
+#tut-box .gd-tx{flex:1;background:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.55;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+#tut-box .tut-btns{display:flex;gap:8px;margin-top:10px}
+#tut-box .tut-btns button{flex:1;border:none;border-radius:14px;padding:12px;font-size:15px;font-weight:900;cursor:pointer}
+.tut-next{background:#185FA5;color:#fff}.tut-skip{background:rgba(255,255,255,.9);color:#868E96;flex:0 0 auto!important;padding:12px 16px!important}
+.tut-dots{text-align:center;color:#fff;font-size:11px;font-weight:700;margin-top:6px;letter-spacing:.1em}
+.gd-pick{position:fixed;inset:0;z-index:640;background:linear-gradient(160deg,#FFF4E0,#E6F4FF,#F1E9FF);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.gd-pick h2{font-size:20px;font-weight:900;margin:0 0 4px;color:#212529}
+.gd-pick .sub{font-size:13px;color:#868E96;margin-bottom:16px}
+.gd-cards{display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px}
+.gd-card{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid transparent;border-radius:18px;padding:12px;cursor:pointer;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.gd-card.on{border-color:#185FA5;background:#F3F9FF}
+.gd-card b{display:block;font-size:16px}.gd-card small{font-size:12px;color:#868E96}
+.gd-say{font-size:13px;color:#495057;margin-top:4px;line-height:1.45}
+.gd-ok{margin-top:16px;width:100%;max-width:400px;border:none;border-radius:16px;padding:14px;font-size:17px;font-weight:900;background:#185FA5;color:#fff;cursor:pointer}
+.gd-ok:disabled{opacity:.4}
+.st-gd{display:flex;gap:8px}.st-gd button{flex:1;border:3px solid transparent;border-radius:14px;background:#F8F9FA;padding:8px 4px;font-size:12px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.st-gd button.on{border-color:#185FA5}.st-gd .gd-face{width:44px;height:44px;font-size:24px}
 .bt-al-ic{font-size:22px}.bt-al-tx{flex:1;font-size:13px}.bt-al-go{font-size:12px;font-weight:900;color:#E03131}
 
 .map-wrap{overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#CFE8FF,#EEF7FF)}
@@ -840,6 +869,7 @@ function showGraduate(word){
   var conf=''; for(var i=0;i<14;i++) conf+='<span class="grad-conf" style="left:'+(4+i*7)+'%;animation-delay:'+(i%5*0.12)+'s">'+['🎉','✨','🎊','⭐'][i%4]+'</span>';
   o.innerHTML=conf+'<div class="grad-card"><div class="g1">🎓</div><div class="g2">卒業！</div><div class="g3">'+word+'</div></div>';
   document.body.appendChild(o); setTimeout(function(){ o.remove(); },2200);
+  setTimeout(function(){ var n=0; try{ n=JSON.parse(store().getItem('eiken_mistakes')||'[]').length; }catch(e){} guideSay(n?'M01':'M02'); },2400);
 }
 // ===== 表示名チェック（下ネタ・悪口・他の人の名前などは使えない）=====
 function nickNorm(t){
@@ -911,6 +941,10 @@ function renderSettings(el){
       +'<div class="st-note">ランキング・街バトルに出る名前（10文字まで）。先生には本名も見えます。</div>'
       +(dispName()!==currentUser.name?'<button class="st-btn sub" id="st-nick-rs" style="margin-top:8px;font-size:12px;padding:6px 10px">本名にもどす</button>':'')+'</div>';
   }
+  h+='<div class="st-sec"><div class="st-h">🧑‍🏫 案内人</div><div class="st-gd">';
+  Object.keys(GUIDES).forEach(function(g){ h+='<button data-gd="'+g+'" class="'+(guideId()===g?'on':'')+'">'+guideFace(g)+GUIDES[g].short+'</button>'; });
+  h+='</div><div class="st-tg"><span>💬 案内人の声かけ</span><button class="sw'+(!SET.guideOff?' on':'')+'" data-gk="guideOff"></button></div>';
+  h+='<button class="st-btn sub" id="st-tut" style="margin-top:8px;font-size:13px">📖 チュートリアルをもう一度見る</button></div>';
   h+='<div class="st-sec"><div class="st-h">🎨 テーマ</div><div class="st-themes">';
   THEMES.forEach(function(t){ h+='<button class="st-th'+(SET.theme===t[0]?' on':'')+'" data-th="'+t[0]+'"><i style="background:'+t[2]+'"></i>'+t[1]+'</button>'; });
   h+='</div></div>';
@@ -934,6 +968,9 @@ function renderSettings(el){
     ok.textContent='✓'; setTimeout(function(){ renderSettings(el); },700);
   };
   var rs=document.getElementById('st-nick-rs'); if(rs) rs.onclick=function(){ nickSave(''); renderSettings(el); };
+  el.querySelectorAll('[data-gd]').forEach(function(b){ b.onclick=function(){ SET.guide=this.dataset.gd; setSave(); renderSettings(el); guideVoice('T00',SET.guide); }; });
+  el.querySelectorAll('[data-gk]').forEach(function(b){ b.onclick=function(){ SET.guideOff=!SET.guideOff; setSave(); renderSettings(el); }; });
+  var tt2=document.getElementById('st-tut'); if(tt2) tt2.onclick=function(){ try{ localStorage.removeItem(tutKey()); }catch(e){} tutStart(); };
   el.querySelectorAll('[data-th]').forEach(function(b){ b.onclick=function(){ SET.theme=this.dataset.th; setSave(); renderSettings(el); }; });
   el.querySelectorAll('.sw').forEach(function(b){ b.onclick=function(){ var k=this.dataset.k; SET[k]=(k==='mute')?!SET.mute:(SET[k]===false); setSave(); renderSettings(el); if(k==='sfx'&&SET.sfx) playCorrect(); }; });
   el.querySelectorAll('[data-rate]').forEach(function(b){ b.onclick=function(){ SET.rate=parseFloat(this.dataset.rate); setSave(); renderSettings(el); speakWord('Good morning'); }; });
@@ -941,6 +978,132 @@ function renderSettings(el){
   var tt=document.getElementById('st-test'); if(tt) tt.onclick=function(){ speakWord('Good morning'); };
 }
 setLoad();
+
+
+// ===== 案内人（チュートリアル・声かけ）=====
+var GUIDES={zono:{name:'塾長 ゾノ先生',short:'ゾノ先生',icon:'👨‍🏫',desc:'安心感のある塾長'},ren:{name:'パワフル レン先生',short:'レン先生',icon:'🔥',desc:'熱血パワフル'},hana:{name:'ナビゲーター ハナ',short:'ハナ',icon:'👩',desc:'明るくやさしい'}};
+var GUIDE_LINES={"T00":{"zono":"塾長のゾノです。あわてなくて大丈夫。いっしょにゆっくり進めていこう。","ren":"レンだ！ 最短で一番強くなりたいヤツは、オレについてこい！","hana":"ナビゲーターのハナだよ♪ わからないことは、なんでも聞いてね！"},"T01":{"zono":"{名前}さん、Z-eikenへようこそ。ここは、英単語を覚えるたびに、自分の街が育っていく場所なんだ。最初に、使い方をかんたんに案内するね。","ren":"{名前}、よく来た！ ここは英単語を覚えれば覚えるほど、街がデカくなる場所だ！ まずは使い方、サクッといくぞ！","hana":"{名前}さん、ようこそ！ 英単語を覚えると、あなたの街がどんどん大きくなるよ。まずは使い方を案内するね♪"},"T02":{"zono":"まずはこのボタン。毎日の勉強はここが中心だよ。4つの中から意味を選んでいこう。1回20問、少しずつで大丈夫。","ren":"メインはこれだ！ 単語・熟語！ 4択でガンガン答えていけ！ 毎日ここを回すヤツが一番伸びる！","hana":"いちばん大きいこのボタンが、毎日のメインだよ。4つの中から正しい意味をえらんでね♪"},"T03":{"zono":"わからない単語は、無理に当てなくていいんだ。「わからない」を押せば、まちがいノートに入れておくから、あとで確実に覚えよう。","ren":"わからないときは、迷わず「わからない」！ カンで当てても力にならない！ 正直なヤツが最後に勝つ！","hana":"わからないときは「わからない」を押してね。あとでまちがいノートで復習できるよ♪"},"T04":{"zono":"単語はレベルごとに分かれているよ。半分まで進むと50%ボーナス、全部終わると100%ボーナス。バーを見れば、どこまで来たかすぐわかるからね。","ren":"レベルのバーを満タンにしろ！ 50%でボーナス、100%でさらにボーナスだ！ 一気にいけ！","hana":"レベルのバーがいっぱいになると、ボーナスのプリポがもらえるよ。50%と100%の2回あるんだ♪"},"T05":{"zono":"まちがえた単語は、ここにたまっていくよ。赤い数字は、復習が必要な数。3回正解したら「卒業」だ。ここをやると、本当に力がつくよ。","ren":"まちがいノートは宝の山だ！ 赤い数字をゼロにしろ！ 3回正解で卒業だ！","hana":"まちがえた単語は、まちがいノートに入るよ。3回正解すると卒業できるんだ。赤い数字をへらしていこうね♪"},"T06":{"zono":"単語リストでは、覚える単語をまとめて見られるよ。進捗確認では、今日の結果や、どこまで進んだかを確認できる。ときどきのぞいてみてね。","ren":"単語リストで全体を見て、進捗確認で自分の成長をチェックだ！ 数字は裏切らない！","hana":"単語リストで単語をまとめて見たり、進捗確認で今日の成績をチェックしたりできるよ♪"},"T07":{"zono":"力だめしは100問テスト。8分間で100問、95点以上で合格だよ。あせらなくていい。準備ができたら挑戦してみよう。","ren":"本気の勝負は100問テスト！ 8分で100問、95点以上で合格だ！ 自分の限界、超えてみろ！","hana":"100問テストは8分間で100問！ 95点以上で合格だよ。挑戦するとドキドキするよ♪"},"T08":{"zono":"単語・熟語の中には音声モードもあるよ。日本語を聞いて、英語を声で答えるんだ。スマホを持たずにできるから、すきま時間にぴったりだよ。","ren":"音声モードは、声で答える特訓だ！ 日本語を聞いたら、英語で即答！ スマホを置いて、口を動かせ！","hana":"音声モードでは、日本語を聞いて英語を声で答えるよ。手を使わずに練習できるんだ♪"},"T09":{"zono":"勉強すると、プリポがもらえるよ。それに、毎日1つ「今日のミッション」がある。続けるほど、もらえるプリポも少しずつ増えていくからね。","ren":"勉強すればプリポが手に入る！ 今日のミッションもクリアしろ！ 連続でやるほどボーナスが増えるぞ！","hana":"勉強するとプリポがたまるよ。今日のミッションをクリアすると、さらにもらえるんだ♪"},"T10":{"zono":"プリポで、自分の街に建物を建てられるよ。塾や本屋を建てると学力が、お店を建てると豊かさが上がる。どんな街にするかは{名前}さんしだいだよ。","ren":"プリポで建物を建てろ！ 街をデカくしろ！ どんな街にするかは、お前が決めるんだ！","hana":"プリポで建物を建てて、自分だけの街をつくろう♪ 建物によって、街のパラメーターが変わるよ。"},"T11":{"zono":"ひとつだけ注意。何日も勉強しないと、街が少しずつ荒れてしまうんだ。でも大丈夫、また勉強すればすぐ元にもどるからね。","ren":"気をつけろ！ サボると街がどんどん荒れて、最後はスラム街だ！ 毎日ちょっとでいい、続けろ！","hana":"何日も勉強しないと、街がよごれて荒れちゃうの…。毎日ちょっとずつ続けようね。"},"T12":{"zono":"街バトルでは、ほかの人の街に挑戦できるよ。出撃チケットは、勉強を1セット終えるごとに1枚、1日3枚まで。勉強した分だけ戦えるんだ。","ren":"街バトルで勝負だ！ チケットは勉強を終わらせた数だけ手に入る！ 1日3枚まで！ 勉強したヤツが強い！","hana":"街バトルでは、ほかの人の街に挑戦できるよ。チケットは勉強をクリアするともらえるんだ♪"},"T13":{"zono":"ランキングでは、この1週間がんばっている仲間が見られるよ。比べるためじゃなくて、刺激をもらうために見てみてね。","ren":"ランキングで上を目指せ！ 1週間の勝負だ！ ライバルがいるから燃えるんだ！","hana":"ランキングでは、1週間がんばっている人が見られるよ。目指せ、上位♪"},"T14":{"zono":"右上の歯車は設定だよ。表示名や、画面の色、音の設定を変えられる。案内人を変えたいときも、ここからね。","ren":"右上の歯車で設定だ！ 名前、色、音、ぜんぶ自分好みにしろ！","hana":"右上の歯車で、名前や画面の色、音を変えられるよ。案内人の交代もここからできるよ♪"},"T15":{"zono":"案内はここまで。毎日少しずつでいいから、続けることがいちばん大事だよ。じゃあ、最初の20問、いっしょにやってみよう。","ren":"説明は以上！ あとはやるだけだ！ さあ、最初の20問、いくぞ！","hana":"案内はこれでおしまい！ さっそく、最初の20問にチャレンジしてみよう♪"},"A01":{"zono":"おかえり、{名前}さん。今日も来てくれてうれしいよ。","ren":"来たな、{名前}！ 今日もぶちかますぞ！","hana":"おかえりなさい、{名前}さん！ 今日もいっしょにがんばろうね♪"},"A02":{"zono":"これで{日数}日連続だね。続けられているのは、本当にすごいことだよ。","ren":"{日数}日連続！ いい流れだ！ このまま突っ走れ！","hana":"{日数}日連続だよ！ すごい、その調子♪"},"A03":{"zono":"久しぶりだね。また来てくれてよかった。今日は少しだけでいいから、やってみよう。","ren":"待ってたぞ！ ここから巻き返しだ！ 1セットだけでいい、今すぐやれ！","hana":"久しぶり！ 会えてうれしいな。今日は少しだけ、いっしょにやってみよう♪"},"V01":{"zono":"全問正解、おみごと。しっかり覚えられている証拠だよ。","ren":"パーフェクト！ 完璧だ！ お前、最高だ！","hana":"全問正解！ パーフェクトだよ、すごーい♪"},"V02":{"zono":"よくできたね。まちがえた単語だけ、あとで確認しておこう。","ren":"いいぞ、ほぼ完璧だ！ あと少しで満点、次は取りにいけ！","hana":"よくできました！ この調子でいこうね♪"},"V03":{"zono":"今日は少しむずかしかったね。でも大丈夫。まちがえた単語は、まちがいノートで取りもどせるよ。","ren":"悔しいか？ その悔しさが力になる！ まちがいノートで今すぐリベンジだ！","hana":"ちょっとむずかしかったね。まちがいノートで復習すれば、きっと覚えられるよ♪"},"V04":{"zono":"レベルの半分まで来たね。ここまで続けたことに、自信をもっていいよ。","ren":"半分突破！ 折り返しだ！ 残りも一気にいくぞ！","hana":"半分クリア！ ボーナスのプリポ、ゲットだよ♪"},"V05":{"zono":"レベルコンプリート、おめでとう。最後に、まちがいノートで仕上げをしておこう。","ren":"コンプリートだ！ やりきったな！ 仕上げはまちがいノートで総ざらいだ！","hana":"レベルコンプリート、おめでとう！ まちがいノートで仕上げしようね♪"},"M01":{"zono":"卒業おめでとう。この単語は、もう{名前}さんの力になったね。","ren":"卒業だーっ！ 苦手をひとつブッ倒したぞ！","hana":"卒業おめでとう！ 苦手がひとつ、なくなったね♪"},"M02":{"zono":"まちがいノートが空っぽになったよ。ひとつひとつ向き合った結果だね。","ren":"まちがいノート、全滅させたな！ 苦手ゼロだ！ 最強だ！","hana":"まちがいノートが空っぽ！ 全部覚えられたね、すごい♪"},"X01":{"zono":"落ち着いていこう。わかる問題から、ひとつずつね。","ren":"8分間、全力でいけ！ 迷ったら次だ！ スタート！","hana":"準備はいい？ 深呼吸して、いってみよう♪"},"X02":{"zono":"合格おめでとう。積み重ねてきた努力が、ちゃんと点数になったね。先生もうれしいよ。","ren":"合格だーっ！ やったな！ お前の努力の勝ちだ！","hana":"合格おめでとう！ 本当にがんばったね♪"},"X03":{"zono":"あと少しで合格だったね。まちがえた単語を復習すれば、次はきっと届くよ。","ren":"おしい！ あと一歩だ！ まちがえたところを潰して、もう一回挑め！","hana":"あと少しで合格だったよ！ 次はきっといけるよ♪"},"X04":{"zono":"今の力がわかったのが、今日の収穫だよ。まずは単語・熟語で少しずつ進めてから、また挑戦しよう。","ren":"今日の点数がスタートラインだ！ ここから上げていくだけだ！ 練習して、また来い！","hana":"今日の結果がスタートだよ。単語・熟語で練習して、また挑戦しようね♪"},"C01":{"zono":"新しい建物ができたね。勉強の成果が、ちゃんと形になっているよ。","ren":"建ったぞ！ 街がまたデカくなった！","hana":"建物ができたよ！ 街がにぎやかになったね♪"},"C02":{"zono":"建物がレベルアップしたよ。続けてきた分だけ、街も立派になっていくね。","ren":"レベルアップだ！ どんどん豪華にしていけ！","hana":"レベルアップ！ もっとすてきな建物になったよ♪"},"C03":{"zono":"街が少しよごれてきたね。でも心配ないよ。今日1セットやれば、きれいにもどるから。","ren":"おい、街が荒れてきてるぞ！ 今すぐ1セットやって立て直せ！","hana":"街がちょっとよごれてきちゃった…。今日勉強して、きれいにしてあげようね。"},"C04":{"zono":"街がかなり荒れてしまったね。でも、ここからでも必ず立て直せる。まずは1セットから始めよう。","ren":"スラム街になっちまった！ だがここからが本番だ！ 今日から巻き返すぞ！","hana":"街がスラム街になっちゃった…。でも大丈夫、今日から少しずつ立て直そうね。"},"C05":{"zono":"街がきれいになったね。続けることの大切さ、ちゃんと伝わったよ。","ren":"復活だーっ！ 街がよみがえったぞ！ もう二度と荒らすなよ！","hana":"街がきれいにもどったよ！ よかったね♪"},"B01":{"zono":"相性と作戦をよく考えてね。勝っても負けても、勉強が一番の力になるよ。","ren":"作戦は決まったか？ よし、出撃だーっ！","hana":"作戦はばっちり？ いってらっしゃい♪"},"B02":{"zono":"勝利おめでとう。毎日の勉強が、街の強さになっているね。","ren":"勝ったぞーっ！ これがお前の実力だ！","hana":"勝利だよ！ やったね、すごい♪"},"B03":{"zono":"今回は負けてしまったね。でも大丈夫。どの力が足りなかったか見て、街を育てていこう。","ren":"負けたか！ だが悔しさは最高の燃料だ！ 勉強して、次は倒せ！","hana":"負けちゃった…。でも、勉強して街を強くすれば、次はきっと勝てるよ。"},"B04":{"zono":"出撃チケットを1枚もらったよ。勉強をがんばったごほうびだね。","ren":"チケットゲット！ 勉強したヤツだけが戦える！","hana":"出撃チケットをゲットしたよ♪"},"B05":{"zono":"チケットがないときは、まず勉強を1セット終わらせよう。そうすれば、また戦えるよ。","ren":"チケットがない？ なら勉強だ！ 1セット終わらせて取ってこい！","hana":"チケットがないみたい。勉強を1セット終わらせると、もらえるよ♪"},"B06":{"zono":"街が攻められてしまったね。でも大丈夫。勉強を続ければ、街はもっと強くなるよ。","ren":"やられたな！ だが黙ってるお前じゃないだろ！ リベンジだ！","hana":"街が攻められちゃった！ でも、リベンジできるよ♪"},"B07":{"zono":"攻められたけど、しっかり守りきったね。毎日の積み重ねのおかげだよ。","ren":"守りきったぞ！ お前の街は鉄壁だ！","hana":"守りきったよ！ 強い街だね♪"},"O01":{"zono":"今日のミッション、達成だね。毎日の目標をクリアできているのは立派だよ。","ren":"ミッションクリア！ 今日の自分に勝ったな！","hana":"今日のミッション、クリアだよ♪"},"O02":{"zono":"ランキング上位だね。がんばりが、ちゃんと結果に出ているよ。","ren":"トップ3入りだ！ 1位まで、あと少しだ！","hana":"ランキング上位だよ！ すごーい♪"},"O03":{"zono":"{級}に向けて、いっしょに一歩ずつ進んでいこう。","ren":"目標は{級}だな！ 合格まで、全力でいくぞ！","hana":"{級}合格をめざして、いっしょにがんばろうね♪"}};
+var GUIDE_VER='20261217';
+function guideId(){ return GUIDES[SET.guide]?SET.guide:'zono'; }
+function guideFace(g,cls){ g=g||guideId(); return '<span class="gd-face '+g+(cls?' '+cls:'')+'"><img src="ui/guide_'+g+'.png" alt="" onerror="this.parentNode.textContent=\''+GUIDES[g].icon+'\'"></span>'; }
+function guideText(id,g,ctx){
+  var t=(GUIDE_LINES[id]||{})[g||guideId()]||''; ctx=ctx||{};
+  return t.replace(/\{名前\}/g,(typeof dispName==='function'?dispName():'')||'').replace(/\{級\}/g,ctx.grade||(typeof GRADE_NAMES!=='undefined'?GRADE_NAMES[grade]:'')||'').replace(/\{日数\}/g,ctx.days||'');
+}
+var _gdBuf={}, _gdSrc=null;
+function guideStopVoice(){ if(_gdSrc){ try{_gdSrc.stop();}catch(e){} _gdSrc=null; } }
+function guideVoice(id,g,cb){
+  g=g||guideId(); guideStopVoice();
+  if(typeof speechOn==='function'&&!speechOn()){ cb&&cb(0); return; }
+  if(SET.gvoice===false){ cb&&cb(0); return; }
+  var key=g+'/'+id, ctx=getAudioCtx(); if(!ctx||!window.fetch){ cb&&cb(0); return; }
+  function play(buf){ if(!buf){ cb&&cb(0); return; } try{ var s=ctx.createBufferSource(); s.buffer=buf; s.connect(ctx.destination); s.start(); _gdSrc=s; cb&&cb(buf.duration); }catch(e){ cb&&cb(0); } }
+  if(key in _gdBuf){ play(_gdBuf[key]); return; }
+  fetch('guide/'+key+'.mp3?v='+GUIDE_VER).then(function(r){ if(!r.ok||/html/.test(r.headers.get('content-type')||'')) throw 0; return r.arrayBuffer(); })
+    .then(function(ab){ return new Promise(function(ok,ng){ var pr=ctx.decodeAudioData(ab,ok,ng); if(pr&&pr.catch) pr.catch(function(){}); }); })
+    .then(function(b){ _gdBuf[key]=b; play(b); },function(){ _gdBuf[key]=null; play(null); });
+}
+// 画面下のふきだし（場面ごとの声かけ）
+function guideBusy(){ return (typeof voice!=='undefined'&&voice&&voice.running)||(typeof testState!=='undefined'&&testState&&!testState.finished&&mode==='test100')||!!document.getElementById('tut-box')||!!document.querySelector('.gd-pick'); }
+function guideSay(id,ctx,opt){
+  opt=opt||{};
+  if(!currentUser||currentUser.isGuest||SET.guideOff) return;
+  if(!GUIDE_LINES[id]||guideBusy()) return;
+  if(opt.daily){ var k='eiken_gd_'+id+'_'+currentUser.uid; try{ if(localStorage.getItem(k)===dayStr(new Date())) return; localStorage.setItem(k,dayStr(new Date())); }catch(e){} }
+  var old=document.getElementById('gd-bub'); if(old) old.remove();
+  clearTimeout(window._gdT);
+  var g=guideId(), b=document.createElement('div'); b.id='gd-bub';
+  b.innerHTML=guideFace(g)+'<div class="gd-tx"><div class="gd-nm">'+GUIDES[g].short+'</div>'+guideText(id,g,ctx)+'</div>';
+  b.onclick=function(){ guideStopVoice(); b.remove(); };
+  document.body.appendChild(b);
+  var txt=guideText(id,g,ctx);
+  guideVoice(id,g,function(d){ clearTimeout(window._gdT); window._gdT=setTimeout(function(){ if(b.parentNode) b.remove(); },Math.max(d*1000+1200, 2500+txt.length*90)); });
+}
+function guideLater(id,ms,ctx,opt){ setTimeout(function(){ guideSay(id,ctx,opt); },ms||0); }
+
+// ---- 案内人えらび ----
+function guidePick(cb){
+  var sel=SET.guide||null, o=document.createElement('div'); o.className='gd-pick';
+  function draw(){
+    var h='<h2>案内人をえらぼう</h2><div class="sub">タップすると声が聞けるよ（あとで設定から変えられます）</div><div class="gd-cards">';
+    Object.keys(GUIDES).forEach(function(g){
+      h+='<button class="gd-card'+(sel===g?' on':'')+'" data-g="'+g+'">'+guideFace(g)+'<div><b>'+GUIDES[g].name+'</b><small>'+GUIDES[g].desc+'</small><div class="gd-say">'+guideText('T00',g)+'</div></div></button>';
+    });
+    h+='</div><button class="gd-ok" id="gd-ok"'+(sel?'':' disabled')+'>'+(sel?GUIDES[sel].short+'に案内してもらう ▶':'案内人をえらんでね')+'</button>';
+    o.innerHTML=h;
+    o.querySelectorAll('[data-g]').forEach(function(b){ b.onclick=function(){ sel=this.dataset.g; draw(); guideVoice('T00',sel); }; });
+    document.getElementById('gd-ok').onclick=function(){ if(!sel) return; SET.guide=sel; setSave(); guideStopVoice(); o.remove(); cb&&cb(); };
+  }
+  document.body.appendChild(o); draw();
+}
+// ---- チュートリアル ----
+var TUT_STEPS=[
+  {id:'T01'},
+  {id:'T02',sel:'.mode-card[data-mode="vocab"]'},
+  {id:'T03',sel:'.mode-card[data-mode="vocab"]'},
+  {id:'T04',sel:'#hero-prog'},
+  {id:'T05',sel:'.mode-card[data-mode="mistakes"]'},
+  {id:'T06',sel:'.mode-card[data-mode="stats"]'},
+  {id:'T07',sel:'.mode-card[data-mode="test100"]'},
+  {id:'T08',sel:'.mode-card[data-mode="vocab"]'},
+  {id:'T09',sel:'#mission-box'},
+  {id:'T10',sel:'.mode-card[data-mode="town"]'},
+  {id:'T11',sel:'#ub-town'},
+  {id:'T12',sel:'.mode-card[data-mode="battle"]'},
+  {id:'T13',sel:'.mode-card[data-mode="ranking"]'},
+  {id:'T14',sel:'#set-btn'},
+  {id:'T15'}
+];
+function tutKey(){ return 'eiken_tut_'+(currentUser?currentUser.uid:''); }
+function tutDone(){ try{ return !!localStorage.getItem(tutKey()); }catch(e){ return true; } }
+function tutMaybeStart(){
+  if(!currentUser||currentUser.isGuest||tutDone()) return;
+  var gco=document.getElementById('gc-overlay'); if(gco&&gco.style.display!=='none') return;
+  if(document.querySelector('.gd-pick')||document.getElementById('tut-box')) return;
+  tutStart();
+}
+function tutStart(){
+  if(typeof inPage==='function'&&inPage()) leavePage();
+  var b=document.getElementById('gd-bub'); if(b) b.remove();
+  guidePick(function(){ tutStep(0); });
+}
+function tutClear(){
+  document.querySelectorAll('.tut-hl').forEach(function(e){ e.classList.remove('tut-hl'); });
+  var o=document.getElementById('tut-ov'); if(o) o.remove();
+  var x=document.getElementById('tut-box'); if(x) x.remove();
+}
+function tutEnd(go){
+  tutClear(); guideStopVoice();
+  try{ localStorage.setItem(tutKey(),'1'); }catch(e){}
+  if(go){ window._vocabShowLevelSelect=true; goPage('vocab'); }
+}
+function tutStep(i){
+  tutClear();
+  var st=TUT_STEPS[i]; if(!st){ tutEnd(true); return; }
+  var ov=document.createElement('div'); ov.id='tut-ov'; document.body.appendChild(ov);
+  var el=st.sel?document.querySelector(st.sel):null;
+  if(el&&el.offsetParent!==null){ el.classList.add('tut-hl'); var r=el.getBoundingClientRect(); window.scrollTo(0,Math.max(0,r.top+window.scrollY-90)); }
+  else { ov.classList.add('dim'); window.scrollTo(0,0); }
+  var g=guideId(), last=i===TUT_STEPS.length-1, box=document.createElement('div'); box.id='tut-box';
+  box.innerHTML='<div class="gd-row">'+guideFace(g)+'<div class="gd-tx"><div class="gd-nm" style="font-size:11px;color:#868E96;font-weight:800">'+GUIDES[g].short+'</div>'+guideText(st.id,g)+'</div></div>'
+    +'<div class="tut-btns">'+(last?'':'<button class="tut-skip" id="tut-skip">スキップ</button>')+'<button class="tut-next" id="tut-next">'+(last?'はじめる ▶':'つぎへ ▶')+'</button></div>'
+    +'<div class="tut-dots">'+(i+1)+' / '+TUT_STEPS.length+'</div>';
+  document.body.appendChild(box);
+  guideVoice(st.id,g);
+  document.getElementById('tut-next').onclick=function(){ tutStep(i+1); };
+  var sk=document.getElementById('tut-skip'); if(sk) sk.onclick=function(){ tutEnd(false); };
+}
+// ---- ログイン時のあいさつ ----
+function guideGreet(){
+  if(!currentUser||currentUser.isGuest||!econ||!tutDone()) return;
+  var gco=document.getElementById('gc-overlay'); if(gco&&gco.style.display!=='none') return;
+  var last=econ.lastTask, today=dayStr(new Date()), gap=0;
+  if(last){ gap=Math.round((new Date(today)-new Date(last))/86400000); }
+  var dl=(typeof townDecay==='function')?townDecay():0;
+  var id=(last&&gap>=3)?'A03':(econ.streak>=3&&last&&gap<=1)?'A02':'A01';
+  if(dl>=3) id='C04'; else if(dl>=1&&id==='A01') id='C03';
+  guideSay(id,{days:econ.streak},{daily:true});
+}
 
 // ===== ページ切り替え（ホーム ⇔ 各ページ）=====
 var PAGE_TITLES={vocab:['mode_vocab','📖','単語・熟語'],mistakes:['mode_mistakes','📕','まちがいノート'],wordlist:['mode_wordlist','📋','単語リスト'],stats:['mode_stats','📊','進捗確認'],test100:['mode_test','⏱️','100問テスト'],town:['mode_town','🏙️','マイ街'],battle:['','⚔️','街バトル'],ranking:['mode_ranking','🏆','ランキング'],settings:['','⚙️','設定']};
@@ -1248,6 +1411,9 @@ function renderVocabResult(el){
   if(correct>=Math.ceil(SET_SIZE*0.9)) missionEvent('vhigh');
   var lvGot=currentLevel?grantLevelMilestones(grade):[];
   if(lvGot.length) setTimeout(function(){ playSfx('clear',playGraduate); },200);
+  (function(){ var got100=lvGot.some(function(x){return /コンプリート/.test(x.label);}), got50=lvGot.length&&!got100;
+    var pc=Math.round(vocabSet.correct/SET_SIZE*100);
+    guideLater(got100?'V05':got50?'V04':pc===100?'V01':pc>=80?'V02':'V03', lvGot.length?2300:700); })();
 
   var html = lvGot.map(function(x){ return '<div class="ms-banner">'+x.label+'<br><span style="font-size:22px">'+pripoIcon(22)+' +'+x.coins+'プリポ！</span></div>'; }).join('');
   if(currentLevel){ var lp=vocabProgress(grade).levels[currentLevel-1]; if(lp) html+='<div style="font-size:12px;color:#185FA5;font-weight:700;text-align:center;margin-bottom:-4px">'+lname+'の進み具合 '+Math.round(lp.done/lp.count*100)+'%</div>'; }
@@ -1294,6 +1460,7 @@ function renderVocabResult(el){
 
 var testState=null,testTimer=null;
 function renderTest100Start(el){
+  if(!(testState&&!testState.finished)) guideLater('X01',500,null,{daily:true});
   if(testState&&!testState.finished){renderTest();return;}
   var gnames={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'};
 
@@ -1620,6 +1787,7 @@ function finishTest(){
   var sc=testState.correct;
   var g=testState.grade, lb=testState.label;
   if(canSync()) saveLog('test100',g,sc,100,sc);
+  setTimeout(function(){ guideSay(sc>=95?'X02':sc>=80?'X03':'X04'); },sc>=95?2600:900);
   // 95点以上で合格記録を保存
   if(sc>=95){
     setTimeout(function(){ if(typeof playSfx==='function') playSfx('clear',playGraduate); },300);
@@ -2402,6 +2570,7 @@ function onLoginComplete(user, g){
   applyGrade(g);
   updateScore();
   renderNews();
+  setTimeout(function(){ if(typeof tutMaybeStart==='function') tutMaybeStart(); if(typeof guideGreet==='function'&&tutDone()) guideGreet(); },1600);
   if(typeof nickLoad==='function') nickLoad();
 }
 
@@ -2728,6 +2897,7 @@ function completeTask(what,quiet){
   var today=dayStr(new Date());
   if(econ.lastTask===today) return;
   var revived=townDecay();
+  if(!quiet||revived) setTimeout(function(){ guideSay(revived?'C05':'O01'); },quiet?600:4200);
   econ.streak=(econ.lastTask===yesterdayStr())?econ.streak+1:1;
   econ.lastTask=today;
   var items=[{label:'🎯 今日のミッション達成',coins:10}];
@@ -3292,6 +3462,7 @@ function buildOrUpgrade(id){
   econSave(true);
   updateUserBar(true);
   try{ playSfx('build',playCorrect); }catch(e){}
+  guideLater(lv?'C02':'C01',1200);
   showToast(b.icon+' '+b.name+(lv?' が Lv.'+(lv+1)+' になりました！':' が完成しました！'),2600);
   renderContent();
 }
@@ -4310,6 +4481,7 @@ function gcSetGrade(g,method,res){
     if(method==='check') saveLog('placement',g,0,0,null);
   }
   if(typeof showToast==='function') showToast('📘 '+GC_NAMES[g]+'でスタート！');
+  setTimeout(function(){ if(typeof tutMaybeStart==='function'){ if(!tutDone()) tutMaybeStart(); else guideSay('O03',{grade:GC_NAMES[g]}); } },900);
 }
 function gradeCheckButtonHTML(){
   return '<button class="gc-open" id="gc-open">🎯 受ける級を変える／実力チェック</button>';
@@ -4386,6 +4558,7 @@ function btEarn(n,quiet){
   var b=btState(); if(b.earn>=BT_TICKET_MAX) return;
   b.earn=Math.min(BT_TICKET_MAX,b.earn+n); econSave();
   if(!quiet) showToast('⚔️ 出撃チケット +1（'+btTickets()+'枚）');
+  if(!quiet) guideLater('B04',1500,null,{daily:true});
 }
 // ---- 戦い ----
 function btFight(me,op,strat,revenge){
@@ -4488,7 +4661,7 @@ function btPopup(){
   var o=document.createElement('div'); o.id='bt-pop'; o.className='overlay btp-ov'; o.innerHTML=h; document.body.appendChild(o);
   try{ playSfx(lost?'attacked':'defended',lost?playWrong:playCorrect); }catch(e){}
   try{ if(navigator.vibrate) navigator.vibrate(lost?[120,60,120]:80); }catch(e){}
-  function close(){ btMarkSeen(); o.remove(); btRenderAlert(); }
+  function close(){ btMarkSeen(); o.remove(); btRenderAlert(); guideLater(lost?'B06':'B07',300); }
   document.getElementById('btp-ok').onclick=close;
   var rv=document.getElementById('btp-rv'); if(rv) rv.onclick=function(){ close(); bt.rev=b.id; bt.strat=null; openBattle(b.a); };
 }
@@ -4522,6 +4695,7 @@ function renderBattle(el){
   }
   if(bt.sel){ renderBattlePrep(el); return; }
   var me=btMe(), tk=btTickets(), h='';
+  if(!tk) guideLater('B05',500,null,{daily:true});
   h+='<div class="bt-head">'+btTypeBadge(me.type,56)+'<div class="bt-head-r"><div class="bt-pow">⚔️ '+me.power+'</div>'
     +'<div class="bt-tk">'+btPic('battle_ticket','🎫',22)+' ×'+tk+'</div></div></div>';
   if(me.decay) h+='<div class="bt-warn">'+DECAY_INFO[me.decay].icon+' 🛡️ ×'+BT_DECAY_MUL[me.decay]+'</div>';
@@ -4559,6 +4733,7 @@ function btOpRow(o,me,tk){
     +'<span class="bt-op-go">'+(done?'✓':full?'🛡️':'⚔️')+'</span></button>';
 }
 function renderBattlePrep(el){
+  guideLater('B01',400,null,{daily:true});
   var o=(bt.list||[]).filter(function(x){return x.uid===bt.sel;})[0];
   if(!o){ bt.sel=null; el.innerHTML='<div class="bt-empty">この相手とは今は対決できません（1週間勉強していない人）</div><button class="next-btn" onclick="bt.sel=null;renderContent()">◀</button>'; return; }
   var me=btMe(), tk=btTickets(), aff=btAff(me.type,o.type), done=btDoneToday(o.uid), full=btRecvToday(o.uid)>=BT_RECV_MAX;
@@ -4645,7 +4820,7 @@ function renderBattleResult(el){
   } else if(R.step>=3&&ph==='reveal'){
     R._t=setTimeout(function(){ if(!alive()) return; R.ph='suspense'; renderBattleResult(el); btSndDrum(); },R.fast?60:1300);
   } else if(ph==='suspense'){
-    R._t=setTimeout(function(){ if(!alive()) return; R.ph='final'; renderBattleResult(el); (r.win?btSndFinalWin:btSndFinalLose)(); },R.fast?60:1900);
+    R._t=setTimeout(function(){ if(!alive()) return; R.ph='final'; renderBattleResult(el); (r.win?btSndFinalWin:btSndFinalLose)(); guideLater(r.win?'B02':'B03',2800); },R.fast?60:1900);
   }
 }
 // ランキングから攻める
