@@ -311,6 +311,35 @@ body{background:linear-gradient(160deg,#FFF4E0 0%,#E6F4FF 50%,#F1E9FF 100%);back
 @keyframes btpfade{from{opacity:0}to{opacity:1}}
 @keyframes btppop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes btpshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+/* ページ切り替え */
+#page-bar{display:none}
+body.in-page #page-bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(4px);margin:0 -4px 10px;padding:8px 4px;border-bottom:1px solid #eef0f4}
+#page-back{border:none;background:#F1F3F5;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:800;color:#343A40;cursor:pointer}
+#page-title{font-size:16px;font-weight:900;color:#212529;display:flex;align-items:center;gap:6px}
+#page-title img{width:26px;height:26px}
+body.in-page #user-bar,body.in-page #mission-box,body.in-page #news-box,body.in-page #bt-alert,body.in-page .grade-selector,body.in-page .mode-grid{display:none!important}
+body:not(.in-page) #content-area{display:none}
+body.in-page #content-area{animation:pgin .22s ease-out}
+@keyframes pgin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+/* まちがいノートの数バッジ */
+.mode-card{position:relative}
+.mc-badge{position:absolute;top:4px;right:6px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#E03131;color:#fff;font-size:12px;font-weight:900;line-height:22px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+/* わからない */
+.choice-btn.dunno{grid-column:1/-1;background:#F8F9FA;color:#868E96;border-style:dashed}
+.choice-btn.dunno.picked{background:#FFF4E6;color:#D9480F;border-color:#FFA94D}
+/* まちがい直しへ */
+.mis-go{display:flex;align-items:center;gap:10px;width:100%;border:none;border-radius:16px;padding:12px 14px;margin:0 0 12px;background:linear-gradient(135deg,#FF8787,#E03131);color:#fff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #A61E1E;animation:misgo 1.6s ease-in-out infinite}
+.mis-go .n{margin-left:auto;background:#fff;color:#E03131;border-radius:99px;padding:2px 10px;font-size:14px}
+@keyframes misgo{0%,100%{transform:none}50%{transform:scale(1.02)}}
+/* 街の全画面 */
+#town-full{position:fixed;inset:0;z-index:500;background:#1b2430;display:flex;flex-direction:column}
+#town-full .tf-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+#town-full .tf-box{margin:0;width:max-content;min-width:100%}
+#town-full .map-wrap{border-radius:0}
+#town-full .tf-box.decay1 .map-wrap{background:linear-gradient(180deg,#C9D6E3,#E6ECF2)}#town-full .tf-box.decay2 .map-wrap{background:linear-gradient(180deg,#A9AEB6,#CFCFD2)}#town-full .tf-box.decay3 .map-wrap{background:linear-gradient(180deg,#6E6A72,#9A949A)}
+#town-full .ts-b{pointer-events:none}
+#town-full .tf-btns{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;z-index:5}
+#town-full .tf-btns button{width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.95);font-size:20px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
 .bt-al-ic{font-size:22px}.bt-al-tx{flex:1;font-size:13px}.bt-al-go{font-size:12px;font-weight:900;color:#E03131}
 
 .map-wrap{overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#CFE8FF,#EEF7FF)}
@@ -559,6 +588,7 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
     <div class="mode-card mini" data-mode="mistakes">
       <div class="mode-icon">📕</div>
       <div class="mode-title">まちがい<br>ノート</div>
+      <span class="mc-badge" id="mis-badge" style="display:none"></span>
     </div>
     <div class="mode-card mini" data-mode="wordlist">
       <div class="mode-icon">📋</div>
@@ -586,6 +616,7 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
       <div class="mode-title">ランキング</div>
     </div>
   </div>
+  <div id="page-bar"><button id="page-back" onclick="goHome()">◀ ホーム</button><span id="page-title"></span></div>
   <div class="content-area" id="content-area"></div>
 </div>
 <script>
@@ -678,11 +709,10 @@ document.querySelectorAll('.login-grade-btn').forEach(function(btn){
 });
 document.querySelectorAll('.mode-card').forEach(function(card){
   card.addEventListener('click',function(){
-    mode=this.dataset.mode;
-    if(mode==='battle'&&typeof bt!=='undefined'){ bt.list=null; bt.sel=null; bt.res=null; }
-    document.querySelectorAll('.mode-card').forEach(function(c){c.classList.remove('active');});
-    this.classList.add('active');
-    qIdx=0;answered=false;renderContent();
+    var m=this.dataset.mode;
+    if(m==='battle'&&typeof bt!=='undefined'){ bt.list=null; bt.sel=null; bt.res=null; }
+    if(m==='vocab') window._vocabShowLevelSelect=true;
+    qIdx=0;answered=false;goPage(m);
   });
 });
 
@@ -721,6 +751,50 @@ function renderContent(){
   else renderStats(el);
 }
 
+// ===== ページ切り替え（ホーム ⇔ 各ページ）=====
+var PAGE_TITLES={vocab:['mode_vocab','📖','単語・熟語'],mistakes:['mode_mistakes','📕','まちがいノート'],wordlist:['mode_wordlist','📋','単語リスト'],stats:['mode_stats','📊','進捗確認'],test100:['mode_test','⏱️','100問テスト'],town:['mode_town','🏙️','マイ街'],battle:['','⚔️','街バトル'],ranking:['mode_ranking','🏆','ランキング']};
+function inPage(){ return document.body.classList.contains('in-page'); }
+function goPage(m){
+  mode=m;
+  document.querySelectorAll('.mode-card').forEach(function(c){ c.classList.toggle('active', c.dataset.mode===m); });
+  var t=PAGE_TITLES[m]||['','',''], pt=document.getElementById('page-title');
+  if(pt) pt.innerHTML='<span>'+t[1]+'</span>'+t[2];
+  if(!inPage()){ document.body.classList.add('in-page'); try{ history.pushState({pg:1},''); }catch(e){} }
+  renderContent();
+  window.scrollTo(0,0);
+}
+function pageLeaveOK(){
+  if(mode==='test100'&&typeof testState!=='undefined'&&testState&&!testState.finished){
+    if(!confirm('テストを終了してホームに戻りますか？')) return false;
+    if(testTimer){ clearInterval(testTimer); testTimer=null; } testState=null;
+  }
+  return true;
+}
+function leavePage(){
+  if(typeof voiceStop==='function'&&typeof voice!=='undefined'&&voice) voiceStop();
+  document.body.classList.remove('in-page');
+  var tf=document.getElementById('town-full'); if(tf) tf.remove();
+  updateHeroProgress(); window.scrollTo(0,0);
+}
+function goHome(){
+  if(!pageLeaveOK()) return;
+  if(history.state&&history.state.pg){ window._pgBackOK=true; history.back(); } else leavePage();
+}
+window.addEventListener('popstate',function(){
+  var tf=document.getElementById('town-full');
+  if(tf){ tf.remove(); return; }
+  if(!inPage()) return;
+  if(!window._pgBackOK&&!pageLeaveOK()){ try{ history.pushState({pg:1},''); }catch(e){} return; }
+  window._pgBackOK=false; leavePage();
+});
+function updateMisBadge(){
+  var b=document.getElementById('mis-badge'); if(!b) return;
+  var n=(typeof currentUser!=='undefined'&&currentUser)?mistakeCount():0;
+  b.style.display=n?'block':'none'; b.textContent=n>99?'99+':n;
+}
+function gradeMisCount(g){ try{ return JSON.parse(store().getItem('eiken_mistakes')||'[]').filter(function(m){return m.grade===g;}).length; }catch(e){ return 0; } }
+function goMistakeReview(){ window._mistakesTab='review'; goPage('mistakes'); }
+
 function renderVocabLevelSelect(el){
   if(window._vocabMethod==='voice' && typeof renderVoiceSelect==='function'){ renderVoiceSelect(el); return; }
   var levels=LEVEL_MAP[grade];
@@ -728,6 +802,8 @@ function renderVocabLevelSelect(el){
   var html=(typeof vocabMethodTabs==='function'?vocabMethodTabs():'')+'<div style="font-size:14px;font-weight:600;color:#111;margin-bottom:4px">'+gnames[grade]+'</div>';
   html+=(typeof renderSetSizePicker==='function')?renderSetSizePicker():'';
   var ms=(typeof econ!=='undefined'&&econ&&econ.town&&econ.town.ms)||{}, recDone=false;
+  var anyClear=levels.some(function(r,i){ var c=r[1]-r[0]; return shuffledIdx[grade+'-'+(i+1)]&&shuffledIdx[grade+'-'+(i+1)].pos>=c; }), gmc=gradeMisCount(grade);
+  if(anyClear&&gmc) html+='<button class="mis-go" id="lv-mis-go">📕 まちがい直し ▶<span class="n">'+gmc+'</span></button>';
   html+='<div class="lv-list">';
   levels.forEach(function(range,i){
     var lv=i+1, count=range[1]-range[0];
@@ -751,6 +827,7 @@ function renderVocabLevelSelect(el){
   el.innerHTML=html;
   if(typeof bindSetSizePicker==='function') bindSetSizePicker(el);
   if(typeof bindVocabMethodTabs==='function') bindVocabMethodTabs(el);
+  var lmg=document.getElementById('lv-mis-go'); if(lmg) lmg.addEventListener('click',goMistakeReview);
   el.querySelectorAll('[data-lv]').forEach(function(btn){
     btn.addEventListener('click',function(){
       currentLevel=parseInt(this.dataset.lv);
@@ -801,6 +878,7 @@ function grantLevelMilestones(g){
   return items;
 }
 function updateHeroProgress(){
+  if(typeof updateMisBadge==='function') updateMisBadge();
   var el=document.getElementById('hero-prog'); if(!el) return;
   if(typeof currentUser==='undefined'||!currentUser){ el.innerHTML=''; return; }
   var gn={'5':'5級','4':'4級','3':'3級','p2':'準2級','2':'2級','p1':'準1級'}, p=vocabProgress(grade);
@@ -900,6 +978,7 @@ function renderVocabQuestion(el){
   q.choices.forEach(function(c){
     html += '<button class="choice-btn" data-choice="'+c.replace(/"/g,'&quot;')+'">'+c+'</button>';
   });
+  html += '<button class="choice-btn dunno" data-choice="__dunno__">🤔 わからない</button>';
   html += '</div>';
   html += '<button class="next-btn" id="vnext" style="display:none">'+(setNo<SET_SIZE?'次の問題へ →':'結果を見る 🎉')+'</button>';
 
@@ -934,7 +1013,7 @@ function renderVocabQuestion(el){
 function checkVocab(btn, correct, item, el){
   if(answered) return; answered = true;
   score.total++;
-  var chosen = btn.dataset.choice;
+  var chosen = btn.dataset.choice, dunno = chosen==='__dunno__';
   var ok = (chosen === correct);
   if(ok){ score.correct++; vocabSet.correct++; removeMistake(item[0], grade); addCoins(1); window._vcombo=(window._vcombo||0)+1; }
   else { vocabSet.wrongList.push({word:item[0], meaning:correct}); addMistake(item[0], correct, grade); window._vcombo=0; }
@@ -943,11 +1022,11 @@ function checkVocab(btn, correct, item, el){
   document.querySelectorAll('.choice-btn').forEach(function(b){
     b.classList.add('disabled');
     if(b.dataset.choice===correct) b.classList.add('correct');
-    else if(b===btn&&!ok) b.classList.add('wrong');
+    else if(b===btn&&!ok) b.classList.add(dunno?'picked':'wrong');
   });
   var fb = document.getElementById('vfb');
   fb.style.display = 'block'; fb.className = 'feedback '+(ok?'correct':'wrong');
-  fb.textContent = ok ? '正解！' : '不正解… 正解は「'+correct+'」';
+  fb.textContent = ok ? '正解！' : (dunno?'📕 正解は「':'不正解… 正解は「')+correct+'」';
   if(ok){
     playCorrect();
     setTimeout(function(){
@@ -980,6 +1059,7 @@ function renderVocabResult(el){
 
   var html = lvGot.map(function(x){ return '<div class="ms-banner">'+x.label+'<br><span style="font-size:22px">'+pripoIcon(22)+' +'+x.coins+'プリポ！</span></div>'; }).join('');
   if(currentLevel){ var lp=vocabProgress(grade).levels[currentLevel-1]; if(lp) html+='<div style="font-size:12px;color:#185FA5;font-weight:700;text-align:center;margin-bottom:-4px">'+lname+'の進み具合 '+Math.round(lp.done/lp.count*100)+'%</div>'; }
+  if(currentLevel){ var lpc=vocabProgress(grade).levels[currentLevel-1], gm=gradeMisCount(grade); if(lpc&&lpc.done>=lpc.count&&gm) html+='<button class="mis-go" id="vocab-mis-go">📕 まちがい直し ▶<span class="n">'+gm+'</span></button>'; }
   html += '<div style="text-align:center;padding:8px 0 16px">';
   html += '<div style="font-size:13px;color:#888;margin-bottom:4px">'+gnames[grade]+' '+lname+' '+SET_SIZE+'問セット完了！</div>';
   html += '<div style="font-size:56px;font-weight:700;color:'+color+'">'+correct+'<span style="font-size:20px;font-weight:400;color:#888"> / '+SET_SIZE+'</span></div>';
@@ -1004,6 +1084,7 @@ function renderVocabResult(el){
   html += '<button class="next-btn" id="vocab-back-lv" style="background:#888">レベル選択に戻る</button>';
 
   el.innerHTML = html;
+  var mg=document.getElementById('vocab-mis-go'); if(mg) mg.addEventListener('click',function(){ vocabSet={questions:[],current:0,correct:0,wrongList:[]}; goMistakeReview(); });
 
   document.getElementById('vocab-next-set').addEventListener('click',function(){
     vocabSet = {questions:[], current:0, correct:0, wrongList:[]};
@@ -1803,6 +1884,7 @@ function addMistake(word, meaning, g){
   if(mistakes.length>200) mistakes=mistakes.slice(-200);
   store().setItem('eiken_mistakes', JSON.stringify(mistakes));
   saveMistakesToCloud(mistakes);
+  if(typeof updateMisBadge==='function') updateMisBadge();
 }
 
 function removeMistake(word, g){
@@ -1817,6 +1899,7 @@ function removeMistake(word, g){
   }
   store().setItem('eiken_mistakes', JSON.stringify(mistakes));
   saveMistakesToCloud(mistakes);
+  if(typeof updateMisBadge==='function') updateMisBadge();
 }
 
 function renderWordList(el){
@@ -2155,6 +2238,7 @@ function saveLog(mode,grade,correct,total,score){
 }
 
 function doLogout(){
+  if(typeof leavePage==='function'&&inPage()) leavePage();
   if(!confirm(currentUser&&currentUser.isGuest?'ゲストモードを終了しますか？（記録は消えます）':'ログアウトしますか？')) return;
   if(voice) voiceStop();
   econFlush();
@@ -2759,11 +2843,7 @@ function decayScatter(lv){
 }
 
 function openTown(){
-  mode='town';
-  document.querySelectorAll('.mode-card').forEach(function(c){ c.classList.toggle('active', c.dataset.mode==='town'); });
-  renderContent();
-  var ca=document.getElementById('content-area');
-  if(ca&&ca.scrollIntoView) ca.scrollIntoView({behavior:'smooth',block:'start'});
+  goPage('town');
 }
 function renderTown(el){
   if(!currentUser||!econ){
@@ -2916,13 +2996,35 @@ function townSceneHTML(dl){
     var r=[[2,1],[5,4],[1,5],[6,2],[4,2],[2,6]][k], c=mapXY(r[0],r[1]), p=mapPct(c.x,c.y);
     h+='<span class="map-flag" style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;z-index:'+(12+r[0]+r[1])+'">'+townPic(['battle_flag'],'🚩',16,'',false,40)+'<small>'+f.name+'</small></span>';
   });
-  h+='</div></div><button class="map-zoom" onclick="townZoom()">'+(zoom?'➖':'🔍')+'</button>';
+  h+='</div></div><button class="map-zoom" onclick="townFull()">🔍</button>';
   return '<div class="map-box">'+h+'</div>';
 }
-function townZoom(){
-  window._townZoom=!window._townZoom;
-  var ca=document.getElementById('content-area'); if(mode==='town'&&ca) renderTown(ca);
-  if(window._townZoom){ var w=document.getElementById('map-wrap'); if(w) w.scrollLeft=(w.scrollWidth-w.clientWidth)/2; }
+function townZoom(){ townFull(); }
+// 街を全画面で見る（＋−で拡大、指でスクロール）
+function townFull(){
+  if(!econ) return;
+  var old=document.getElementById('town-full'); if(old) old.remove();
+  var dl=townDecay(), box=document.createElement('div'); box.id='town-full';
+  box.innerHTML='<div class="tf-scroll" id="tf-scroll">'+townSceneHTML(dl).replace('class="map-wrap','class="map-wrap tf-map').replace(/<button class="map-zoom"[^>]*>[^<]*<\/button>/,'')+'</div>'
+    +'<div class="tf-btns"><button id="tf-x">✕</button><button id="tf-in">＋</button><button id="tf-out">－</button></div>';
+  box.querySelector('.map-box').className='map-box tf-box decay'+dl;
+  document.body.appendChild(box);
+  var sc=document.getElementById('tf-scroll'), mp=box.querySelector('.map-wrap');
+  var W=sc.clientWidth, zs=[W, W*2, W*3.2], zi=1;
+  function apply(){
+    var cx=(sc.scrollLeft+sc.clientWidth/2)/Math.max(1,sc.scrollWidth), cy=(sc.scrollTop+sc.clientHeight/2)/Math.max(1,sc.scrollHeight);
+    if(sc.scrollWidth<=sc.clientWidth+2) cx=0.5; if(sc.scrollHeight<=sc.clientHeight+2) cy=0.5;
+    size();
+    sc.scrollLeft=cx*sc.scrollWidth-sc.clientWidth/2; sc.scrollTop=cy*sc.scrollHeight-sc.clientHeight/2;
+    document.getElementById('tf-in').disabled=zi>=zs.length-1; document.getElementById('tf-out').disabled=zi<=0;
+  }
+  function size(){ mp.style.width=zs[zi]+'px'; var mh=zs[zi]*0.6159; mp.style.marginTop=Math.max(0,(sc.clientHeight-mh)/2)+'px'; }
+  size(); sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2; sc.scrollTop=(sc.scrollHeight-sc.clientHeight)/2;
+  document.getElementById('tf-in').disabled=false; document.getElementById('tf-out').disabled=false;
+  try{ history.pushState({pg:1,tf:1},''); }catch(e){}
+  document.getElementById('tf-x').onclick=function(){ if(history.state&&history.state.tf) history.back(); else box.remove(); };
+  document.getElementById('tf-in').onclick=function(){ if(zi<zs.length-1){ zi++; apply(); } };
+  document.getElementById('tf-out').onclick=function(){ if(zi>0){ zi--; apply(); } };
 }
 function effText(eff,mult){
   return Object.keys(eff).map(function(k){
@@ -4177,10 +4279,8 @@ function btOpenFromAlert(){
   btMarkSeen(); btRenderAlert(); openBattle();
 }
 function openBattle(uid){
-  mode='battle'; bt.sel=uid||null; bt.res=null;
-  document.querySelectorAll('.mode-card').forEach(function(c){ c.classList.toggle('active', c.dataset.mode==='battle'); });
-  renderContent();
-  var ca=document.getElementById('content-area'); if(ca&&ca.scrollIntoView) ca.scrollIntoView({behavior:'smooth',block:'start'});
+  bt.sel=uid||null; bt.res=null;
+  goPage('battle');
 }
 // ---- 画面 ----
 function btTypeBadge(type,px){
