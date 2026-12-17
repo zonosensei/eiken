@@ -1445,7 +1445,10 @@ function showCountdown(cb){
     i++;
     setTimeout(step,800);
   }
-  step();
+  // 音の準備（スマホで最初の「3」が遅れて鳴らないように）
+  var ctx=(typeof getAudioCtx==='function')?getAudioCtx():null;
+  if(ctx&&ctx.state!=='running'&&ctx.resume){ var go=false, st=function(){ if(!go){ go=true; step(); } }; ctx.resume().then(st,st); setTimeout(st,400); }
+  else step();
 }
 
 // 効果音用のAudioContextは1つを使い回す（iPhoneでタップ後も音が鳴り続けるように）
