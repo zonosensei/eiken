@@ -614,6 +614,19 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
 .tt-item b{display:block;font-size:13px}.tt-item small{font-size:10px}
 .tt-item.has{background:#FFF9DB;border-color:#FCC419;color:#5C3D00}.tt-item.on{background:#FFE066;border-color:#F08C00;box-shadow:0 0 0 2px #F08C00}
 .tt-none{margin:8px auto 0;display:block;background:none;border:none;color:#999;font-size:12px;text-decoration:underline}
+
+.re-lay{display:block;margin:8px auto 0;background:#fff;border:1.5px solid #CED4DA;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;color:#495057}
+.re-lay span{color:#B87800;margin-left:4px}
+.tm-sort{display:flex;flex-wrap:wrap;gap:5px;margin:0 2px 8px}
+.tm-sort button{flex:none;background:#F1F3F5;border:none;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:#666}
+.tm-sort button.on{background:#185FA5;color:#fff}
+.tt-now{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;background:#FFF9DB;border:1.5px solid #FCC419;border-radius:12px;padding:10px 12px;text-align:left}
+.tt-now .tt-l{font-size:12px;font-weight:800;color:#8A5A00;flex:none}.tt-now b{flex:1;font-size:15px;color:#5C3D00}.tt-now small{color:#B87800;font-weight:700;flex:none}
+#tt-modal{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#tt-modal .tt-box{background:#fff;width:100%;max-width:520px;max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 22px}
+.tt-top{display:flex;align-items:center;gap:6px;margin-bottom:10px;position:sticky;top:-14px;background:#fff;padding:4px 0}
+.tt-top b{font-size:16px}.tt-top small{color:#999;font-weight:600;flex:1}
+.tt-x{background:#F1F3F5;border:none;border-radius:50%;width:34px;height:34px;font-size:16px}
 </style>
 </head>
 <body>
@@ -2777,7 +2790,7 @@ function normTown(t){
     nisa:{bal:+n.bal||0, prin:+n.prin||0, last:n.last||'', hist:Array.isArray(n.hist)?n.hist.slice(-7):[]},
     bt:(t.bt&&typeof t.bt==='object')?t.bt:null,                                 // 街バトルの出撃チケット
     bp:Array.isArray(t.bp)?t.bp.slice(-200):[],
-    tt:Array.isArray(t.tt)?t.tt:[], tsel:typeof t.tsel==='string'?t.tsel:''};                 // 称号（手に入れたもの・つけているもの）                                // 差し引き済みの対戦記録
+    tt:Array.isArray(t.tt)?t.tt:[], tsel:typeof t.tsel==='string'?t.tsel:'', seed:+t.seed||0};                 // 称号（手に入れたもの・つけているもの）                                // 差し引き済みの対戦記録
 }
 function econLoadLocal(){
   var st=store();
@@ -3272,6 +3285,7 @@ function renderTown(el){
   h+='</div>';
   h+=townSceneHTML(dl);
   h+='</div>';
+  h+='<button class="re-lay" onclick="townRelayout()">🔀 配置を変える <span>'+pripoIcon(12)+'1</span></button>';
   if(nx){
     var pct=Math.round((econ.total-st.min)/(nx.min-st.min)*100);
     h+='<div style="padding:8px 12px 10px"><div class="progress-bar-wrap" style="height:8px;margin-bottom:4px"><div class="progress-bar" style="height:8px;width:'+pct+'%;background:linear-gradient(90deg,#20C997,#0CA678)"></div></div>';
@@ -3293,8 +3307,16 @@ function renderTown(el){
   h+='<div class="town-news">'+townNews(stats).map(function(t){return '<div>'+t+'</div>';}).join('')+'</div>';
   // 地図（タイル）
   h+='<div style="font-size:13px;font-weight:800;color:#333;margin:12px 2px 8px">🗺️ 多摩境マップ </div>';
+  var srt=window._townSort||'def', SORTS=[['def','標準'],['g_asc','グレード↑'],['g_desc','グレード↓'],['c_asc','安い順'],['c_desc','高い順']];
+  h+='<div class="tm-sort">'+SORTS.map(function(x){ return '<button class="'+(srt===x[0]?'on':'')+'" onclick="window._townSort=\''+x[0]+'\';renderContent()">'+x[1]+'</button>'; }).join('')+'</div>';
   h+='<div class="town-map decay'+dl+'">';
-  BUILDINGS.forEach(function(b,i){
+  function nextCost(b){ var l=bLevel(b.id); return l>=TOWN_MAX_LV?1e9:upgradeCost(b,l); }
+  var list=BUILDINGS.slice();
+  if(srt==='g_asc') list.sort(function(a,b){ return a.stage-b.stage||a.cost-b.cost; });
+  if(srt==='g_desc') list.sort(function(a,b){ return b.stage-a.stage||b.cost-a.cost; });
+  if(srt==='c_asc') list.sort(function(a,b){ return nextCost(a)-nextCost(b); });
+  if(srt==='c_desc') list.sort(function(a,b){ var x=nextCost(a),y=nextCost(b); if(x===1e9) x=-1; if(y===1e9) y=-1; return y-x; });
+  list.forEach(function(b,i){
     var lv=bLevel(b.id), locked=si<b.stage;
     var cls='tm-tile'+(lv?' built':locked?' locked':' empty')+(lv&&dl>=2?' ruined':'');
     h+='<button class="'+cls+'" data-b="'+b.id+'" style="'+(lv?'background:'+CAT_COLORS[b.cat]+';':'')+'animation-delay:'+(i*0.02)+'s">';
@@ -3304,6 +3326,7 @@ function renderTown(el){
       h+='<span style="opacity:.35">'+townImgOrIcon(b,28,64)+'</span><span class="tm-name">'+b.name+'</span><span class="tm-sub">'+pripoIcon(11)+b.cost+'</span>';
     } else {
       h+=townImgOrIcon(b,30,68)+'<span class="tm-name">'+b.name+'</span><span class="tm-lv">'+'★'.repeat(lv)+'<span style="opacity:.25">'+'★'.repeat(TOWN_MAX_LV-lv)+'</span></span>';
+      if(srt.indexOf('c_')===0&&lv<TOWN_MAX_LV) h+='<span class="tm-sub">'+pripoIcon(11)+nextCost(b)+'</span>';
     }
     h+='</button>';
   });
@@ -3334,8 +3357,15 @@ var MAP_BLOCKS=[        // [bx,by, 4区画の建物]
   [2,2,['bamiyan',null,null,null]]                // 空き（今後の建物用）
 ];
 function isRoad(gx,gy){ return gx%3===2||gy%3===2; }
-function mapLots(){
+function mapLots(seed){
   var lots={}, spare=[];
+  if(seed){                                         // 配置替え：区画をシャッフルして割り当て
+    var all=[]; MAP_BLOCKS.forEach(function(bl){ [[0,0],[1,0],[0,1],[1,1]].forEach(function(o){ all.push({gx:bl[0]*3+o[0], gy:bl[1]*3+o[1]}); }); });
+    var r=seed>>>0; function rnd(){ r=(r*1664525+1013904223)>>>0; return r/4294967296; }
+    for(var i=all.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)), t=all[i]; all[i]=all[j]; all[j]=t; }
+    BUILDINGS.forEach(function(b,i){ if(all[i]) lots[b.id]=all[i]; });
+    return lots;
+  }
   MAP_BLOCKS.forEach(function(bl){
     [[0,0],[1,0],[0,1],[1,1]].forEach(function(o,k){
       var c={gx:bl[0]*3+o[0], gy:bl[1]*3+o[1]}, id=bl[2][k];
@@ -3384,7 +3414,7 @@ function mapDecay(dl){
   return h;
 }
 function townSceneHTML(dl,v){
-  var lots=mapLots(), si=stageIndex(v?v.total:econ.total), zoom=!!window._townZoom;
+  var lots=mapLots(v?v.seed:econ.town.seed), si=stageIndex(v?v.total:econ.total), zoom=!!window._townZoom;
   function LV(id){ return v?((v.levels&&v.levels[id])||0):bLevel(id); }
   var h='<div class="map-wrap'+(zoom?' zoom':'')+'" id="map-wrap"><div class="town-scene decay'+dl+'">'+mapGroundSVG(dl);
   BUILDINGS.forEach(function(b,i){
@@ -3402,7 +3432,7 @@ function townSceneHTML(dl,v){
     h+='</button>';
   });
   h+=mapDecay(dl);
-  (v?[]:(window._btFlags||[])).slice(0,6).forEach(function(f,k){
+  (v?[]:(window._btFlags||[]).filter(function(f){return !f.at||Date.now()-f.at<BT_FLAG_MS;})).slice(0,6).forEach(function(f,k){
     var r=[[2,1],[5,4],[1,5],[6,2],[4,2],[2,6]][k], c=mapXY(r[0],r[1]), p=mapPct(c.x,c.y);
     h+='<span class="map-flag" style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;z-index:'+(12+r[0]+r[1])+'">'+townPic(['battle_flag'],'🚩',16,'',false,40)+'<small>'+f.name+'</small></span>';
   });
@@ -4631,7 +4661,7 @@ function btApplyIncoming(){
   });
   t.bp=t.bp.slice(-200);
   if(lost){ econSave(true); updateUserBar(); }
-  window._btFlags=bt.incoming.filter(function(b){return b.win&&Date.now()-b.at<BT_FLAG_MS;}).map(function(b){return {name:b.an};});
+  window._btFlags=bt.incoming.filter(function(b){return b.win&&Date.now()-b.at<BT_FLAG_MS;}).map(function(b){return {name:b.an,at:b.at};});
   btRenderAlert(); setTimeout(btPopup,400);
 }
 function btSyncIncoming(){
@@ -4947,19 +4977,35 @@ function titleShown(){
   if(!d&&tt.indexOf('intl')>=0) d=titleDef('intl');
   return d?d.name:'';
 }
-function titleSet(id){ if(!econ) return; econ.town.tsel=id; econSave(true); updateUserBar(); renderContent(); }
+function titleSet(id){ if(!econ) return; econ.town.tsel=id; econSave(true); updateUserBar(); titlesClose(); renderContent(); }
 function titlesHTML(){
   if(!econ) return '';
-  var tt=econ.town.tt||[], cur=titleShown(), n=tt.length;
-  var h='<div class="tt-head">🏅 称号 <small>'+n+' / '+TITLES.length+'</small></div><div class="tt-grid">';
+  var n=(econ.town.tt||[]).length, cur=titleShown();
+  return '<button class="tt-now" onclick="titlesOpen()"><span class="tt-l">🏅 称号</span><b>'+(cur||'<span style="color:#aaa;font-weight:600">なし</span>')+'</b><small>'+n+'/'+TITLES.length+' ▸</small></button>';
+}
+function titlesOpen(){
+  if(!econ) return;
+  var old=document.getElementById('tt-modal'); if(old) old.remove();
+  var tt=econ.town.tt||[], cur=titleShown(), m=document.createElement('div'); m.id='tt-modal';
+  var h='<div class="tt-box"><div class="tt-top"><b>🏅 称号</b><small>'+tt.length+' / '+TITLES.length+'</small><button class="tt-x" onclick="titlesClose()">✕</button></div><div class="tt-grid">';
   TITLES.forEach(function(d){
     var has=tt.indexOf(d.id)>=0, on=has&&cur===d.name;
     h+='<button class="tt-item'+(has?' has':'')+(on?' on':'')+'"'+(has?' onclick="titleSet(\''+d.id+'\')"':' disabled')+'>'
       +'<b>'+(has?d.name:'🔒 ？？？')+'</b><small>'+d.how+'</small></button>';
   });
   h+='</div>';
-  if(n) h+='<button class="tt-none'+(econ.town.tsel==='none'?' on':'')+'" onclick="titleSet(\'none\')">称号をつけない</button>';
-  return h;
+  if(tt.length) h+='<button class="tt-none'+(econ.town.tsel==='none'?' on':'')+'" onclick="titleSet(\'none\')">称号をつけない</button>';
+  m.innerHTML=h+'</div>';
+  m.addEventListener('click',function(e){ if(e.target===m) titlesClose(); });
+  document.body.appendChild(m);
+}
+function titlesClose(){ var m=document.getElementById('tt-modal'); if(m) m.remove(); }
+function townRelayout(){
+  if(!econ) return;
+  if(econ.coins<1){ showToast('プリポが足りません'); return; }
+  econ.coins-=1; econ.town.seed=1+Math.floor(Math.random()*2147483646);
+  econSave(true); updateUserBar(true); renderContent();
+  showToast('🔀 街の配置が変わった！');
 }
 
 // ---- よその街を見に行く ----
@@ -4980,7 +5026,7 @@ function townVisit(uid){
   db.collection('users').doc(uid).get().then(function(snap){
     if(!snap.exists){ showToast('この人の街はまだありません'); return; }
     var d=snap.data()||{}, t=normTown(d.town), dl=btDecayFrom(d.lastTaskDay||'');
-    var v={uid:uid,name:(d.nick&&!nickCheck(d.nick)?d.nick:d.name)||'名無し',levels:t.levels,total:+d.coinsTotal||0,decay:dl,
+    var v={seed:t.seed,uid:uid,name:(d.nick&&!nickCheck(d.nick)?d.nick:d.name)||'名無し',levels:t.levels,total:+d.coinsTotal||0,decay:dl,
            title:d.townTitle||'',st:btStatsFrom(t.levels,dl),built:Object.keys(t.levels).filter(function(k){return t.levels[k]>0;}).length};
     _tvDecay=dl; townFull(v); _tvDecay=null;
   }).catch(function(e){ console.warn(e); showToast('街を読み込めませんでした'); });
