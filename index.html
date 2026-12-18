@@ -3312,8 +3312,8 @@ function renderTown(el){
   h+='<div class="town-map decay'+dl+'">';
   function nextCost(b){ var l=bLevel(b.id); return l>=TOWN_MAX_LV?1e9:upgradeCost(b,l); }
   var list=BUILDINGS.slice();
-  if(srt==='g_asc') list.sort(function(a,b){ return a.stage-b.stage||a.cost-b.cost; });
-  if(srt==='g_desc') list.sort(function(a,b){ return b.stage-a.stage||b.cost-a.cost; });
+  if(srt==='g_asc') list.sort(function(a,b){ return bLevel(a.id)-bLevel(b.id)||a.stage-b.stage; });
+  if(srt==='g_desc') list.sort(function(a,b){ return bLevel(b.id)-bLevel(a.id)||a.stage-b.stage; });
   if(srt==='c_asc') list.sort(function(a,b){ return nextCost(a)-nextCost(b); });
   if(srt==='c_desc') list.sort(function(a,b){ var x=nextCost(a),y=nextCost(b); if(x===1e9) x=-1; if(y===1e9) y=-1; return y-x; });
   list.forEach(function(b,i){
