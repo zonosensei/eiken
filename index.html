@@ -599,6 +599,21 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
 .vo-timer{height:100%;background:linear-gradient(90deg,#FF922B,#E03131);border-radius:8px;animation-name:votimer;animation-timing-function:linear;animation-fill-mode:forwards}
 @keyframes votimer{from{width:100%}to{width:0}}
 .vo-live{min-height:22px;font-size:17px;font-weight:800;color:#2B8A3E;margin-top:6px}
+
+.gb-chips{display:flex;justify-content:center;gap:6px;margin:0 0 8px}
+.gb-chip{background:#EDF2FF;color:#364FC7;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:3px}
+.gb-chip.st{background:#FFF4E6;color:#D9480F}
+.gm-tag{display:inline-block;margin-top:3px;background:#EDF2FF;color:#364FC7;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
+.tv-btn{display:block;margin:6px auto 10px;background:#fff;border:1.5px solid #ADB5BD;color:#495057;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700}
+.rk-see{background:#F1F3F5}
+#town-full .tv-head{background:#fff;padding:10px 14px;padding-right:64px}
+.tv-name{font-size:15px;font-weight:900;color:#222}.tv-sub{font-size:12px;color:#555;margin-top:2px}
+.tt-head{font-size:14px;font-weight:800;color:#333;margin:16px 2px 8px}.tt-head small{color:#999;font-weight:600;margin-left:4px}
+.tt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tt-item{text-align:left;background:#F8F9FA;border:1.5px solid #E9ECEF;border-radius:10px;padding:7px 9px;color:#aaa}
+.tt-item b{display:block;font-size:13px}.tt-item small{font-size:10px}
+.tt-item.has{background:#FFF9DB;border-color:#FCC419;color:#5C3D00}.tt-item.on{background:#FFE066;border-color:#F08C00;box-shadow:0 0 0 2px #F08C00}
+.tt-none{margin:8px auto 0;display:block;background:none;border:none;color:#999;font-size:12px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1409,13 +1424,14 @@ function renderVocabResult(el){
   missionEvent('vset');
   if(typeof btEarn==='function') btEarn(1);
   if(correct>=Math.ceil(SET_SIZE*0.9)) missionEvent('vhigh');
+  var gb=gradeSetBonus(grade);
   var lvGot=currentLevel?grantLevelMilestones(grade):[];
   if(lvGot.length) setTimeout(function(){ playSfx('clear',playGraduate); },200);
   (function(){ var got100=lvGot.some(function(x){return /コンプリート/.test(x.label);}), got50=lvGot.length&&!got100;
     var pc=Math.round(vocabSet.correct/SET_SIZE*100);
     guideLater(got100?'V05':got50?'V04':pc===100?'V01':pc>=80?'V02':'V03', lvGot.length?2300:700); })();
 
-  var html = lvGot.map(function(x){ return '<div class="ms-banner">'+x.label+'<br><span style="font-size:22px">'+pripoIcon(22)+' +'+x.coins+'プリポ！</span></div>'; }).join('');
+  var html = gradeBonusChips(gb)+lvGot.map(function(x){ return '<div class="ms-banner">'+x.label+'<br><span style="font-size:22px">'+pripoIcon(22)+' +'+x.coins+'プリポ！</span></div>'; }).join('');
   if(currentLevel){ var lp=vocabProgress(grade).levels[currentLevel-1]; if(lp) html+='<div style="font-size:12px;color:#185FA5;font-weight:700;text-align:center;margin-bottom:-4px">'+lname+'の進み具合 '+Math.round(lp.done/lp.count*100)+'%</div>'; }
   if(currentLevel){ var lpc=vocabProgress(grade).levels[currentLevel-1], gm=gradeMisCount(grade); if(lpc&&lpc.done>=lpc.count&&gm) html+='<button class="mis-go" id="vocab-mis-go">📕 まちがい直し ▶<span class="n">'+gm+'</span></button>'; }
   html += '<div style="text-align:center;padding:8px 0 16px">';
@@ -1796,7 +1812,7 @@ function finishTest(){
     // localStorage
     var passes=JSON.parse(store().getItem('eiken_passes')||'{}');
     if(!passes[passKey]||passes[passKey].score<sc) passes[passKey]=passData;
-    addCoins(100,'100問テスト合格ボーナス');
+    addCoins(100+10*gradeIdx(g),'100問テスト合格ボーナス');
     store().setItem('eiken_passes',JSON.stringify(passes));
     // Firestore
     if(canSync()){
@@ -2443,6 +2459,7 @@ function renderRanking(el){
         html+='<div style="font-size:11px;color:#aaa;margin-top:1px">'+(gnames[d.grade]||d.grade)+'</div>';
         html+='</div>';
         html+='<div style="font-size:17px;font-weight:700;color:'+(rank===1?'#BA7517':rank<=3?'#555':'#185FA5')+'">'+valueLabel(d)+'</div>';
+        if(!isSelf&&currentUser) html+='<button class="rk-atk rk-see" onclick="townVisit(\''+d.uid+'\')" title="街を見る">👀</button>';
         if(!isSelf&&currentUser&&!currentUser.isGuest) html+='<button class="rk-atk" onclick="btFromRanking(\''+d.uid+'\')" title="攻める">⚔️</button>';
         html+='</div>';
       });
@@ -2759,7 +2776,8 @@ function normTown(t){
     ms:(t.ms&&typeof t.ms==='object')?t.ms:{},                                   // レベル達成ボーナスの受け取り記録
     nisa:{bal:+n.bal||0, prin:+n.prin||0, last:n.last||'', hist:Array.isArray(n.hist)?n.hist.slice(-7):[]},
     bt:(t.bt&&typeof t.bt==='object')?t.bt:null,                                 // 街バトルの出撃チケット
-    bp:Array.isArray(t.bp)?t.bp.slice(-200):[]};                                // 差し引き済みの対戦記録
+    bp:Array.isArray(t.bp)?t.bp.slice(-200):[],
+    tt:Array.isArray(t.tt)?t.tt:[], tsel:typeof t.tsel==='string'?t.tsel:''};                 // 称号（手に入れたもの・つけているもの）                                // 差し引き済みの対戦記録
 }
 function econLoadLocal(){
   var st=store();
@@ -2785,11 +2803,12 @@ function econPush(){
   db.collection('users').doc(currentUser.uid).set({
     coins:econ.coins, coinsTotal:econ.total, streak:econ.streak, lastTaskDay:econ.lastTask,
     town:JSON.stringify(econ.town), econUpdatedAt:econ.ts,
-    townTitle:hasBuilding('intl')?INTL_TITLE:''
+    townTitle:titleShown()
   },{merge:true}).catch(function(e){console.warn('プリポ保存エラー',e);});
 }
 function econSave(immediate){
   if(!econ) return;
+  if(typeof titleCheck==='function') titleCheck();
   econ.ts=Date.now();
   econSaveLocal();
   if(!canSync()) return;
@@ -2997,7 +3016,7 @@ function updateUserBar(bump){
   document.getElementById('ub-guest').style.display=currentUser.isGuest?'inline-block':'none';
   document.getElementById('ub-grade').textContent='📘 '+(GRADE_NAMES[grade]||grade)+'に挑戦中';
   var t=document.getElementById('ub-title');
-  t.style.display=hasBuilding('intl')?'inline-block':'none'; t.textContent=INTL_TITLE;
+  var tn=titleShown(); t.style.display=tn?'inline-block':'none'; t.textContent=tn;
   var e=econ||emptyEcon('');
   document.getElementById('ub-coins').textContent=e.coins;
   document.getElementById('ub-streak').textContent=shownStreak();
@@ -3289,8 +3308,9 @@ function renderTown(el){
     h+='</button>';
   });
   h+='</div>';
+  h+=titlesHTML();
   h+='<details style="margin-top:12px;font-size:12px;color:#666"><summary style="cursor:pointer;font-weight:700;padding:8px 0">'+pripoIcon(14)+' プリポのもらい方</summary>';
-  h+='<div style="line-height:1.9;padding:4px 2px"><b>🎯 今日のミッション</b>（毎日内容が変わる）：+10、続けた日数だけ+1ずつアップ（最大+20）<br><b>🎁 レベルごほうび</b>：各レベル50%で+30、コンプリートで+80<br>3日連続達成：+30<br>7日連続ごと：+70<br>30日連続ごと：+300<br>単語に1問正解：+1<br>100問テスト合格（95点以上）：+100<br>英検に合格：+500<br><span style="color:#999">※ 街のステージは「累計で獲得したプリポ」で決まるので、建物を建てても街は小さくなりません。</span></div></details>';
+  h+='<div style="line-height:1.9;padding:4px 2px"><b>🎯 今日のミッション</b>（毎日内容が変わる）：+10、続けた日数だけ+1ずつアップ（最大+20）<br><b>🎁 レベルごほうび</b>：各レベル50%で+30、コンプリートで+80<br>3日連続達成：+30<br>7日連続ごと：+70<br>30日連続ごと：+300<br>単語に1問正解：+1<br>🎓 20問セットごとの級ボーナス：4級+1・3級+2・準2級+3・2級+4・準1級+5<br>🚀 学年の目安より上の級なら：さらに+3<br>100問テスト合格（95点以上）：+100（上の級ほど+10ずつアップ、準1級は+150）<br>英検に合格：+500<br><span style="color:#999">※ 街のステージは「累計で獲得したプリポ」で決まるので、建物を建てても街は小さくなりません。</span></div></details>';
   if(currentUser.isGuest) h+='<div class="lock-hint" style="margin-top:10px">👤 ゲストモードではプリポや建物はタブを閉じると消えます</div>';
   el.innerHTML=h;
   el.querySelectorAll('[data-b]').forEach(function(btn){
@@ -3363,25 +3383,26 @@ function mapDecay(dl){
   }
   return h;
 }
-function townSceneHTML(dl){
-  var lots=mapLots(), si=stageIndex(econ.total), zoom=!!window._townZoom;
+function townSceneHTML(dl,v){
+  var lots=mapLots(), si=stageIndex(v?v.total:econ.total), zoom=!!window._townZoom;
+  function LV(id){ return v?((v.levels&&v.levels[id])||0):bLevel(id); }
   var h='<div class="map-wrap'+(zoom?' zoom':'')+'" id="map-wrap"><div class="town-scene decay'+dl+'">'+mapGroundSVG(dl);
   BUILDINGS.forEach(function(b,i){
     var c=lots[b.id]; if(!c) return;
-    var lv=bLevel(b.id);
+    var lv=LV(b.id);
     if(!lv){
-      if(si<b.stage) return;                       // まだ解放されていない区画は芝生のまま
+      if(si<b.stage||v) return;                    // まだ解放されていない区画は芝生のまま（よその街では空き地も出さない）
       h+='<button class="ts-b ts-lot" data-b="'+b.id+'" style="'+mapPlace(c.gx,c.gy)+'">'+townPic(['empty'],'🚧',16,'',false,40)+'</button>';
       return;
     }
-    h+='<button class="ts-b" data-b="'+b.id+'" style="'+mapPlace(c.gx,c.gy,(1+0.05*(lv-1)).toFixed(2))+';animation-delay:'+(i*0.02)+'s">';
-    if(b.id==='home'&&currentUser) h+='<span class="ts-me">'+dispName()+'</span>';
-    h+=townImgOrIcon(b,20,60);
+    h+='<button class="ts-b"'+(v?'':' data-b="'+b.id+'"')+' style="'+mapPlace(c.gx,c.gy,(1+0.05*(lv-1)).toFixed(2))+';animation-delay:'+(i*0.02)+'s">';
+    if(b.id==='home'&&(v||currentUser)) h+='<span class="ts-me">'+(v?v.name:dispName())+'</span>';
+    h+=(v?townImgOrIconLv(b,20,60,lv):townImgOrIcon(b,20,60));
     if(lv>1) h+='<span class="ts-lv">'+'★'.repeat(lv)+'</span>';
     h+='</button>';
   });
   h+=mapDecay(dl);
-  (window._btFlags||[]).slice(0,6).forEach(function(f,k){
+  (v?[]:(window._btFlags||[])).slice(0,6).forEach(function(f,k){
     var r=[[2,1],[5,4],[1,5],[6,2],[4,2],[2,6]][k], c=mapXY(r[0],r[1]), p=mapPct(c.x,c.y);
     h+='<span class="map-flag" style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;z-index:'+(12+r[0]+r[1])+'">'+townPic(['battle_flag'],'🚩',16,'',false,40)+'<small>'+f.name+'</small></span>';
   });
@@ -3390,11 +3411,11 @@ function townSceneHTML(dl){
 }
 function townZoom(){ townFull(); }
 // 街を全画面で見る（＋−で拡大、指でスクロール）
-function townFull(){
-  if(!econ) return;
+function townFull(v){
+  if(!econ&&!v) return;
   var old=document.getElementById('town-full'); if(old) old.remove();
-  var dl=townDecay(), box=document.createElement('div'); box.id='town-full';
-  box.innerHTML='<div class="tf-scroll" id="tf-scroll">'+townSceneHTML(dl).replace('class="map-wrap','class="map-wrap tf-map').replace(/<button class="map-zoom"[^>]*>[^<]*<\/button>/,'')+'</div>'
+  var dl=v?v.decay:townDecay(), box=document.createElement('div'); box.id='town-full';
+  box.innerHTML=(v?townVisitHead(v):'')+'<div class="tf-scroll" id="tf-scroll">'+townSceneHTML(dl,v).replace('class="map-wrap','class="map-wrap tf-map').replace(/<button class="map-zoom"[^>]*>[^<]*<\/button>/,'')+'</div>'
     +'<div class="tf-btns"><button id="tf-x">✕</button><button id="tf-in">＋</button><button id="tf-out">－</button></div>';
   box.querySelector('.map-box').className='map-box tf-box decay'+dl;
   document.body.appendChild(box);
@@ -4078,6 +4099,7 @@ function voiceFinish(){
   voiceStop();
   // 出撃チケット：20問・100問を最後まで／無限モードは20問以上で1枚
   if((v.size&&v.answered>=v.size)||(!v.size&&v.answered>=20)){ if(typeof btEarn==='function') setTimeout(function(){ btEarn(1); },600); }
+  if(v.answered%20===0&&v.answered>0){ var vgb=gradeSetBonus(v.g); if(vgb.sum) setTimeout(function(){ showToast(gradeBonusText(vgb),2600); },1400); }
   var total=v.answered, c=v.correct, pct=total?Math.round(c/total*100):0;
   var color=pct>=80?'#3B6D11':pct>=60?'#BA7517':'#A32D2D';
   var lname=v.lv===0?'全レベル':'Lv.'+v.lv;
@@ -4541,12 +4563,12 @@ function btPower(st){ return Math.round(BT_CATS.reduce(function(a,c){return a+c.
 function btAff(a,b){ return BT_BEATS[a]===b?1:(BT_BEATS[b]===a?-1:0); }   // 1:有利 -1:不利
 function btMe(){
   var st=townStats(), dl=townDecay();
-  return {uid:currentUser.uid,name:dispName(),st:st,type:btType(st),decay:dl,power:btPower(st),coins:econ.coins};
+  return {uid:currentUser.uid,name:dispName(),st:st,type:btType(st),decay:dl,power:btPower(st),coins:econ.coins,gm:gradePowerFrom(econ.town.ms,currentUser.uid)};
 }
 function btFromDoc(uid,d){
   var t=normTown(d.town), dl=btDecayFrom(d.lastTaskDay||''), st=btStatsFrom(t.levels,dl);
   return {uid:uid,name:(d.nick&&!nickCheck(d.nick)?d.nick:d.name)||'名無し',grade:d.grade||'',st:st,type:btType(st),decay:dl,power:btPower(st),
-          coins:+d.coins||0,active:+d.econUpdatedAt||0,built:Object.keys(t.levels).filter(function(k){return t.levels[k]>0;}).length};
+          coins:+d.coins||0,active:+d.econUpdatedAt||0,gm:gradePowerFrom(t.ms,uid),title:d.townTitle||'',built:Object.keys(t.levels).filter(function(k){return t.levels[k]>0;}).length};
 }
 // ---- 出撃チケット ----
 function btState(){
@@ -4570,8 +4592,8 @@ function btFight(me,op,strat,revenge){
   var rest=BT_CATS.filter(function(c){return used.indexOf(c.k)<0;}); used.push(rest[Math.floor(Math.random()*rest.length)].k);
   var rounds=used.map(function(k,i){
     var c=btCat(k), luck=function(){return BT_LUCK[0]+Math.random()*(BT_LUCK[1]-BT_LUCK[0]);};
-    var a=Math.max(5,c.v(me.st))*aAff*bonus*BT_DECAY_MUL[me.decay]*luck();
-    var d=Math.max(5,c.v(op.st))*dAff*BT_DECAY_MUL[op.decay]*luck();
+    var a=Math.max(5,c.v(me.st))*aAff*bonus*BT_DECAY_MUL[me.decay]*(me.gm||1)*luck();
+    var d=Math.max(5,c.v(op.st))*dAff*BT_DECAY_MUL[op.decay]*(op.gm||1)*luck();
     return {c:k,a:Math.round(a),d:Math.round(d),w:a>=d?'a':'d',by:['atk','def','rnd'][i]};
   });
   var wins=rounds.filter(function(r){return r.w==='a';}).length, win=wins>=2;
@@ -4730,7 +4752,7 @@ function btOpRow(o,me,tk){
   var aff=btAff(me.type,o.type), done=btDoneToday(o.uid), full=btRecvToday(o.uid)>=BT_RECV_MAX;
   return '<button class="bt-op" data-op="'+o.uid+'"'+(done||full?' disabled':'')+'>'
     +btPic(BT_TYPES[o.type].img,BT_TYPES[o.type].icon,44)
-    +'<span class="bt-op-m"><b>'+o.name+'</b><small>'+BT_TYPES[o.type].name+'　⚔️ '+o.power+(o.decay?' '+DECAY_INFO[o.decay].icon:'')+'</small></span>'
+    +'<span class="bt-op-m"><b>'+o.name+(o.title?' <span class="rank-title">'+o.title+'</span>':'')+'</b><small>'+BT_TYPES[o.type].name+'　⚔️ '+o.power+(o.decay?' '+DECAY_INFO[o.decay].icon:'')+'</small></span>'
     +(aff>0?'<span class="bt-aff up">有利</span>':aff<0?'<span class="bt-aff dn">不利</span>':'')
     +'<span class="bt-op-go">'+(done?'✓':full?'🛡️':'⚔️')+'</span></button>';
 }
@@ -4741,9 +4763,10 @@ function renderBattlePrep(el){
   var me=btMe(), tk=btTickets(), aff=btAff(me.type,o.type), done=btDoneToday(o.uid), full=btRecvToday(o.uid)>=BT_RECV_MAX;
   if(!bt.strat) bt.strat=BT_CATS.slice().sort(function(a,b){return b.v(me.st)-a.v(me.st);})[0].k;
   var h='<button class="bt-back" onclick="bt.sel=null;bt.rev=null;renderContent()">◀</button>';
-  h+='<div class="bt-vs"><div class="bt-side">'+btPic(BT_TYPES[me.type].img,BT_TYPES[me.type].icon,84)+'<b>'+me.name+'</b><small>'+BT_TYPES[me.type].name+'</small></div>'
+  h+='<div class="bt-vs"><div class="bt-side">'+btPic(BT_TYPES[me.type].img,BT_TYPES[me.type].icon,84)+'<b>'+me.name+'</b><small>'+BT_TYPES[me.type].name+'</small>'+gmTag(me.gm)+'</div>'
     +'<div class="bt-vs-mid">'+btPic('battle_vs','⚔️',56)+'</div>'
-    +'<div class="bt-side">'+btPic(BT_TYPES[o.type].img,BT_TYPES[o.type].icon,84)+'<b>'+o.name+'</b><small>'+BT_TYPES[o.type].name+'</small></div></div>';
+    +'<div class="bt-side">'+btPic(BT_TYPES[o.type].img,BT_TYPES[o.type].icon,84)+'<b>'+o.name+'</b><small>'+BT_TYPES[o.type].name+'</small>'+gmTag(o.gm)+'</div></div>'
+    +'<button class="tv-btn" onclick="townVisit(\''+o.uid+'\')">👀 '+o.name+'の街を見る</button>';
   if(aff>0) h+='<div class="bt-affline up">🔥 有利 ×'+BT_AFF+'　'+BT_WHY[me.type]+'</div>';
   else if(aff<0) h+='<div class="bt-affline dn">💦 不利　相手は ×'+BT_AFF+'（'+BT_WHY[o.type]+'）</div>';
   h+='<div class="bt-affline">⚔️ ×'+(bt.rev?BT_REV+'（リベンジ）':BT_ATK)+(me.decay?'　'+DECAY_INFO[me.decay].icon+' ×'+BT_DECAY_MUL[me.decay]:'')+(o.decay?'　相手 '+DECAY_INFO[o.decay].icon+' ×'+BT_DECAY_MUL[o.decay]:'')+'</div>';
@@ -4829,6 +4852,139 @@ function renderBattleResult(el){
 function btFromRanking(uid){ bt.list=null; openBattle(uid); }
 // ログイン後に攻められた記録を確認
 setInterval(function(){ if(currentUser&&!currentUser.isGuest&&econ&&document.visibilityState==='visible') btSyncIncoming(); },5*60*1000);
+
+// ===== 級ボーナス・級の力・称号・よその街 =====
+var GRADE_ORDER=['5','4','3','p2','2','p1'];
+function gradeIdx(g){ var i=GRADE_ORDER.indexOf(g); return i<0?0:i; }
+// 学年（明日もらう名簿で埋める）：'小' '中1' '中2' '中3' '大人'
+var STUDENT_YEAR={};
+var YEAR_TARGET={'小':'5','中1':'4','中2':'3','中3':'3','大人':'p2'};
+function yearTarget(uid){ var y=STUDENT_YEAR[uid]; return y&&YEAR_TARGET[y]?YEAR_TARGET[y]:null; }
+function isStretch(g,uid){ var t=yearTarget(uid||(currentUser&&currentUser.uid)); return !!t&&gradeIdx(g)>gradeIdx(t); }
+// 20問セットごとのボーナス：級（4級+1〜準1級+5）＋背伸び（学年の目安より上の級なら+3）
+var STRETCH_BONUS=3;
+function gradeSetBonus(g){
+  var r={g:g,grade:gradeIdx(g),stretch:isStretch(g)?STRETCH_BONUS:0}; r.sum=r.grade+r.stretch;
+  if(r.sum&&econ&&currentUser){ econ.coins+=r.sum; econ.total+=r.sum; econSave(); updateUserBar(true); }
+  return r;
+}
+function gradeBonusText(b){
+  var t=[]; if(b.grade) t.push('🎓 '+GRADE_NAMES[b.g]+' +'+b.grade); if(b.stretch) t.push('🚀 背伸び +'+b.stretch);
+  return pripoIcon(16)+' '+t.join('　');
+}
+function gradeBonusChips(b){
+  if(!b||!b.sum) return '';
+  var h='<div class="gb-chips">';
+  if(b.grade) h+='<span class="gb-chip">🎓 '+GRADE_NAMES[b.g]+' '+pripoIcon(13)+'+'+b.grade+'</span>';
+  if(b.stretch) h+='<span class="gb-chip st">🚀 背伸び '+pripoIcon(13)+'+'+b.stretch+'</span>';
+  return h+'</div>';
+}
+// 級の力（街バトル）：100%にしたレベル1つごとに、級が高いほど大きく強くなる。背伸びの級は1.5倍。上限 ×1.08
+var GP_W={'5':0.002,'4':0.003,'3':0.004,'p2':0.005,'2':0.006,'p1':0.007}, GP_MAX=0.08;
+function gradePowerFrom(ms,uid){
+  if(!window.GP_W) return 1;
+  var add=0, t=yearTarget(uid);
+  Object.keys(ms||{}).forEach(function(k){
+    var m=/^(\w+)-(\d+)-100$/.exec(k); if(!m||!GP_W[m[1]]) return;
+    add+=GP_W[m[1]]*(t&&gradeIdx(m[1])>gradeIdx(t)?1.5:1);
+  });
+  return 1+Math.min(GP_MAX,Math.round(add*1000)/1000);
+}
+function gmTag(gm){ return gm>1.0005?'<span class="gm-tag">🎓 ×'+gm.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+'</span>':''; }
+
+// ---- 称号 ----
+function lvOf(L,ids){ return ids.map(function(id){return L[id]||0;}); }
+function allAt(L,ids,n){ return lvOf(L,ids).every(function(x){return x>=n;}); }
+function sumOf(L,ids){ return lvOf(L,ids).reduce(function(a,b){return a+b;},0); }
+function catIds(c){ return BUILDINGS.filter(function(b){return b.cat===c;}).map(function(b){return b.id;}); }
+function msDone(ms,g){ return Object.keys(ms||{}).filter(function(k){ return /-100$/.test(k)&&(!g||k.indexOf(g+'-')===0); }).length; }
+var TITLES=[
+  {id:'first', name:'🏠 はじめの一歩', how:'自分の家を建てる',             ok:function(L){return (L.home||0)>=1;}},
+  {id:'intl',  name:'🌍 国際人',       how:'国際センターを建てる',         ok:function(L){return (L.intl||0)>=1;}},
+  {id:'mayor', name:'🏛️ 市長',         how:'交番・消防署・病院をすべて★3', ok:function(L){return allAt(L,['koban','fire','hospital'],3);}},
+  {id:'mayor2',name:'👑 名誉市長',     how:'交番・消防署・病院をすべて★5', ok:function(L){return allAt(L,['koban','fire','hospital'],5);}},
+  {id:'enta',  name:'🎉 エンタメの王', how:'食べる・遊ぶの建物の★を合計25', ok:function(L){return sumOf(L,catIds('食べる').concat(catIds('遊ぶ')))>=25;}},
+  {id:'gourmet',name:'🍽️ グルメ王',    how:'食べるの建物をぜんぶ建てる',   ok:function(L){return allAt(L,catIds('食べる'),1);}},
+  {id:'ramen', name:'🍜 ラーメン博士', how:'ラーメン屋とがっとんを★5',     ok:function(L){return allAt(L,['ramen','gatton'],5);}},
+  {id:'brain', name:'🎓 学問の神',     how:'学びの建物の★を合計20',         ok:function(L){return sumOf(L,catIds('学び'))>=20;}},
+  {id:'prince',name:'🏰 プリンスの王', how:'プリンス進学院を★5',            ok:function(L){return (L.prince||0)>=5;}},
+  {id:'forest',name:'🌳 森の守り人',   how:'自然の建物をすべて★3',          ok:function(L){return allAt(L,catIds('自然'),3);}},
+  {id:'shop',  name:'🛍️ ショッピング王',how:'買い物の建物をぜんぶ建てる',   ok:function(L){return allAt(L,catIds('買い物'),1);}},
+  {id:'health',name:'💪 健康マニア',   how:'エニタイムと病院を★3',          ok:function(L){return allAt(L,['anytime','hospital'],3);}},
+  {id:'station',name:'🚉 駅長',        how:'多摩境駅を★5',                  ok:function(L){return (L.station||0)>=5;}},
+  {id:'factory',name:'🏭 工場長',      how:'おしぼり工場を★5',              ok:function(L){return (L.oshibori||0)>=5;}},
+  {id:'gamble',name:'🎰 勝負師',       how:'パチンコを★5',                  ok:function(L){return (L.pachinko||0)>=5;}},
+  {id:'rich',  name:'💰 大富豪',       how:'プリポを3000ためる',            ok:function(L,c){return c.coins>=3000;}},
+  {id:'invest',name:'🏦 投資家',       how:'つみたてNISAの残高500',         ok:function(L,c){return (L.bank||0)>=1&&c.nisa>=500;}},
+  {id:'streak',name:'🔥 継続の鬼',     how:'30日連続でミッション達成',      ok:function(L,c){return c.streak>=30;}},
+  {id:'hunter',name:'📖 単語ハンター', how:'レベルを10個コンプリート',      ok:function(L,c){return msDone(c.ms)>=10;}},
+  {id:'builder',name:'🏗️ 建設王',      how:'すべての建物を建てる',          ok:function(L){return BUILDINGS.every(function(b){return (L[b.id]||0)>=1;});}},
+  {id:'legend',name:'🌟 伝説の都市',   how:'すべての建物を★5',              ok:function(L){return BUILDINGS.every(function(b){return (L[b.id]||0)>=5;});}},
+  {id:'capital',name:'🗼 英語の都の主',how:'街を「英語の都・多摩境」にする',ok:function(L,c){return c.total>=3000;}}
+].concat(GRADE_ORDER.map(function(g){
+  return {id:'m_'+g, name:'🥇 '+GRADE_NAMES[g]+'マスター', how:GRADE_NAMES[g]+'の全レベルをコンプリート',
+    ok:function(L,c){ var n=(typeof vocabProgress==='function')?vocabProgress(g).levels.length:0; return n>0&&msDone(c.ms,g)>=n; }};
+}));
+function titleDef(id){ return TITLES.filter(function(t){return t.id===id;})[0]; }
+function titleCtx(){ var t=econ.town; return {coins:econ.coins,total:econ.total,streak:econ.streak,ms:t.ms||{},nisa:(t.nisa&&t.nisa.bal)||0}; }
+var _ttBusy=false;
+function titleCheck(){
+  if(!window.TITLES||!econ||!currentUser||_ttBusy) return;
+  var t=econ.town; if(!t.tt) t.tt=[];
+  var L=t.levels||{}, c=titleCtx(), got=[];
+  TITLES.forEach(function(d){ if(t.tt.indexOf(d.id)<0){ try{ if(d.ok(L,c)) got.push(d); }catch(e){} } });
+  if(!got.length) return;
+  got.forEach(function(d){ t.tt.push(d.id); });
+  if(!t.tsel) t.tsel=got[got.length-1].id;            // まだ何もつけていなければ、新しい称号を自動でつける
+  if(typeof updateUserBar==='function') setTimeout(function(){ updateUserBar(); },0);
+  got.forEach(function(d,i){ setTimeout(function(){ showToast('🏅 新しい称号！ <b>'+d.name+'</b>',3200); if(typeof playSfx==='function') playSfx('bonus'); },2600+i*3400); });
+}
+function titleShown(){
+  if(!window.TITLES||!econ||!econ.town) return '';
+  var t=econ.town, tt=t.tt||[];
+  if(t.tsel==='none') return '';
+  var d=t.tsel&&tt.indexOf(t.tsel)>=0?titleDef(t.tsel):null;
+  if(!d&&tt.indexOf('intl')>=0) d=titleDef('intl');
+  return d?d.name:'';
+}
+function titleSet(id){ if(!econ) return; econ.town.tsel=id; econSave(true); updateUserBar(); renderContent(); }
+function titlesHTML(){
+  if(!econ) return '';
+  var tt=econ.town.tt||[], cur=titleShown(), n=tt.length;
+  var h='<div class="tt-head">🏅 称号 <small>'+n+' / '+TITLES.length+'</small></div><div class="tt-grid">';
+  TITLES.forEach(function(d){
+    var has=tt.indexOf(d.id)>=0, on=has&&cur===d.name;
+    h+='<button class="tt-item'+(has?' has':'')+(on?' on':'')+'"'+(has?' onclick="titleSet(\''+d.id+'\')"':' disabled')+'>'
+      +'<b>'+(has?d.name:'🔒 ？？？')+'</b><small>'+d.how+'</small></button>';
+  });
+  h+='</div>';
+  if(n) h+='<button class="tt-none'+(econ.town.tsel==='none'?' on':'')+'" onclick="titleSet(\'none\')">称号をつけない</button>';
+  return h;
+}
+
+// ---- よその街を見に行く ----
+var _tvDecay=null;
+function townImgOrIconLv(b,size,imgSize,lv){
+  if(_tvDecay>=2) return townPic([b.id+'_ruin',b.id],b.icon,size,'',true,imgSize);
+  var keys=[]; for(var k=Math.min(lv,TOWN_MAX_LV);k>=1;k--) keys.push(b.id+'_lv'+k); keys.push(b.id);
+  return townPic(keys,b.icon,size,'',false,imgSize);
+}
+function townVisitHead(v){
+  return '<div class="tv-head"><div class="tv-name">👀 '+v.name+'の街</div>'
+    +'<div class="tv-sub">'+(v.title?'<span class="rank-title">'+v.title+'</span> ':'')
+    +TOWN_STAGES[stageIndex(v.total)].icon+' '+TOWN_STAGES[stageIndex(v.total)].name
+    +'　🏠 '+v.built+'　総合 <b>'+townRank(v.st)+'</b>'+(v.decay?'　'+DECAY_INFO[v.decay].icon:'')+'</div></div>';
+}
+function townVisit(uid){
+  if(!window.db||!uid) return;
+  db.collection('users').doc(uid).get().then(function(snap){
+    if(!snap.exists){ showToast('この人の街はまだありません'); return; }
+    var d=snap.data()||{}, t=normTown(d.town), dl=btDecayFrom(d.lastTaskDay||'');
+    var v={uid:uid,name:(d.nick&&!nickCheck(d.nick)?d.nick:d.name)||'名無し',levels:t.levels,total:+d.coinsTotal||0,decay:dl,
+           title:d.townTitle||'',st:btStatsFrom(t.levels,dl),built:Object.keys(t.levels).filter(function(k){return t.levels[k]>0;}).length};
+    _tvDecay=dl; townFull(v); _tvDecay=null;
+  }).catch(function(e){ console.warn(e); showToast('街を読み込めませんでした'); });
+}
 
 </script>
 </body>
