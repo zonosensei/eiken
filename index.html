@@ -894,6 +894,7 @@ function playGraduate(){
   });
 }
 function showGraduate(word){
+  if(hasBuilding('kochu')) setTimeout(function(){ addCoins(3,'🏫 小山中学校'); },2400);
   playGraduate();
   var o=document.createElement('div'); o.className='grad-fx';
   var conf=''; for(var i=0;i<14;i++) conf+='<span class="grad-conf" style="left:'+(4+i*7)+'%;animation-delay:'+(i%5*0.12)+'s">'+['🎉','✨','🎊','⭐'][i%4]+'</span>';
@@ -1828,7 +1829,7 @@ function finishTest(){
     // localStorage
     var passes=JSON.parse(store().getItem('eiken_passes')||'{}');
     if(!passes[passKey]||passes[passKey].score<sc) passes[passKey]=passData;
-    addCoins(100+10*gradeIdx(g),'100問テスト合格ボーナス');
+    addCoins(100+10*gradeIdx(g)+(hasBuilding('gyukaku')?20:0),'100問テスト合格ボーナス'+(hasBuilding('gyukaku')?'（🥩牛角+20）':''));
     store().setItem('eiken_passes',JSON.stringify(passes));
     // Firestore
     if(canSync()){
@@ -3130,11 +3131,14 @@ var BUILDINGS=[
   {id:'sushiro',  name:'スシロー',       icon:'🍣', cat:'食べる',   cost:70,  stage:1, eff:{hp:4,ri:-1}},
   {id:'bamiyan',  name:'バーミヤン',     icon:'🥟', cat:'食べる',   cost:70,  stage:1, eff:{hp:3,ri:-1,cv:1}},
   {id:'koban',    name:'交番',           icon:'🚓', cat:'安心',     cost:80,  stage:1, eff:{sa:6}},
-  {id:'kochu',    name:'小山中学校',     icon:'🏫', cat:'学び',     cost:120, stage:2, eff:{ac:4,he:1}},
+  {id:'kochu',    name:'小山中学校',     icon:'🏫', cat:'学び',     cost:120, stage:2, eff:{ac:4,he:1},
+     perk:'まちがいノートで単語を卒業させるたびに +3プリポ'},
   {id:'library',  name:'図書館',         icon:'🏛️', cat:'学び',     cost:150, stage:2, eff:{ac:4,hp:1},
      perk:'単語・熟語クイズの1セットを30問・50問に増やせる'},
-  {id:'xebio',    name:'ゼビオ',         icon:'🏀', cat:'買い物',   cost:120, stage:2, eff:{he:4,ri:1,hp:1}},
-  {id:'aoyama',   name:'洋服の青山',     icon:'👔', cat:'買い物',   cost:100, stage:2, eff:{ri:2,hp:1}},
+  {id:'xebio',    name:'ゼビオ',         icon:'🏀', cat:'買い物',   cost:120, stage:2, eff:{he:4,ri:1,hp:1},
+     perk:'スポーツの力：街バトルで攻めるとき ×1.03'},
+  {id:'aoyama',   name:'洋服の青山',     icon:'👔', cat:'買い物',   cost:100, stage:2, eff:{ri:2,hp:1},
+     perk:'きちんとした街：街バトルで守るとき ×1.03'},
   {id:'gatton',   name:'がっとん',       icon:'🍜', cat:'食べる',   cost:90,  stage:2, eff:{hp:5,he:-2}},
   {id:'hospital', name:'病院',           icon:'🏥', cat:'安心',     cost:180, stage:2, eff:{he:7,sa:1},
      perk:'お休み保険：週に1回だけ、1日休んでも連続記録が途切れない'},
@@ -3153,8 +3157,10 @@ var BUILDINGS=[
   {id:'soba',     name:'蕎麦屋',         icon:'🥢', cat:'食べる',   cost:60,  stage:1, eff:{hp:3,he:1}},
   {id:'gas',      name:'ガソリンスタンド', icon:'⛽', cat:'交通',   cost:70,  stage:1, eff:{cv:4,ri:1,na:-1}},
   {id:'laohana',  name:'la ohana',       icon:'🌺', cat:'食べる',   cost:80,  stage:1, eff:{hp:4,na:1,ri:-1}},
-  {id:'gyukaku',  name:'牛角',           icon:'🥩', cat:'食べる',   cost:110, stage:2, eff:{hp:5,he:-1,ri:-1}},
-  {id:'anytime',  name:'エニタイムフィットネス', icon:'🏋️', cat:'健康', cost:140, stage:2, eff:{he:6,hp:2,ri:-1}},
+  {id:'gyukaku',  name:'牛角',           icon:'🥩', cat:'食べる',   cost:110, stage:2, eff:{hp:5,he:-1,ri:-1},
+     perk:'ごほうび焼肉：100問テスト合格ボーナスが +20'},
+  {id:'anytime',  name:'エニタイムフィットネス', icon:'🏋️', cat:'健康', cost:140, stage:2, eff:{he:6,hp:2,ri:-1},
+     perk:'声の筋トレ：音声モードで20問答えるたびに +2プリポ'},
   {id:'bank',     name:'銀行',           icon:'🏦', cat:'お金',     cost:200, stage:2, eff:{ri:5,sa:1},
      perk:'「つみたてNISA」でプリポを運用できる（ミッション達成日に増えたり減ったり）'}
 ];
@@ -4154,6 +4160,7 @@ function voiceFinish(){
   voiceStop();
   // 出撃チケット：20問・100問を最後まで／無限モードは20問以上で1枚
   if((v.size&&v.answered>=v.size)||(!v.size&&v.answered>=20)){ if(typeof btEarn==='function') setTimeout(function(){ btEarn(1); },600); }
+  if(v.answered%20===0&&v.answered>0&&hasBuilding('anytime')) setTimeout(function(){ addCoins(2,'🏋️ 声の筋トレ'); },4200);
   if(v.answered%20===0&&v.answered>0){ var vgb=gradeSetBonus(v.g); if(vgb.sum) setTimeout(function(){ showToast(gradeBonusText(vgb),2600); },1400); }
   var total=v.answered, c=v.correct, pct=total?Math.round(c/total*100):0;
   var color=pct>=80?'#3B6D11':pct>=60?'#BA7517':'#A32D2D';
@@ -4618,12 +4625,12 @@ function btPower(st){ return Math.round(BT_CATS.reduce(function(a,c){return a+c.
 function btAff(a,b){ return BT_BEATS[a]===b?1:(BT_BEATS[b]===a?-1:0); }   // 1:有利 -1:不利
 function btMe(){
   var st=townStats(), dl=townDecay();
-  return {uid:currentUser.uid,name:dispName(),st:st,type:btType(st),decay:dl,power:btPower(st),coins:econ.coins,gm:gradePowerFrom(econ.town.ms,currentUser.uid)};
+  return {uid:currentUser.uid,name:dispName(),st:st,type:btType(st),decay:dl,power:btPower(st),coins:econ.coins,gm:gradePowerFrom(econ.town.ms,currentUser.uid),atk:hasBuilding('xebio')?1.03:1};
 }
 function btFromDoc(uid,d){
   var t=normTown(d.town), dl=btDecayFrom(d.lastTaskDay||''), st=btStatsFrom(t.levels,dl);
   return {uid:uid,name:(d.nick&&!nickCheck(d.nick)?d.nick:d.name)||'名無し',grade:d.grade||'',st:st,type:btType(st),decay:dl,power:btPower(st),
-          coins:+d.coins||0,active:+d.econUpdatedAt||0,gm:gradePowerFrom(t.ms,uid),title:d.townTitle||'',built:Object.keys(t.levels).filter(function(k){return t.levels[k]>0;}).length};
+          coins:+d.coins||0,active:+d.econUpdatedAt||0,gm:gradePowerFrom(t.ms,uid),title:d.townTitle||'',def:(t.levels.aoyama>0)?1.03:1,built:Object.keys(t.levels).filter(function(k){return t.levels[k]>0;}).length};
 }
 // ---- 出撃チケット ----
 function btState(){
@@ -4647,8 +4654,8 @@ function btFight(me,op,strat,revenge){
   var rest=BT_CATS.filter(function(c){return used.indexOf(c.k)<0;}); used.push(rest[Math.floor(Math.random()*rest.length)].k);
   var rounds=used.map(function(k,i){
     var c=btCat(k), luck=function(){return BT_LUCK[0]+Math.random()*(BT_LUCK[1]-BT_LUCK[0]);};
-    var a=Math.max(5,c.v(me.st))*aAff*bonus*BT_DECAY_MUL[me.decay]*(me.gm||1)*luck();
-    var d=Math.max(5,c.v(op.st))*dAff*BT_DECAY_MUL[op.decay]*(op.gm||1)*luck();
+    var a=Math.max(5,c.v(me.st))*aAff*bonus*BT_DECAY_MUL[me.decay]*(me.gm||1)*(me.atk||1)*luck();
+    var d=Math.max(5,c.v(op.st))*dAff*BT_DECAY_MUL[op.decay]*(op.gm||1)*(op.def||1)*luck();
     return {c:k,a:Math.round(a),d:Math.round(d),w:a>=d?'a':'d',by:['atk','def','rnd'][i]};
   });
   var wins=rounds.filter(function(r){return r.w==='a';}).length, win=wins>=2;
