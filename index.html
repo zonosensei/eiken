@@ -603,6 +603,7 @@ body.has-bg{background-size:cover;background-position:center;background-attachme
 .gb-chips{display:flex;justify-content:center;gap:6px;margin:0 0 8px}
 .gb-chip{background:#EDF2FF;color:#364FC7;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:3px}
 .gb-chip.st{background:#FFF4E6;color:#D9480F}
+.gb-chip.fv{background:#FFF0F6;color:#C2255C}
 .gm-tag{display:inline-block;margin-top:3px;background:#EDF2FF;color:#364FC7;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
 .tv-btn{display:block;margin:6px auto 10px;background:#fff;border:1.5px solid #ADB5BD;color:#495057;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700}
 .rk-see{background:#F1F3F5}
@@ -1439,6 +1440,7 @@ function renderVocabResult(el){
   if(typeof btEarn==='function') btEarn(1);
   if(correct>=Math.ceil(SET_SIZE*0.9)) missionEvent('vhigh');
   var gb=gradeSetBonus(grade);
+  if(correct===SET_SIZE&&hasBuilding('pachinko')){ addCoins(5); gb.fever=5; }
   var lvGot=currentLevel?grantLevelMilestones(grade):[];
   if(lvGot.length) setTimeout(function(){ playSfx('clear',playGraduate); },200);
   (function(){ var got100=lvGot.some(function(x){return /コンプリート/.test(x.label);}), got50=lvGot.length&&!got100;
@@ -2791,7 +2793,7 @@ function normTown(t){
     nisa:{bal:+n.bal||0, prin:+n.prin||0, last:n.last||'', hist:Array.isArray(n.hist)?n.hist.slice(-7):[]},
     bt:(t.bt&&typeof t.bt==='object')?t.bt:null,                                 // 街バトルの出撃チケット
     bp:Array.isArray(t.bp)?t.bp.slice(-200):[],
-    tt:Array.isArray(t.tt)?t.tt:[], tsel:typeof t.tsel==='string'?t.tsel:'', seed:+t.seed||0};                 // 称号（手に入れたもの・つけているもの）                                // 差し引き済みの対戦記録
+    tt:Array.isArray(t.tt)?t.tt:[], tsel:typeof t.tsel==='string'?t.tsel:'', seed:+t.seed||0, hpUsed:typeof t.hpUsed==='string'?t.hpUsed:''};                 // 称号（手に入れたもの・つけているもの）                                // 差し引き済みの対戦記録
 }
 function econLoadLocal(){
   var st=store();
@@ -2884,11 +2886,18 @@ var MISSION_POOL=[
   {id:'test',   icon:'⏱️', text:'100問テストを受ける',               ev:'test',   goal:1}
 ];
 function yesterdayStr(){ var n=new Date(); return dayStr(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)); }
+function dayBeforeStr(){ var n=new Date(); return dayStr(new Date(n.getFullYear(),n.getMonth(),n.getDate()-2)); }
+// 病院のお休み保険：おとといまで続けていて、この7日間に保険を使っていなければ、1日休んでもつながる
+function hospitalCover(){
+  if(!econ||!hasBuilding('hospital')||econ.lastTask!==dayBeforeStr()) return false;
+  var u=econ.town.hpUsed; if(!u) return true;
+  var d=parseDay(u); return !d||(Date.now()-d.getTime())>=7*86400000;
+}
 function shownStreak(){
   if(!econ) return 0;
-  return (econ.lastTask===dayStr(new Date())||econ.lastTask===yesterdayStr())?econ.streak:0;
+  return (econ.lastTask===dayStr(new Date())||econ.lastTask===yesterdayStr()||hospitalCover())?econ.streak:0;
 }
-function nextStreak(){ return (econ&&econ.lastTask===yesterdayStr())?econ.streak+1:1; }
+function nextStreak(){ return (econ&&(econ.lastTask===yesterdayStr()||hospitalCover()))?econ.streak+1:1; }
 function missionReward(st){ return 10+Math.min(Math.max(st-1,0),10); }   // 続けるほど 1日+1ずつアップ（最大+20）
 function mistakeCount(){ try{ return JSON.parse(store().getItem('eiken_mistakes')||'[]').length; }catch(e){ return 0; } }
 function missionState(){
@@ -2933,9 +2942,13 @@ function completeTask(what,quiet){
   if(econ.lastTask===today) return;
   var revived=townDecay();
   if(!quiet||revived) setTimeout(function(){ guideSay(revived?'C05':'O01'); },quiet?600:4200);
-  econ.streak=(econ.lastTask===yesterdayStr())?econ.streak+1:1;
+  var covered=econ.lastTask!==yesterdayStr()&&hospitalCover();
+  econ.streak=(econ.lastTask===yesterdayStr()||covered)?econ.streak+1:1;
+  if(covered) econ.town.hpUsed=today;
   econ.lastTask=today;
   var items=[{label:'🎯 今日のミッション達成',coins:10}];
+  if(covered) setTimeout(function(){ showToast('🏥 お休み保険で連続記録キープ！',3200); },quiet?4200:600);
+  if(hasBuilding('oshibori')) items.push({label:'🏭 工場の売上',coins:3});
   if(econ.streak>=2) items.push({label:'📈 '+econ.streak+'日続けたボーナス',coins:missionReward(econ.streak)-10});
   if(econ.streak===3) items.push({label:'🔥 3日連続ボーナス',coins:30});
   if(econ.streak%7===0) items.push({label:'🔥 7日連続ボーナス',coins:70});
@@ -3123,12 +3136,18 @@ var BUILDINGS=[
   {id:'xebio',    name:'ゼビオ',         icon:'🏀', cat:'買い物',   cost:120, stage:2, eff:{he:4,ri:1,hp:1}},
   {id:'aoyama',   name:'洋服の青山',     icon:'👔', cat:'買い物',   cost:100, stage:2, eff:{ri:2,hp:1}},
   {id:'gatton',   name:'がっとん',       icon:'🍜', cat:'食べる',   cost:90,  stage:2, eff:{hp:5,he:-2}},
-  {id:'hospital', name:'病院',           icon:'🏥', cat:'安心',     cost:180, stage:2, eff:{he:7,sa:1}},
-  {id:'fire',     name:'消防署',         icon:'🚒', cat:'安心',     cost:150, stage:2, eff:{sa:5,he:1}},
-  {id:'cainz',    name:'カインズ',       icon:'🔨', cat:'買い物',   cost:160, stage:3, eff:{ri:3,cv:3}},
-  {id:'oshibori', name:'おしぼり工場',   icon:'🏭', cat:'産業',     cost:180, stage:3, eff:{ri:7,na:-3,he:-1}},
-  {id:'pachinko', name:'パチンコ',       icon:'🎰', cat:'遊ぶ',     cost:150, stage:3, eff:{hp:6,ri:-4,sa:-2,ac:-1}},
-  {id:'costco',   name:'コストコ',       icon:'🛒', cat:'買い物',   cost:300, stage:4, eff:{ri:6,cv:3,hp:2,na:-2}},
+  {id:'hospital', name:'病院',           icon:'🏥', cat:'安心',     cost:180, stage:2, eff:{he:7,sa:1},
+     perk:'お休み保険：週に1回だけ、1日休んでも連続記録が途切れない'},
+  {id:'fire',     name:'消防署',         icon:'🚒', cat:'安心',     cost:150, stage:2, eff:{sa:5,he:1},
+     perk:'防火：街バトルで負けても、うばわれるプリポが半分'},
+  {id:'cainz',    name:'カインズ',       icon:'🔨', cat:'買い物',   cost:160, stage:3, eff:{ri:3,cv:3},
+     perk:'DIY：街の配置替えが無料'},
+  {id:'oshibori', name:'おしぼり工場',   icon:'🏭', cat:'産業',     cost:180, stage:3, eff:{ri:7,na:-3,he:-1},
+     perk:'工場の売上：今日のミッションを達成するたびに +3プリポ'},
+  {id:'pachinko', name:'カジノ',         icon:'🎰', cat:'遊ぶ',     cost:150, stage:3, eff:{hp:6,ri:-4,sa:-2,ac:-1},
+     perk:'フィーバー：単語・熟語のセットで全問正解したら +5プリポ'},
+  {id:'costco',   name:'コストコ',       icon:'🛒', cat:'買い物',   cost:300, stage:4, eff:{ri:6,cv:3,hp:2,na:-2},
+     perk:'まとめ買い：建設・アップグレード代がすべて10%引き'},
   {id:'intl',     name:'国際センター',   icon:'🌐', cat:'学び',     cost:500, stage:4, eff:{ac:4,cv:2,hp:1},
      perk:'ランキングとヘッダーに称号「🌍 国際人」が付く'},
   {id:'soba',     name:'蕎麦屋',         icon:'🥢', cat:'食べる',   cost:60,  stage:1, eff:{hp:3,he:1}},
@@ -3142,7 +3161,7 @@ var BUILDINGS=[
 var CAT_COLORS={'くらし':'#FFF3BF','交通':'#E7F5FF','自然':'#EBFBEE','買い物':'#FFF4E6','学び':'#EDF2FF','食べる':'#FFF0F6','安心':'#F3F0FF','産業':'#F1F3F5','遊ぶ':'#FFF9DB','健康':'#FFF5F5','お金':'#E6FCF5'};
 function bDef(id){ return BUILDINGS.filter(function(b){return b.id===id;})[0]; }
 function bLevel(id){ return (econ&&econ.town.levels&&econ.town.levels[id])||0; }
-function upgradeCost(b,lv){ return b.cost*(lv+1); }   // 建設 = cost、Lv2 = cost×2 …
+function upgradeCost(b,lv){ var c=b.cost*(lv+1); return (econ&&econ.town&&econ.town.levels&&econ.town.levels.costco>0)?Math.round(c*0.9):c; }   // 建設 = cost、Lv2 = cost×2 …
 function townStats(){
   var raw={}; TOWN_STATS.forEach(function(s){raw[s.k]=0;});
   BUILDINGS.forEach(function(b){ var lv=bLevel(b.id); if(!lv) return; Object.keys(b.eff).forEach(function(k){ raw[k]+=b.eff[k]*lv; }); });
@@ -3167,7 +3186,7 @@ function townNews(st){
   if(st.na<30) n.push('🌫️ 空気がよごれてきました。街路樹・公園・お寺で自然を取り戻そう');
   if(st.ri<30) n.push('💸 街のお金が足りません。お店や工場で豊かに');
   if(st.hp<30) n.push('😞 みんな元気がありません。カフェやごはん屋さんで楽しい街に');
-  if(bLevel('pachinko')>=3) n.push('🎰 パチンコに通いすぎる人が…。お金と安全に注意！');
+  if(bLevel('pachinko')>=3) n.push('🎰 カジノに通いすぎる人が…。お金と安全に注意！');
   if(st.ac>=70) n.push('🎓 「勉強の街・多摩境」として有名になってきた！');
   if(st.hp>=70&&st.ri>=60) n.push('🎉 みんな幸せでお金もある、理想の街です！');
   if(!n.length) n.push('🌤️ 今日も多摩境は平和です');
@@ -3286,7 +3305,7 @@ function renderTown(el){
   h+='</div>';
   h+=townSceneHTML(dl);
   h+='</div>';
-  h+='<button class="re-lay" onclick="townRelayout()">🔀 配置を変える <span>'+pripoIcon(12)+'1</span></button>';
+  h+='<button class="re-lay" onclick="townRelayout()">🔀 配置を変える <span>'+(hasBuilding('cainz')?'🔨無料':pripoIcon(12)+'1')+'</span></button>';
   if(nx){
     var pct=Math.round((econ.total-st.min)/(nx.min-st.min)*100);
     h+='<div style="padding:8px 12px 10px"><div class="progress-bar-wrap" style="height:8px;margin-bottom:4px"><div class="progress-bar" style="height:8px;width:'+pct+'%;background:linear-gradient(90deg,#20C997,#0CA678)"></div></div>';
@@ -4658,12 +4677,13 @@ function btLoad(cb){
   }).catch(function(e){ console.warn('バトル読み込みエラー',e); bt.loading=false; cb&&cb(false); });
 }
 // 攻められて負けた分のプリポは、守った側の端末で差し引く（他人のデータは書き換えない）
+function btLossOf(b){ return hasBuilding('fire')?Math.ceil((b.loot||0)/2):(b.loot||0); }
 function btApplyIncoming(){
   if(!econ) return;
   var t=townX(); if(!Array.isArray(t.bp)) t.bp=[];
   var lost=0;
   bt.incoming.forEach(function(b){
-    if(b.win&&b.loot>0&&t.bp.indexOf(b.id)<0){ var l=Math.min(b.loot,econ.coins); econ.coins-=l; lost+=l; t.bp.push(b.id); }
+    if(b.win&&b.loot>0&&t.bp.indexOf(b.id)<0){ var l=Math.min(btLossOf(b),econ.coins); econ.coins-=l; lost+=l; t.bp.push(b.id); }
   });
   t.bp=t.bp.slice(-200);
   if(lost){ econSave(true); updateUserBar(); }
@@ -4690,7 +4710,7 @@ function btRenderAlert(){
   if(!news.length){ box.innerHTML=''; return; }
   var b=news[0];
   box.innerHTML='<div class="bt-alert'+(b.win?' lost':'')+'" onclick="btOpenFromAlert()"><span class="bt-al-ic">'+(b.win?'🚩':'🛡️')+'</span>'
-    +'<span class="bt-al-tx"><b>'+b.an+'</b> ⚔️ '+(b.win?'負けた… −'+b.loot:'守りきった！')+(news.length>1?' <small>+'+(news.length-1)+'</small>':'')+'</span>'
+    +'<span class="bt-al-tx"><b>'+b.an+'</b> ⚔️ '+(b.win?'負けた… −'+btLossOf(b)+(hasBuilding('fire')?' 🚒':''):'守りきった！')+(news.length>1?' <small>+'+(news.length-1)+'</small>':'')+'</span>'
     +(b.win?'<span class="bt-al-go">リベンジ ▶</span>':'<span class="bt-al-go">▶</span>')+'</div>';
 }
 // 攻められたら画面中央にポップアップ（1回の攻撃につき1回だけ）
@@ -4714,7 +4734,7 @@ function btPopup(){
     +'<div class="btp-head">⚔️ ATTACK!</div>'
     +'<div class="btp-vs"><div>'+btPic(at.img,at.icon,64)+'<div class="nm">'+b.an+'</div></div><div class="x">VS</div><div>'+btPic(dt.img,dt.icon,64)+'<div class="nm">'+myName+'</div></div></div>'
     +'<div class="btp-title">'+b.an+'さんが攻めてきた！</div>'
-    +'<div class="btp-res">'+(lost?btPic('battle_lose','🚩',40)+'負けた… −'+b.loot:btPic('battle_win','🛡️',40)+'守りきった！')+'</div>'
+    +'<div class="btp-res">'+(lost?btPic('battle_lose','🚩',40)+'負けた… −'+btLossOf(b)+(hasBuilding('fire')?'<small> 🚒防火で半分</small>':''):btPic('battle_win','🛡️',40)+'守りきった！')+'</div>'
     +(rds?'<div class="btp-rds">'+rds+'</div>':'')
     +(news.length>1?'<div class="btp-more">ほかに '+(news.length-1)+' 件</div>':'')
     +'<div class="btp-btns">'+(lost&&btRevengeTarget(b)?'<button class="btp-rv" id="btp-rv">⚔️ リベンジ</button>':'')+'<button class="btp-ok" id="btp-ok">閉じる</button></div></div>';
@@ -4767,7 +4787,7 @@ function renderBattle(el){
     h+='<div class="bt-sec">🛡️</div>';
     inc.forEach(function(b){
       var can=b.win&&btRevengeTarget(b)&&!b.rvDone;
-      h+='<div class="bt-inc'+(b.win?' lost':'')+'"><span>'+(b.win?'🚩':'🛡️')+' <b>'+b.an+'</b> '+(b.win?'−'+b.loot:'✓')+'</span>'
+      h+='<div class="bt-inc'+(b.win?' lost':'')+'"><span>'+(b.win?'🚩':'🛡️')+' <b>'+b.an+'</b> '+(b.win?'−'+btLossOf(b):'✓')+'</span>'
         +(can?'<button class="bt-rv" data-rv="'+b.id+'" data-u="'+b.a+'">リベンジ</button>':'')+'</div>';
     });
   }
@@ -4910,10 +4930,11 @@ function gradeBonusText(b){
   return pripoIcon(16)+' '+t.join('　');
 }
 function gradeBonusChips(b){
-  if(!b||!b.sum) return '';
+  if(!b||(!b.sum&&!b.fever)) return '';
   var h='<div class="gb-chips">';
   if(b.grade) h+='<span class="gb-chip">🎓 '+GRADE_NAMES[b.g]+' '+pripoIcon(13)+'+'+b.grade+'</span>';
   if(b.stretch) h+='<span class="gb-chip st">🚀 背伸び '+pripoIcon(13)+'+'+b.stretch+'</span>';
+  if(b.fever) h+='<span class="gb-chip fv">🎰 フィーバー '+pripoIcon(13)+'+'+b.fever+'</span>';
   return h+'</div>';
 }
 // 級の力（街バトル）：100%にしたレベル1つごとに、級が高いほど大きく強くなる。背伸びの級は1.5倍。上限 ×1.08
@@ -4950,7 +4971,7 @@ var TITLES=[
   {id:'health',name:'💪 健康マニア',   how:'エニタイムと病院を★3',          ok:function(L){return allAt(L,['anytime','hospital'],3);}},
   {id:'station',name:'🚉 駅長',        how:'多摩境駅を★5',                  ok:function(L){return (L.station||0)>=5;}},
   {id:'factory',name:'🏭 工場長',      how:'おしぼり工場を★5',              ok:function(L){return (L.oshibori||0)>=5;}},
-  {id:'gamble',name:'🎰 勝負師',       how:'パチンコを★5',                  ok:function(L){return (L.pachinko||0)>=5;}},
+  {id:'gamble',name:'🎰 勝負師',       how:'カジノを★5',                  ok:function(L){return (L.pachinko||0)>=5;}},
   {id:'rich',  name:'💰 大富豪',       how:'プリポを3000ためる',            ok:function(L,c){return c.coins>=3000;}},
   {id:'invest',name:'🏦 投資家',       how:'つみたてNISAの残高500',         ok:function(L,c){return (L.bank||0)>=1&&c.nisa>=500;}},
   {id:'streak',name:'🔥 継続の鬼',     how:'30日連続でミッション達成',      ok:function(L,c){return c.streak>=30;}},
@@ -5009,8 +5030,9 @@ function titlesOpen(){
 function titlesClose(){ var m=document.getElementById('tt-modal'); if(m) m.remove(); }
 function townRelayout(){
   if(!econ) return;
-  if(econ.coins<1){ showToast('プリポが足りません'); return; }
-  econ.coins-=1; econ.town.seed=1+Math.floor(Math.random()*2147483646);
+  var free=hasBuilding('cainz');
+  if(!free&&econ.coins<1){ showToast('プリポが足りません'); return; }
+  if(!free) econ.coins-=1; econ.town.seed=1+Math.floor(Math.random()*2147483646);
   econSave(true); updateUserBar(true); renderContent();
   showToast('🔀 街の配置が変わった！');
 }
