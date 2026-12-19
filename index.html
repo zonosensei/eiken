@@ -3199,18 +3199,18 @@ function townNews(st){
   return n.slice(0,3);
 }
 // ---- 画像：town フォルダに「建物ID.png」を置くだけで自動で絵に切り替わる ----
-var TOWN_AUTO_IMAGES=true, TOWN_IMG_DIR='town/';
+var TOWN_AUTO_IMAGES=true, TOWN_IMG_DIR='town/', TOWN_VER='20261219';
 var _townMissing={}, _townExt={}, TOWN_EXTS=['png','webp','jpg'];
 function townSrc(key,e){
   if(TOWN_IMAGES[key]) return TOWN_IMAGES[key];
-  if(TOWN_AUTO_IMAGES&&!_townMissing[key]) return TOWN_IMG_DIR+key+'.'+TOWN_EXTS[e!=null?e:(_townExt[key]||0)];
+  if(TOWN_AUTO_IMAGES&&!_townMissing[key]) return TOWN_IMG_DIR+key+'.'+TOWN_EXTS[e!=null?e:(_townExt[key]||0)]+'?v='+TOWN_VER;
   return '';
 }
 // 背景（CSS で使う画像）は先に形式を調べておく
 ['bg_day','bg_city','bg_dirty','bg_slum'].forEach(function(key){
   if(!TOWN_AUTO_IMAGES||TOWN_IMAGES[key]) return;
   var e=0;(function next(){ if(e>=TOWN_EXTS.length){ _townMissing[key]=true; return; }
-    var im=new Image(), my=e; im.onload=function(){ _townExt[key]=my; }; im.onerror=function(){ e++; next(); }; im.src=TOWN_IMG_DIR+key+'.'+TOWN_EXTS[my]; })();
+    var im=new Image(), my=e; im.onload=function(){ _townExt[key]=my; }; im.onerror=function(){ e++; next(); }; im.src=TOWN_IMG_DIR+key+'.'+TOWN_EXTS[my]+'?v='+TOWN_VER; })();
 });
 function townImgOk(img){
   var keys=(img.dataset.keys||'').split('|'), i=+img.dataset.i||0;
